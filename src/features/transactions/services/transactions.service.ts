@@ -36,6 +36,7 @@ function getTransactions(from: string, to: string, status?: TransactionStatus): 
 
 const A_YEAR = 365
 const RECENT_DAYS = 90
+const UPCOMING_DAYS = 60
 
 export function getMonthTransactions(month: string, status?: TransactionStatus): Promise<Transaction[]> {
   const { from, to } = monthRange(month)
@@ -48,6 +49,9 @@ export function getOverduePlans(): Promise<Transaction[]> {
   const lastDay = dayBefore(monthRange(toMonth(today())).from)
   return getTransactions(addDays(lastDay, -A_YEAR), lastDay, 'Planned')
 }
+/** Late ones too. It looks past this month: on the 30th, what comes is already in the next one. */
+export const getUpcomingPlans = () =>
+  getTransactions(addDays(today(), -A_YEAR), addDays(today(), UPCOMING_DAYS), 'Planned')
 
 export const getTransaction = (id: string) =>
   apiFetch<Transaction>(`${apiPath`/transactions/${id}`}?${new URLSearchParams({ today: today() })}`)

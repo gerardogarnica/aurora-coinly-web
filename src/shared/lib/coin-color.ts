@@ -48,6 +48,11 @@ export function contrastWithInk(hex: string): number {
   return (light + 0.05) / (dark + 0.05)
 }
 
+/** The inner edge of a real coin, for the big ones. */
+export function coinEdge(fill: string): string {
+  return `inset 0 0 0 4px ${fill}, inset 0 0 0 5.5px rgb(12 43 44 / 0.33)`
+}
+
 /**
  * The color of a category or an account, lightened just enough to read ink on it. People choose
  * these colors, so any hex can come from the API, black included.

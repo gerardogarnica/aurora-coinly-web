@@ -11,6 +11,7 @@ import { UpcomingPage } from './upcoming-page'
 
 /** Each feature is its own file, downloaded the first time one of its screens opens. */
 const categories = () => import('@/features/categories/pages')
+const home = () => import('@/features/home/pages')
 const transactions = () => import('@/features/transactions/pages')
 const wallets = () => import('@/features/wallets/pages')
 
@@ -27,7 +28,7 @@ export const routes: RouteObject[] = [
         HydrateFallback: () => null,
         children: [
           { index: true, element: <Navigate to={HOME_PATH} replace /> },
-          { path: HOME_PATH, element: <UpcomingPage title="Inicio" /> },
+          { path: HOME_PATH, lazy: async () => ({ Component: (await home()).HomePage }) },
           {
             path: TRANSACTIONS_PATH,
             children: [

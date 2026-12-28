@@ -16,6 +16,10 @@ export function payPath(methodId: string, transactionId?: string): string {
   return `${TRANSACTIONS_PATH}/pagar?${params}`
 }
 
+/** This month's transactions of a category. */
+export const categoryListPath = (categoryId: string) =>
+  `${TRANSACTIONS_PATH}?${new URLSearchParams({ [FILTER_PARAM.categoryId]: categoryId })}`
+
 /** The list of the month a day belongs to. This month is the plain address. */
 export function listPathFor(day: string): string {
   const month = toMonth(day)

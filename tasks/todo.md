@@ -1,7 +1,7 @@
 # Plan: web de Coinly 2.0
 
 **Fecha:** 2026-12-28
-**Estado:** aprobado el 2026-12-28. Fases 0 a 2 programadas en `feature/coinly-2.0`. Falta probarlas contra `staging`; sigue la fase 3.
+**Estado:** aprobado el 2026-12-28. Fases 0 a 3 programadas en `feature/coinly-2.0`. Falta probarlas contra `staging`; sigue la fase 4.
 
 ## Decisiones tomadas
 
@@ -53,8 +53,9 @@
 
 ## Fase 3: inicio
 
-- [ ] «Te quedan», monedas por categoría y lo que viene
-- [ ] Decidir si «Te quedan» lo calcula la web o lo entrega la API con el rediseño del dashboard
+- [x] «Te quedan», monedas por categoría y lo que viene
+- [x] Decidir quién calcula «Te quedan»: por ahora la web (2026-12-28)
+- [ ] Cuando la API entregue la cifra, sustituir `getAvailable` (`src/features/home/lib/available.ts`)
 
 ## Fase 4: plan y presupuestos
 
@@ -107,3 +108,11 @@ COI-19 a COI-24 ya están programadas en la API, en `feature/budget-redesign`, s
 - **Corregido de la fase 1:** la web aceptaba nombres de 1 o 2 letras y la API exige 3.
 - **Sin dibujo previo, por revisar:** editar un movimiento (reutiliza el formulario de registrar), elegir el mes, «Agregar una nota» y los planificados de meses anteriores que siguen sin confirmar.
 - La medida de «menos de diez segundos» falta comprobarla con una persona y su móvil. El recorrido mínimo es escribir el monto, tocar la categoría y guardar.
+
+## Revisión de la fase 3 (2026-12-28)
+
+- Inicio completo en móvil, tableta y escritorio, con los dibujos aprobados. «Te quedan» = cuentas del día a día menos todo lo que se debe a crédito, venza cuando venza.
+- Comprobado: lint, compilación, tests y recorrido a 320, 390, 768, 1280 y 1920 px contra la copia local de la API: confirmar un planificado y comprar a crédito cambian la cifra y las monedas.
+- «Lo que viene» mira 60 días adelante e incluye lo planificado que quedó sin confirmar.
+- Si falla la carga de una parte, no se muestra ninguna cifra: sería falsa sin parecerlo.
+- **Sin dibujo previo, por revisar:** quien aún no tiene cuentas, un mes sin gastos y «Te faltan», cuando se debe más de lo que hay.

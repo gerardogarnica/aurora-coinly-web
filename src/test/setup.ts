@@ -11,6 +11,13 @@ configure({ asyncUtilTimeout: 4000 })
 // jsdom has no scrolling, and the router restores its position on every screen.
 window.scrollTo = () => {}
 
+// jsdom lays nothing out, so there is never a size to observe.
+window.ResizeObserver = class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}
+
 // A request no handler covers fails the test instead of reaching the network.
 beforeAll(() => server.listen({ onUnhandledRequest: 'error' }))
 

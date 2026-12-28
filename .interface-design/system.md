@@ -55,6 +55,7 @@ Cifra principal 64–80 px en móvil y 72–116 px en escritorio; texto 17 px; s
 - **Selección en un formulario:** aro y marca ✓. **Elemento abierto en una lista:** fondo `patina-clara`.
 - **Formulario:** el monto arriba, opciones visibles en píldoras, consecuencia del cambio junto al botón («Libre en tu plan 82.00 → 62.00»).
 - **Estado de un movimiento:** moneda con borde discontinuo (planificado), a medias (por pagar), llena (pagado) y monto tachado (anulado).
+- **Monedas del mes:** área proporcional al gasto, con un radio mínimo de 34 px. El nombre se acorta («Transporte»), se parte en dos o se omite si no cabe; el icono y el monto van siempre.
 - **Lista de movimientos:** primero «Por ocurrir», después cada día con lo que se gastó.
 - **Problema en un formulario:** ocupa el lugar de la consecuencia. Lo que falta se dice al guardar; lo que no alcanza, al momento.
 - **Conteos en selectores:** entre paréntesis, «Gasto (13)».

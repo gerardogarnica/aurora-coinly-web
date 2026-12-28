@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import { cn } from '@/lib/utils'
-import { toCoinColor } from '@/shared/lib/coin-color'
+import { coinEdge, toCoinColor } from '@/shared/lib/coin-color'
 import { NamedIcon } from './named-icon'
 
 export type CoinFace = 'full' | 'half' | 'outline'
@@ -35,7 +35,7 @@ export function Coin({ icon, color, face = 'full', ring = false, className, styl
       aria-hidden="true"
       style={{
         background: background[face],
-        boxShadow: ring ? `inset 0 0 0 4px ${fill}, inset 0 0 0 5.5px rgb(12 43 44 / 0.33)` : undefined,
+        boxShadow: ring ? coinEdge(fill) : undefined,
         ...style,
       }}
       className={cn(
