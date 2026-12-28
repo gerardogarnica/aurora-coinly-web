@@ -1,5 +1,16 @@
 import { ArrowDownLeft, ArrowLeftRight, ArrowUpRight, Flag, SlidersHorizontal, Undo2, type LucideIcon } from 'lucide-react'
-import type { SavingsPurpose, WalletOperation } from '../services/wallets.service'
+import type { PaymentMethod } from '../services/methods.service'
+import type { SavingsPurpose, WalletOperation, WalletType } from '../services/wallets.service'
+
+export const WALLET_TYPES: { value: WalletType; label: string }[] = [
+  { value: 'Daily', label: 'Día a día' },
+  { value: 'Savings', label: 'Ahorro' },
+]
+
+export const METHOD_TYPES: { value: PaymentMethod['type']; label: string }[] = [
+  { value: 'Immediate', label: 'De contado' },
+  { value: 'Credit', label: 'Crédito' },
+]
 
 export const PURPOSE_LABEL: Record<SavingsPurpose, string> = {
   EmergencyFund: 'Emergencias',

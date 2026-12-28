@@ -1,10 +1,13 @@
-import { ArrowLeftRight } from 'lucide-react'
+import { ArrowLeftRight, ChevronDown } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { Button } from '@/components/ui/button'
 import { buttonVariants } from '@/components/ui/button-variants'
 import { cn } from '@/lib/utils'
-import { TRANSFER_PATH, walletPath } from '../constants/paths'
+import { FormError } from '@/shared/components/form-error'
+import { NEW_WALLET_PATH, TRANSFER_PATH, walletPath } from '../constants/paths'
+import { useWalletMutation } from '../hooks/use-wallets'
 import type { PaymentMethod } from '../services/methods.service'
-import type { Wallet, WalletType } from '../services/wallets.service'
+import { reactivateWallet, type Wallet, type WalletType } from '../services/wallets.service'
 import { WalletRow } from './wallet-row'
 
 const GROUPS: { type: WalletType; title: string; empty: string }[] = [
@@ -13,7 +16,6 @@ const GROUPS: { type: WalletType; title: string; empty: string }[] = [
 ]
 
 interface WalletListProps {
-  /** The active ones. */
   wallets: Wallet[]
   methods: PaymentMethod[]
   selectedId?: string
@@ -21,7 +23,9 @@ interface WalletListProps {
   shownId?: string
 }
 
-export function WalletList({ wallets, methods, selectedId, shownId }: WalletListProps) {
+export function WalletList({ wallets: all, methods, selectedId, shownId }: WalletListProps) {
+  const wallets = all.filter((wallet) => !wallet.isArchived)
+
   return (
     <>
       {GROUPS.map(({ type, title, empty }, index) => {
@@ -49,6 +53,14 @@ export function WalletList({ wallets, methods, selectedId, shownId }: WalletList
           </section>
         )
       })}
+      {wallets.length === 0 && (
+        <Link
+          to={NEW_WALLET_PATH}
+          className={cn(buttonVariants({ variant: 'principal', size: 'lg' }), 'mt-3 w-full text-cuerpo')}
+        >
+          Crear tu primera cuenta
+        </Link>
+      )}
       {wallets.length > 1 && (
         <Link
           to={TRANSFER_PATH}
@@ -58,6 +70,41 @@ export function WalletList({ wallets, methods, selectedId, shownId }: WalletList
           Transferir entre cuentas
         </Link>
       )}
+      <ArchivedWallets wallets={all.filter((wallet) => wallet.isArchived)} />
     </>
+  )
+}
+
+function ArchivedWallets({ wallets }: { wallets: Wallet[] }) {
+  const reactivate = useWalletMutation(reactivateWallet)
+  if (wallets.length === 0) return null
+
+  return (
+    <details className="group mt-3">
+      <summary className="flex min-h-11 cursor-pointer list-none items-center gap-1.5 font-semibold [&::-webkit-details-marker]:hidden">
+        Archivadas ({wallets.length})
+        <ChevronDown aria-hidden="true" size={20} className="transition-transform group-open:rotate-180" />
+      </summary>
+      <FormError error={reactivate.error} />
+      <ul>
+        {wallets.map((wallet) => (
+          <li key={wallet.walletId} className="flex min-h-14.5 items-center gap-3">
+            <Link
+              to={walletPath(wallet.walletId)}
+              className="min-w-0 flex-1 py-2.5 font-semibold underline-offset-4 hover:underline"
+            >
+              {wallet.name}
+            </Link>
+            <Button
+              aria-label={`Reactivar ${wallet.name}`}
+              disabled={reactivate.isPending}
+              onClick={() => reactivate.mutate(wallet.walletId)}
+            >
+              Reactivar
+            </Button>
+          </li>
+        ))}
+      </ul>
+    </details>
   )
 }

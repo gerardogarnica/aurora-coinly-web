@@ -1,21 +1,13 @@
 import { z } from 'zod'
-
-/** `Category.MaxNameLength` and `Subcategory.MaxNameLength` in the API. */
-const MAX_NAME = 100
-
-const name = z
-  .string()
-  .trim()
-  .min(1, 'Escribe un nombre')
-  .max(MAX_NAME, `Usa como máximo ${MAX_NAME} letras`)
+import { nameSchema } from '@/shared/lib/name-schema'
 
 export const subcategorySchema = z.object({
-  name,
+  name: nameSchema,
   budgetType: z.enum(['Fixed', 'Variable', 'Occasional']),
 })
 
 export const categorySchema = z.object({
-  name,
+  name: nameSchema,
   type: z.enum(['Expense', 'Income']),
   icon: z.string(),
   color: z.string(),

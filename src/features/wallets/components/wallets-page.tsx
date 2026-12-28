@@ -1,7 +1,6 @@
-import { ArrowLeft, ArrowLeftRight } from 'lucide-react'
+import { ArrowLeft, ArrowLeftRight, Pencil, Plus, SlidersHorizontal } from 'lucide-react'
 import { Link, NavLink, useMatch, useParams } from 'react-router-dom'
 import { WALLETS_PATH } from '@/app/layout/nav-items'
-import { ProfileLink } from '@/app/layout/profile-link'
 import { buttonVariants } from '@/components/ui/button-variants'
 import { IconLink } from '@/components/ui/icon-button'
 import { cn } from '@/lib/utils'
@@ -12,8 +11,17 @@ import { PageHeader } from '@/shared/components/page-header'
 import { QueryError } from '@/shared/components/query-error'
 import { formatMoney } from '@/shared/lib/money'
 import { PURPOSE_LABEL } from '../constants/labels'
-import { METHODS_PATH, transferFromPath } from '../constants/paths'
+import {
+  adjustBalancePath,
+  editWalletPath,
+  METHODS_PATH,
+  NEW_METHOD_PATH,
+  NEW_WALLET_PATH,
+  newMethodForPath,
+  transferFromPath,
+} from '../constants/paths'
 import { useMethods, useWallets } from '../hooks/use-wallets'
+import { getMethodNames } from '../lib/method-names'
 import { getTotals } from '../lib/totals'
 import type { PaymentMethod } from '../services/methods.service'
 import type { Wallet, WalletType } from '../services/wallets.service'
@@ -36,16 +44,16 @@ export function WalletsPage() {
   return (
     <>
       <div className={cn(selected && 'hidden lg:block')}>
-        <Totals wallets={walletsQuery.data} />
+        <Totals wallets={walletsQuery.data} showsMethods={showsMethods} />
       </div>
-      {selected && <WalletBand wallet={selected} methods={methods} />}
+      {selected && <WalletBand wallet={selected} methods={methodsQuery.data} canTransfer={wallets.length > 1} />}
 
       <div className="contenedor pt-3 lg:grid lg:grid-cols-3 lg:gap-12 lg:pt-6">
         <section aria-label="Tus cuentas" className={cn('min-w-0', (id || showsMethods) && 'hidden lg:block')}>
           {walletsQuery.isPending && <ListSkeleton />}
           {walletsQuery.isError && <QueryError title="No pudimos cargar tus cuentas" query={walletsQuery} />}
           {walletsQuery.data && (
-            <WalletList wallets={wallets} methods={methods} selectedId={id} shownId={shown?.walletId} />
+            <WalletList wallets={walletsQuery.data} methods={methods} selectedId={id} shownId={shown?.walletId} />
           )}
         </section>
 
@@ -63,15 +71,30 @@ export function WalletsPage() {
           {shown && (!id || selected) && (
             <>
               <div className="hidden lg:block">
-                <h2 className="text-[1.3125rem] font-bold">{shown.name}</h2>
-                {wallets.length > 1 && !shown.isArchived && (
-                  <Link
-                    to={transferFromPath(shown.walletId)}
-                    className={cn(buttonVariants({ variant: 'principal' }), 'my-3')}
-                  >
-                    <ArrowLeftRight aria-hidden="true" size={19} strokeWidth={2.6} />
-                    Transferir
-                  </Link>
+                <div className="flex items-center justify-between">
+                  <h2 className="text-[1.3125rem] font-bold">{shown.name}</h2>
+                  {!shown.isArchived && (
+                    <IconLink
+                      to={editWalletPath(shown.walletId)}
+                      icon={Pencil}
+                      label={`Editar ${shown.name}`}
+                      className="-my-2 -mr-2.5"
+                    />
+                  )}
+                </div>
+                {!shown.isArchived && (
+                  <div className="my-3 flex gap-2">
+                    {wallets.length > 1 && (
+                      <Link to={transferFromPath(shown.walletId)} className={buttonVariants({ variant: 'principal' })}>
+                        <ArrowLeftRight aria-hidden="true" size={19} strokeWidth={2.6} />
+                        Transferir
+                      </Link>
+                    )}
+                    <Link to={adjustBalancePath(shown.walletId)} className={buttonVariants()}>
+                      <SlidersHorizontal aria-hidden="true" size={18} />
+                      Ajustar saldo
+                    </Link>
+                  </div>
                 )}
               </div>
               <WalletHistory key={shown.walletId} wallet={shown} />
@@ -80,7 +103,10 @@ export function WalletsPage() {
         </div>
 
         <section aria-label="Métodos de pago" className={cn('min-w-0 lg:block', !showsMethods && 'hidden')}>
-          <h2 className="hidden text-[1.3125rem] font-bold lg:block">Métodos de pago</h2>
+          <div className="hidden items-center justify-between lg:flex">
+            <h2 className="text-[1.3125rem] font-bold">Métodos de pago</h2>
+            <IconLink to={NEW_METHOD_PATH} icon={Plus} label="Crear método de pago" className="-my-2 -mr-2.5" />
+          </div>
           {methodsQuery.isPending && <ListSkeleton rows={4} />}
           {methodsQuery.isError && <QueryError title="No pudimos cargar tus métodos de pago" query={methodsQuery} />}
           {methodsQuery.data && <MethodList methods={methods} />}
@@ -92,14 +118,26 @@ export function WalletsPage() {
 
 const TAB_CLASS = 'flex h-13 flex-1 items-center justify-center rounded-full border-2 border-tinta px-1 text-base font-semibold whitespace-nowrap max-[359px]:text-nota'
 
-function Totals({ wallets }: { wallets?: Wallet[] }) {
+function Totals({ wallets, showsMethods }: { wallets?: Wallet[]; showsMethods: boolean }) {
   return (
     <PageHeader
       title="Cuentas"
       action={
-        <div className="lg:hidden">
-          <ProfileLink />
-        </div>
+        <>
+          <IconLink
+            to={showsMethods ? NEW_METHOD_PATH : NEW_WALLET_PATH}
+            icon={Plus}
+            label={showsMethods ? 'Crear método de pago' : 'Crear cuenta'}
+            className="-mr-2.5 lg:hidden"
+          />
+          <Link
+            to={NEW_WALLET_PATH}
+            className={cn(buttonVariants({ size: 'lg' }), 'hidden border-tinta text-base lg:inline-flex')}
+          >
+            <Plus aria-hidden="true" size={19} strokeWidth={2.6} />
+            Crear cuenta
+          </Link>
+        </>
       }
       className="mb-6.5 lg:mb-0"
     >
@@ -151,41 +189,70 @@ function Total({ label, wallets, type }: { label: string; wallets: Wallet[]; typ
   )
 }
 
+interface WalletBandProps {
+  wallet: Wallet
+  /** `undefined` while they load. */
+  methods?: PaymentMethod[]
+  canTransfer: boolean
+}
+
 /** The band of one account. Only on a phone, where its history is its own screen. */
-function WalletBand({ wallet, methods }: { wallet: Wallet; methods: PaymentMethod[] }) {
-  const names = methods
-    .filter((method) => !method.isArchived && method.wallet?.walletId === wallet.walletId)
-    .map((method) => method.name)
+function WalletBand({ wallet, methods, canTransfer }: WalletBandProps) {
+  const names = methods && getMethodNames(wallet, methods)
 
   return (
     <header className={cn('relative bg-patina px-5 pt-3 lg:hidden', wallet.isArchived ? 'pb-6' : 'mb-6 pb-11')}>
       <div className="flex items-center gap-1">
         <IconLink to={WALLETS_PATH} icon={ArrowLeft} label="Volver a cuentas" className="-ml-3" />
         <h1 className="min-w-0 flex-1 text-[1.375rem] font-bold">{wallet.name}</h1>
+        {!wallet.isArchived && (
+          <IconLink
+            to={editWalletPath(wallet.walletId)}
+            icon={Pencil}
+            label="Editar la cuenta"
+            className="-mr-2.5"
+          />
+        )}
       </div>
       <Money
         amount={wallet.balance}
         symbol={wallet.currencyCode === 'USD'}
         className="mt-3.5 block text-[clamp(2.5rem,16vw,4rem)] leading-none font-extrabold tracking-tighter"
       />
-      <p className="mt-2 text-base">
-        {wallet.purpose
-          ? `Es tu ahorro para: ${PURPOSE_LABEL[wallet.purpose].toLowerCase()}.`
-          : names.length > 0
-            ? `De aquí salen tus pagos con ${new Intl.ListFormat('es').format(names)}.`
-            : 'Ningún método de pago sale de aquí.'}
+      <p className="mt-2 min-h-6 text-base">
+        {wallet.isArchived ? (
+          'Está archivada. La reactivas desde la lista de cuentas.'
+        ) : wallet.purpose ? (
+          `Es tu ahorro para: ${PURPOSE_LABEL[wallet.purpose].toLowerCase()}.`
+        ) : names ? (
+          `De aquí salen tus pagos con ${names}.`
+        ) : (
+          names === '' && (
+            <Link to={newMethodForPath(wallet.walletId)} className="font-semibold underline underline-offset-4">
+              Crea un método de pago para usarla
+            </Link>
+          )
+        )}
       </p>
       {!wallet.isArchived && (
-        <Link
-          to={transferFromPath(wallet.walletId)}
-          className={cn(
-            buttonVariants({ variant: 'principal', size: 'lg' }),
-            'absolute inset-x-5 bottom-0 translate-y-1/2 text-base',
+        <div className="absolute inset-x-5 bottom-0 flex translate-y-1/2 gap-2">
+          {canTransfer && (
+            <Link
+              to={transferFromPath(wallet.walletId)}
+              className={cn(buttonVariants({ variant: 'principal', size: 'lg' }), 'flex-1 px-2 text-base')}
+            >
+              <ArrowLeftRight aria-hidden="true" size={19} strokeWidth={2.6} />
+              Transferir
+            </Link>
           )}
-        >
-          <ArrowLeftRight aria-hidden="true" size={19} strokeWidth={2.6} />
-          Transferir
-        </Link>
+          <Link
+            to={adjustBalancePath(wallet.walletId)}
+            className={cn(buttonVariants({ size: 'lg' }), 'flex-1 border-tinta px-2 text-base')}
+          >
+            <SlidersHorizontal aria-hidden="true" size={18} />
+            Ajustar saldo
+          </Link>
+        </div>
       )}
     </header>
   )

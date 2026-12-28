@@ -18,6 +18,11 @@ const BY_CODE: Record<string, string> = {
   'Wallet.InsufficientFunds': 'No hay saldo suficiente en la cuenta de la que sale.',
   'Wallet.CurrenciesNotMatch': 'Las dos cuentas deben tener la misma moneda.',
   'Wallet.IsArchived': 'La cuenta está archivada. Reactívala para usarla.',
+  'Wallet.BalanceUnchanged': 'La cuenta ya tiene ese saldo.',
+  'Wallet.NegativeBalanceNotAllowed': 'Esta cuenta no puede quedar en negativo.',
+  'Wallet.BalanceNotZero': 'Para archivar la cuenta, su saldo debe estar en 0.',
+  'Wallet.HasActivePaymentMethods': 'Aún hay métodos de pago que usan esta cuenta.',
+  'Wallet.SavingsCannotPay': 'Una cuenta de ahorro no puede pagar gastos.',
   'PaymentMethod.NotFound': 'Ese método de pago ya no existe.',
   'PaymentMethod.IsArchived': 'El método de pago está archivado. Reactívalo para usarlo.',
 }

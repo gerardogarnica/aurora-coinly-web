@@ -9,10 +9,17 @@ export type PaymentMethod = Omit<
   'wallet'
 > & { wallet: MethodWallet | null }
 
+type MethodDetails = 'walletId' | 'statementCutoffDay' | 'suggestedPaymentDay' | 'notes'
+export type NewMethod = ApiShape<'CreatePaymentMethodRequest', MethodDetails>
+export type MethodUpdate = ApiShape<'UpdatePaymentMethodRequest', MethodDetails>
+
 const put = (path: string, body?: object) =>
   apiFetch<void>(path, { method: 'PUT', body: body && JSON.stringify(body) })
 
 export const getMethods = () => apiFetch<PaymentMethod[]>('/methods?archived=true')
+export const createMethod = (method: NewMethod) =>
+  apiFetch<string>('/methods', { method: 'POST', body: JSON.stringify(method) })
+export const updateMethod = (id: string, method: MethodUpdate) => put(apiPath`/methods/${id}`, method)
 export const setDefaultMethod = (id: string) => put(apiPath`/methods/${id}/default`)
 export const archiveMethod = (id: string) => put(apiPath`/methods/${id}/archive`)
 /** `{}`: the method keeps its wallet. */

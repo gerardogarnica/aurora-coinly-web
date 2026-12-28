@@ -1,15 +1,9 @@
 import { Money } from '@/shared/components/money'
-import { formatDay, parseDay, toDay, today } from '@/shared/lib/dates'
+import { dayBefore, formatDay, today } from '@/shared/lib/dates'
 import { usePendingTransactions } from '../hooks/use-wallets'
 import { getStatements, type Statement } from '../lib/billing-cycle'
 import type { PaymentMethod } from '../services/methods.service'
 import { BillingTimeline } from './billing-timeline'
-
-function dayBefore(day: string): string {
-  const date = parseDay(day)
-  date.setDate(date.getDate() - 1)
-  return toDay(date)
-}
 
 function describeDue(due: string, [closed, open]: [Statement, Statement], now: string) {
   if (due < now) return { note: 'Ya venció', isOverdue: true }

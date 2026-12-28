@@ -4,16 +4,13 @@ import { Money } from '@/shared/components/money'
 import type { PaymentMethod } from '../services/methods.service'
 import type { Wallet } from '../services/wallets.service'
 import { PURPOSE_LABEL } from '../constants/labels'
-
-const list = new Intl.ListFormat('es')
+import { getMethodNames } from '../lib/method-names'
 
 /** "Paga con Débito" for an everyday account, its purpose for a savings one. */
 function describe(wallet: Wallet, methods: PaymentMethod[]): string | null {
   if (wallet.purpose) return PURPOSE_LABEL[wallet.purpose]
-  const names = methods
-    .filter((method) => !method.isArchived && method.wallet?.walletId === wallet.walletId)
-    .map((method) => method.name)
-  return names.length ? `Paga con ${list.format(names)}` : null
+  const names = getMethodNames(wallet, methods)
+  return names ? `Paga con ${names}` : null
 }
 
 interface WalletRowProps {

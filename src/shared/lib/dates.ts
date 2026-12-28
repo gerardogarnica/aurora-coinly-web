@@ -65,6 +65,12 @@ export function monthsBetween(first: string, last: string): string[] {
   }
 }
 
+export function dayBefore(day: string): string {
+  const date = parseDay(day)
+  date.setDate(date.getDate() - 1)
+  return toDay(date)
+}
+
 /** `2027-01-05` → `5 ene`. */
 export function formatShortDay(day: string): string {
   const date = parseDay(day)

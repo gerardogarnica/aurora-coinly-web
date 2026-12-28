@@ -1,8 +1,11 @@
 import { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
+import { buttonVariants } from '@/components/ui/button-variants'
 import { cn } from '@/lib/utils'
 import { FormError } from '@/shared/components/form-error'
+import { NEW_METHOD_PATH } from '../constants/paths'
 import { useWalletMutation } from '../hooks/use-wallets'
 import { describeMethod } from '../lib/describe-method'
 import { reactivateMethod, type PaymentMethod } from '../services/methods.service'
@@ -24,7 +27,17 @@ export function MethodList({ methods }: { methods: PaymentMethod[] }) {
 
   return (
     <>
-      {active.length === 0 && <p className="py-3 text-tinta-suave">Aún no tienes métodos de pago.</p>}
+      {active.length === 0 && (
+        <>
+          <p className="py-3 text-tinta-suave">Aún no tienes métodos de pago.</p>
+          <Link
+            to={NEW_METHOD_PATH}
+            className={cn(buttonVariants({ variant: 'principal', size: 'lg' }), 'w-full text-cuerpo lg:hidden')}
+          >
+            Crear tu primer método
+          </Link>
+        </>
+      )}
       {credit.map((method) => (
         <section key={method.paymentMethodId} aria-label={method.name} className="mb-3">
           <MethodItem {...itemProps(method)} />

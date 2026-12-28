@@ -35,9 +35,9 @@
 - [x] Cuentas: lista, detalle con historial, transferir
 - [x] Métodos: lista, predeterminado, archivar, reactivar. Línea de tiempo de cortes y pagos
 - [x] Dibujar crear cuenta, editar cuenta, ajustar saldo y crear método
-- [ ] Aprobar esos dibujos
-- [ ] Cuentas: crear, editar, ajustar saldo, archivar, ver y reactivar archivadas
-- [ ] Métodos: crear y editar, contado y crédito
+- [x] Aprobar esos dibujos (2026-12-28)
+- [x] Cuentas: crear, editar, ajustar saldo, archivar, ver y reactivar archivadas
+- [x] Métodos: crear y editar, contado y crédito
 - [ ] Confirmar que la API con COI-19 a COI-24 está en `staging` y que `pnpm api:check` pasa
 
 **Listo cuando:** una persona nueva carga el catálogo y crea sus cuentas y métodos sin ayuda.
@@ -90,8 +90,10 @@ COI-19 a COI-24 ya están programadas en la API, en `feature/budget-redesign`, s
 - El recorrido en el navegador encontró un fallo que los tests no veían: sin `VITE_API_BASE_URL`, las llamadas iban a `undefined/…`. Corregido y con test.
 - Los logos de `public/` son de la marca anterior y no se usan. Falta el icono nuevo.
 
-## Revisión parcial de la fase 1 (2026-12-28)
+## Revisión de la fase 1 (2026-12-28)
 
-- Categorías completas. Cuentas y métodos, sin sus formularios de alta y edición, que esperan aprobación.
-- Comprobado: lint, compilación, 98 tests y recorrido a 320, 390 y 1280 px contra una copia local de la API de `feature/budget-redesign` con una base de datos desechable: crear, editar y archivar categorías, transferir y cambiar el método predeterminado.
+- Categorías, cuentas y métodos completos. Falta probarlos contra `staging`, cuando reciba la rama de la API.
+- Comprobado: lint, compilación, 111 tests y recorrido a 320, 390 y 1280 px contra una copia local de la API de `feature/budget-redesign` con una base de datos desechable: crear, editar y archivar categorías, transferir y cambiar el método predeterminado. También una persona nueva, desde cero hasta su primera cuenta, su método de contado y su tarjeta.
+- El navegador encontró un fallo que los tests no veían: al archivar una cuenta, a veces se quedaba en su detalle. Corregido.
+- **Pendiente en la API:** su «hoy» es el de UTC. Desde las 19:00 de Ecuador, «ayer» queda fuera del plazo para ajustar un saldo, así que la web no lo ofrece a esa hora.
 - Los aportes de ahorro («Faltan 50.00») llegan con la fase 4, y el botón «Pagar» de la Visa, con la fase 2.

@@ -9,7 +9,9 @@ import { PillGroup } from '@/components/ui/pill-group'
 import { ColorGrid, IconGrid } from '@/shared/components/choice-grids'
 import { Coin } from '@/shared/components/coin'
 import { FormError } from '@/shared/components/form-error'
+import { FormBody, FormFooter } from '@/shared/components/form-layout'
 import { ListSkeleton } from '@/shared/components/list-skeleton'
+import { NameField } from '@/shared/components/name-field'
 import { PageHeader } from '@/shared/components/page-header'
 import { QueryError } from '@/shared/components/query-error'
 import { CATEGORY_TYPES } from '../constants/labels'
@@ -129,31 +131,15 @@ function CategoryFields({ category, title, backTo, submitLabel, isPending, error
     <>
       <form noValidate onSubmit={handleSubmit(onSubmit)}>
         <PageHeader title={title} back={{ to: backTo, label: 'Cerrar sin guardar', close: true }}>
-          <div className="mx-auto mt-2.5 flex max-w-xl items-center gap-4">
-            <Coin icon={icon} color={color} ring className="size-22" />
-            <div className="min-w-0 flex-1">
-              <label htmlFor="category-name" className="text-base">
-                Nombre
-              </label>
-              <input
-                id="category-name"
-                autoComplete="off"
-                aria-invalid={!!errors.name}
-                aria-describedby={errors.name ? 'category-name-error' : undefined}
-                className="h-11.5 w-full border-b-2 border-tinta bg-transparent text-[2rem] font-extrabold tracking-tight focus:border-b-4 focus-visible:outline-none aria-invalid:border-exceso"
-                {...register('name')}
-              />
-              {errors.name && (
-                <p id="category-name-error" className="mt-1 text-nota font-semibold text-exceso">
-                  {errors.name.message}
-                </p>
-              )}
-            </div>
-          </div>
+          <NameField
+            leading={<Coin icon={icon} color={color} ring className="size-22" />}
+            error={errors.name?.message}
+            className="text-[2rem]"
+            {...register('name')}
+          />
         </PageHeader>
 
-        <div className="contenedor">
-          <div className="mx-auto flex max-w-xl flex-col gap-5 pt-4.5">
+        <FormBody>
             {!category && (
               <Controller
                 control={control}
@@ -192,14 +178,14 @@ function CategoryFields({ category, title, backTo, submitLabel, isPending, error
                 </div>
               </fieldset>
             )}
-            <div className="sticky bottom-0 -mx-5 bg-papel px-5 pt-3 pb-5 lg:static lg:mx-0 lg:px-0">
-              <FormError error={error} />
-              <Button type="submit" variant="principal" size="lg" className="h-14.5 w-full" disabled={isPending}>
-                {submitLabel}
-              </Button>
-            </div>
-          </div>
-        </div>
+        </FormBody>
+
+        <FormFooter>
+          <FormError error={error} />
+          <Button type="submit" variant="principal" size="lg" className="h-14.5 w-full" disabled={isPending}>
+            {submitLabel}
+          </Button>
+        </FormFooter>
       </form>
 
       {/* Outside the form: React events cross portals, so its submit would send both. */}

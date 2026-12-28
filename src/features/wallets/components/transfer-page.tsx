@@ -5,6 +5,7 @@ import { WALLETS_PATH } from '@/app/layout/nav-items'
 import { Button } from '@/components/ui/button'
 import { buttonVariants } from '@/components/ui/button-variants'
 import { Sheet } from '@/components/ui/sheet'
+import { AmountInput } from '@/shared/components/amount-input'
 import { Box } from '@/shared/components/box'
 import { DateField } from '@/shared/components/date-field'
 import { FormError } from '@/shared/components/form-error'
@@ -116,25 +117,13 @@ function TransferFields({ wallets, fromId }: { wallets: Wallet[]; fromId: string
       }}
     >
       <PageHeader title="Transferir" back={{ to: WALLETS_PATH, label: 'Cerrar sin transferir', close: true }}>
-        <label htmlFor="transfer-amount" className="mt-4 block text-center font-medium">
-          ¿Cuánto mueves?
-        </label>
-        <div className="flex justify-center text-[clamp(3rem,19vw,5rem)] leading-none font-extrabold tracking-tighter">
-          {source.currencyCode === 'USD' && <span aria-hidden="true">$</span>}
-          <input
-            id="transfer-amount"
-            inputMode="decimal"
-            autoComplete="off"
-            autoFocus
-            placeholder="0.00"
-            value={text}
-            onChange={(event) => setText(event.target.value)}
-            onBlur={() => amount !== null && setText(formatMoney(amount))}
-            aria-invalid={!!visibleProblem}
-            aria-describedby={visibleProblem ? 'transfer-problem' : undefined}
-            className="field-sizing-content min-w-[2ch] max-w-full bg-transparent placeholder:opacity-50 focus-visible:outline-none"
-          />
-        </div>
+        <AmountInput
+          label="¿Cuánto mueves?"
+          currency={source.currencyCode}
+          value={text}
+          onChange={setText}
+          problemId={visibleProblem ? 'transfer-problem' : undefined}
+        />
       </PageHeader>
 
       <div className="contenedor pt-5.5">

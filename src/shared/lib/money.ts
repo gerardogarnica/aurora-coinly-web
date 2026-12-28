@@ -23,3 +23,8 @@ export function parseMoney(text: string): number | null {
   if (!/^(\d+|\d{1,3}(,\d{3})+)?(\.\d{0,2})?$/.test(normalized) || !/\d/.test(normalized)) return null
   return Number(normalized.replaceAll(',', ''))
 }
+
+/** The API only takes dollars and euros. */
+export function currencySymbol(currency: string): string {
+  return currency === 'EUR' ? '€' : '$'
+}

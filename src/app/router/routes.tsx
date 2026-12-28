@@ -40,7 +40,32 @@ export const routes: RouteObject[] = [
                 handle: FOCUSED,
                 lazy: async () => ({ Component: (await wallets()).TransferPage }),
               },
+              {
+                path: 'nueva',
+                handle: FOCUSED,
+                lazy: async () => ({ Component: (await wallets()).NewWalletPage }),
+              },
+              {
+                path: 'metodos/nuevo',
+                handle: FOCUSED,
+                lazy: async () => ({ Component: (await wallets()).MethodFormPage }),
+              },
+              {
+                path: 'metodos/:id/editar',
+                handle: FOCUSED,
+                lazy: async () => ({ Component: (await wallets()).MethodFormPage }),
+              },
               { path: ':id', lazy: async () => ({ Component: (await wallets()).WalletsPage }) },
+              {
+                path: ':id/editar',
+                handle: FOCUSED,
+                lazy: async () => ({ Component: (await wallets()).EditWalletPage }),
+              },
+              {
+                path: ':id/ajustar',
+                handle: FOCUSED,
+                lazy: async () => ({ Component: (await wallets()).AdjustBalancePage }),
+              },
             ],
           },
           {
