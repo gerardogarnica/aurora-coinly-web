@@ -33,6 +33,10 @@
 }
 
 @layer base {
+  /* What the keyboard reaches never ends up under the floating menu or a form's button. */
+  html {
+    scroll-padding-block: 1rem 7.5rem;
+  }
   body {
     @apply bg-papel font-sans text-cuerpo text-tinta antialiased;
     font-variant-numeric: tabular-nums;

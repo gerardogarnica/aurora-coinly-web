@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { Button } from '@/components/ui/button'
 import { buttonVariants } from '@/components/ui/button-variants'
 import { payPath } from '@/features/transactions/constants/paths'
 import { groupByDue } from '@/features/transactions/lib/dues'
@@ -17,7 +18,7 @@ function describeDue(due: string, [closed, open]: [Statement, Statement], now: s
 
 /** The cycle of a credit method and what is owed on each payment date. */
 export function CreditDues({ method }: { method: PaymentMethod }) {
-  const { data: pending, isError } = usePendingTransactions()
+  const { data: pending, isError, isFetching, refetch } = usePendingTransactions()
   const now = today()
   const statements = getStatements(method.statementCutoffDay ?? 1, method.suggestedPaymentDay ?? 1, now)
 
@@ -26,7 +27,14 @@ export function CreditDues({ method }: { method: PaymentMethod }) {
   return (
     <>
       <BillingTimeline statements={statements} today={now} />
-      {isError && <p className="py-2 text-tinta-suave">No pudimos cargar lo que debes con {method.name}.</p>}
+      {isError && !pending && (
+        <div role="alert" className="flex items-center gap-3 py-2">
+          <p className="min-w-0 flex-1 text-tinta-suave">No pudimos cargar lo que debes con {method.name}.</p>
+          <Button onClick={() => refetch()} disabled={isFetching}>
+            Reintentar
+          </Button>
+        </div>
+      )}
       {pending && dues.length === 0 && (
         <p className="py-2 text-tinta-suave">
           No debes nada. Lo que compres hoy lo pagas el {formatDay(statements[1].payment)}.

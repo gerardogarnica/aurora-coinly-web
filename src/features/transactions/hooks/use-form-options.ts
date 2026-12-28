@@ -32,5 +32,5 @@ export function useFormOptions() {
         }
       : null
 
-  return { options, failed: [categories, methods, wallets].find((query) => query.isError) }
+  return { options, failed: [categories, methods, wallets].find((query) => query.isError && !query.data) }
 }

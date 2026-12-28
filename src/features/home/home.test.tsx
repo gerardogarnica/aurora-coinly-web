@@ -113,8 +113,8 @@ describe('the home screen', () => {
     const router = openSignedIn('/inicio')
     const coins = await screen.findByRole('list', { name: 'Gasto de diciembre por categoría' })
     expect(within(coins).getAllByRole('link').map((coin) => coin.getAttribute('aria-label'))).toEqual([
-      'Vivienda: 420.10',
-      'Víveres: 412.38',
+      'Vivienda 420.10',
+      'Víveres 412.38',
     ])
     expect(within(screen.getByRole('region', { name: 'Gasto del mes' })).getByText('832.48')).toBeInTheDocument()
 

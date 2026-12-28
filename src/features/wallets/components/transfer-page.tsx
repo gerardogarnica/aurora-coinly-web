@@ -39,7 +39,7 @@ export function TransferPage() {
   return (
     <>
       <PageHeader title="Transferir" back={{ to: closeTo, label: 'Cerrar', close: true }} />
-      {query.isError && <QueryError title="No pudimos cargar tus cuentas" query={query} />}
+      {query.isError && !query.data && <QueryError title="No pudimos cargar tus cuentas" query={query} />}
       {query.isPending && (
         <div className="contenedor pt-6">
           <ListSkeleton rows={2} />

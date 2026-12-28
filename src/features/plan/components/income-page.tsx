@@ -11,7 +11,7 @@ import { amountIn } from '../lib/schedule'
 import { createExpectedIncome, type ExpectedIncome, type NewSchedule } from '../services/plan.service'
 import { AvailableChange } from './available-change'
 import { CurrencyField } from './currency-field'
-import { FormGate } from './form-gate'
+import { FormGate } from '@/shared/components/form-gate'
 import { MonthlyAmountForm } from './monthly-amount-form'
 import { RemoveButton } from './remove-button'
 

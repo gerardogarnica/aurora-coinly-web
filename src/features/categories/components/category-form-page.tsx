@@ -8,12 +8,11 @@ import { Button } from '@/components/ui/button'
 import { PillGroup } from '@/components/ui/pill-group'
 import { ColorGrid, IconGrid } from '@/shared/components/choice-grids'
 import { Coin } from '@/shared/components/coin'
+import { FormGate } from '@/shared/components/form-gate'
 import { FormError } from '@/shared/components/form-error'
 import { FormBody, FormFooter } from '@/shared/components/form-layout'
-import { ListSkeleton } from '@/shared/components/list-skeleton'
 import { NameField } from '@/shared/components/name-field'
 import { PageHeader } from '@/shared/components/page-header'
-import { QueryError } from '@/shared/components/query-error'
 import { CATEGORY_TYPES } from '../constants/labels'
 import { categoryPath } from '../constants/paths'
 import { useCategories, useCategoryMutation } from '../hooks/use-categories'
@@ -71,12 +70,14 @@ export function EditCategoryPage() {
     updateCategory(id, { name, icon, color, notes: category?.notes ?? null }),
   )
 
-  if (query.isError) return <QueryError title="No pudimos cargar la categoría" query={query} />
   if (!query.data) {
     return (
-      <div className="contenedor pt-6">
-        <ListSkeleton />
-      </div>
+      <FormGate
+        title="Editar categoría"
+        closeTo={categoryPath(id)}
+        failed={query.isError ? query : undefined}
+        failedTitle="No pudimos cargar la categoría"
+      />
     )
   }
   // The API doesn't let an archived category change.

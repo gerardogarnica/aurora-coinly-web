@@ -10,7 +10,7 @@ const LINKS = [...NAV_ITEMS, { label: 'Categorías', to: CATEGORIES_PATH }]
 
 export function DesktopNav() {
   return (
-    <div className="hidden bg-patina lg:block">
+    <header className="hidden bg-patina lg:block">
       <div className="contenedor flex items-center gap-7 pt-4.5">
         <Link to={HOME_PATH} className="text-2xl font-extrabold">
           Coinly
@@ -37,6 +37,6 @@ export function DesktopNav() {
         </Link>
         <ProfileLink className="-ml-3" />
       </div>
-    </div>
+    </header>
   )
 }

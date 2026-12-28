@@ -28,18 +28,16 @@ export function WalletHistory({ wallet }: { wallet: Wallet }) {
 
   return (
     <section aria-label={`Historial de ${wallet.name}`}>
-      <button
-        type="button"
-        onClick={() => setIsChoosing(true)}
-        className="flex min-h-11 items-center gap-1 text-[1.1875rem] font-bold"
-      >
-        <span className="sr-only">Cambiar el mes: </span>
-        {formatMonth(month)}
-        <ChevronDown aria-hidden="true" size={20} />
-      </button>
+      <h2 className="text-[1.1875rem] font-bold">
+        <button type="button" onClick={() => setIsChoosing(true)} className="flex min-h-11 items-center gap-1">
+          <span className="sr-only">Cambiar el mes: </span>
+          {formatMonth(month)}
+          <ChevronDown aria-hidden="true" size={20} />
+        </button>
+      </h2>
 
       {query.isPending && <ListSkeleton rows={4} />}
-      {query.isError && <QueryError title="No pudimos cargar el historial" query={query} />}
+      {query.isError && !query.data && <QueryError title="No pudimos cargar el historial" query={query} />}
       {query.data?.length === 0 && <p className="py-4 text-tinta-suave">Sin movimientos este mes.</p>}
 
       {days.map((day) => (

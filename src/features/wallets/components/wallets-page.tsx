@@ -49,9 +49,9 @@ export function WalletsPage() {
       {selected && <WalletBand wallet={selected} methods={methodsQuery.data} canTransfer={wallets.length > 1} />}
 
       <div className="contenedor pt-3 lg:grid lg:grid-cols-3 lg:gap-12 lg:pt-6">
-        <section aria-label="Tus cuentas" className={cn('min-w-0', (id || showsMethods) && 'hidden lg:block')}>
+        <section aria-label="Tus cuentas" className={cn('min-w-0', ((id && walletsQuery.data) || showsMethods) && 'hidden lg:block')}>
           {walletsQuery.isPending && <ListSkeleton />}
-          {walletsQuery.isError && <QueryError title="No pudimos cargar tus cuentas" query={walletsQuery} />}
+          {walletsQuery.isError && !walletsQuery.data && <QueryError title="No pudimos cargar tus cuentas" query={walletsQuery} />}
           {walletsQuery.data && (
             <WalletList wallets={walletsQuery.data} methods={methods} selectedId={id} shownId={shown?.walletId} />
           )}
@@ -108,7 +108,7 @@ export function WalletsPage() {
             <IconLink to={NEW_METHOD_PATH} icon={Plus} label="Crear método de pago" className="-my-2 -mr-2.5" />
           </div>
           {methodsQuery.isPending && <ListSkeleton rows={4} />}
-          {methodsQuery.isError && <QueryError title="No pudimos cargar tus métodos de pago" query={methodsQuery} />}
+          {methodsQuery.isError && !methodsQuery.data && <QueryError title="No pudimos cargar tus métodos de pago" query={methodsQuery} />}
           {methodsQuery.data && <MethodList methods={methods} />}
         </section>
       </div>
@@ -235,21 +235,21 @@ function WalletBand({ wallet, methods, canTransfer }: WalletBandProps) {
         )}
       </p>
       {!wallet.isArchived && (
-        <div className="absolute inset-x-5 bottom-0 flex translate-y-1/2 gap-2">
+        <div className="@container absolute inset-x-5 bottom-0 flex translate-y-1/2 gap-2">
           {canTransfer && (
             <Link
               to={transferFromPath(wallet.walletId)}
-              className={cn(buttonVariants({ variant: 'principal', size: 'lg' }), 'flex-1 px-2 text-base')}
+              className={cn(buttonVariants({ variant: 'principal', size: 'lg' }), 'flex-1 px-1 text-base')}
             >
-              <ArrowLeftRight aria-hidden="true" size={19} strokeWidth={2.6} />
+              <ArrowLeftRight aria-hidden="true" size={19} strokeWidth={2.6} className="@max-[17rem]:hidden" />
               Transferir
             </Link>
           )}
           <Link
             to={adjustBalancePath(wallet.walletId)}
-            className={cn(buttonVariants({ size: 'lg' }), 'flex-1 border-tinta px-2 text-base')}
+            className={cn(buttonVariants({ size: 'lg' }), 'flex-1 border-tinta px-1 text-base')}
           >
-            <SlidersHorizontal aria-hidden="true" size={18} />
+            <SlidersHorizontal aria-hidden="true" size={18} className="@max-[17rem]:hidden" />
             Ajustar saldo
           </Link>
         </div>

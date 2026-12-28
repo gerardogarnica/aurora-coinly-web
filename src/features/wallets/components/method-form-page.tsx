@@ -8,12 +8,11 @@ import { OptionList } from '@/components/ui/option-list'
 import { PillGroup } from '@/components/ui/pill-group'
 import { SwitchField } from '@/components/ui/switch-field'
 import { Box } from '@/shared/components/box'
+import { FormGate } from '@/shared/components/form-gate'
 import { FormError } from '@/shared/components/form-error'
 import { FormBody, FormFooter } from '@/shared/components/form-layout'
-import { ListSkeleton } from '@/shared/components/list-skeleton'
 import { NameField } from '@/shared/components/name-field'
 import { PageHeader } from '@/shared/components/page-header'
-import { QueryError } from '@/shared/components/query-error'
 import { dayBefore, formatDay, today } from '@/shared/lib/dates'
 import { formatMoney } from '@/shared/lib/money'
 import { CREDIT_BOX, METHOD_TYPES } from '../constants/labels'
@@ -25,6 +24,9 @@ import { createMethod, updateMethod, type MethodUpdate, type PaymentMethod } fro
 import type { Wallet } from '../services/wallets.service'
 import { BillingTimeline } from './billing-timeline'
 
+const NEW_TITLE = 'Nuevo método de pago'
+const EDIT_TITLE = 'Editar método de pago'
+
 /** Creates a payment method or, with an id in the address, edits it. */
 export function MethodFormPage() {
   const { id } = useParams()
@@ -33,13 +35,14 @@ export function MethodFormPage() {
   const methodsQuery = useMethods()
   const method = methodsQuery.data?.find((item) => item.paymentMethodId === id)
 
-  const failed = walletsQuery.isError ? walletsQuery : methodsQuery.isError ? methodsQuery : null
-  if (failed) return <QueryError title="No pudimos cargar tus cuentas y métodos" query={failed} />
   if (!walletsQuery.data || !methodsQuery.data) {
     return (
-      <div className="contenedor pt-6">
-        <ListSkeleton />
-      </div>
+      <FormGate
+        title={id ? EDIT_TITLE : NEW_TITLE}
+        closeTo={METHODS_PATH}
+        failed={[walletsQuery, methodsQuery].find((query) => query.isError && !query.data)}
+        failedTitle="No pudimos cargar tus cuentas y métodos"
+      />
     )
   }
   if (id && (!method || method.isArchived)) return <Navigate to={METHODS_PATH} replace />
@@ -112,7 +115,7 @@ function MethodFields({ method, wallets, preferredWalletId, isFirst }: MethodFie
       onSubmit={handleSubmit((values) => save(values, { onSuccess: () => navigate(METHODS_PATH, { replace: true }) }))}
     >
       <PageHeader
-        title={method ? 'Editar método de pago' : 'Nuevo método de pago'}
+        title={method ? EDIT_TITLE : NEW_TITLE}
         back={{ to: METHODS_PATH, label: 'Cerrar sin guardar', close: true }}
       >
         <NameField

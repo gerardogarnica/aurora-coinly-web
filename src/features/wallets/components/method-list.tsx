@@ -46,7 +46,7 @@ export function MethodList({ methods }: { methods: PaymentMethod[] }) {
       ))}
       {immediate.length > 0 && (
         <section className={cn(credit.length > 0 && 'border-t-2 border-patina-clara pt-3')}>
-          <h3 className="text-[1.1875rem] font-bold">De contado</h3>
+          <h2 className="text-[1.1875rem] font-bold">De contado</h2>
           {immediate.map((method) => (
             <MethodItem key={method.paymentMethodId} {...itemProps(method)} />
           ))}

@@ -77,7 +77,7 @@ function RegisterForm({ options }: { options: FormOptions }) {
     <>
       <IconLink to={TRANSACTIONS_PATH} icon={X} label="Cerrar sin guardar" className="-ml-3" />
       <h1 className="sr-only">Registrar {isPlanned ? 'un plan' : `un ${noun}`}</h1>
-      <div role="group" aria-label="Qué registras" className="ml-auto flex gap-0.5 lg:mr-auto">
+      <div role="group" aria-label="Qué registras" className="ml-auto flex flex-wrap justify-end gap-0.5 lg:mr-auto">
         {TABS.map(({ value, label }) => (
           <button
             key={value}

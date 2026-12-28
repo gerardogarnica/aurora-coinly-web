@@ -65,6 +65,14 @@ Cifra principal 64–80 px en móvil y 72–116 px en escritorio; texto 17 px; s
 - **Conteos en selectores:** entre paréntesis, «Gasto (13)».
 - **Límite de categorías:** Inicio muestra 5 en móvil y 7 en escritorio, más la pila. Registrar muestra las 7 más usadas y «Ver todas».
 
+## Estados y accesibilidad
+
+- **Cargando:** la cabecera con su título y la silueta de una lista. **Vacío:** qué falta y el botón para crearlo. **Error:** qué no se pudo cargar, por qué y «Reintentar»; si ya no existe, «Volver».
+- Si falla una actualización, se queda lo que había y un aviso lo dice. Nunca se esconden datos ya cargados.
+- Toda pantalla tiene un `h1`, un `title` en su ruta y, si es un formulario, su salida, también mientras carga o si falla.
+- Al cambiar de pantalla, el foco pasa al contenido. «Saltar al contenido» es la primera parada del teclado.
+- Con el texto agrandado se quitan los iconos decorativos, no las palabras.
+
 ## Montos y textos
 
 - Punto decimal y coma de miles: `1,384.75`. El formato vive en una sola función, para poder hacerlo configurable.

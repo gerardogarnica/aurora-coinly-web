@@ -146,7 +146,7 @@ it('shows the history of an account by day, in Spanish, and another month', asyn
 
   const history = await screen.findByRole('region', { name: 'Historial de Cuenta corriente' })
   await within(history).findByText('Internet')
-  expect(within(history).getAllByRole('heading').map((day) => day.textContent)).toEqual([
+  expect(within(history).getAllByRole('heading', { level: 3 }).map((day) => day.textContent)).toEqual([
     'Miércoles 23',
     'Martes 22',
     'Martes 1',

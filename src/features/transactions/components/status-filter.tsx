@@ -12,7 +12,7 @@ interface StatusFilterProps {
 /** The three faces of the coin. Tapping the chosen one again shows everything. */
 export function StatusFilter({ value, onChange }: StatusFilterProps) {
   return (
-    <div role="group" aria-label="Estado" className="flex gap-1.5">
+    <div role="group" aria-label="Estado" className="@container flex w-full gap-1.5">
       {STATUSES.map((status) => {
         const isChosen = status === value
         return (
@@ -29,7 +29,8 @@ export function StatusFilter({ value, onChange }: StatusFilterProps) {
             <span
               aria-hidden="true"
               className={cn(
-                'size-4 shrink-0 rounded-full border-[1.8px] border-current',
+                // With enlarged text, the words need its space.
+                'size-4 shrink-0 rounded-full border-[1.8px] border-current @max-[17rem]:hidden',
                 status === 'Planned' && 'border-dashed',
                 status === 'Pending' && 'bg-linear-to-t from-current from-50% to-transparent to-50%',
                 status === 'Paid' && 'bg-current',

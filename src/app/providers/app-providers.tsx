@@ -14,6 +14,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
       </div>
       <Toaster
         position="top-center"
+        containerAriaLabel="Avisos"
         toastOptions={{
           unstyled: true,
           classNames: {

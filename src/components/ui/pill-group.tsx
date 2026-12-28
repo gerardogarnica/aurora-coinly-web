@@ -23,7 +23,7 @@ export function PillGroup<Value extends string>({
   className,
 }: PillGroupProps<Value>) {
   return (
-    <div role="group" aria-label={label} className={cn('flex gap-1.5', className)}>
+    <div role="group" aria-label={label} className={cn('flex flex-wrap gap-1.5', className)}>
       {options.map((option) => {
         const isChosen = option.value === value
         return (
@@ -33,7 +33,7 @@ export function PillGroup<Value extends string>({
             aria-pressed={isChosen}
             onClick={() => onChange(option.value)}
             className={cn(
-              'flex-1 rounded-full border-2 px-4 font-semibold whitespace-nowrap transition-colors',
+              'flex-1 rounded-full border-2 px-2 font-semibold lg:px-4 whitespace-nowrap transition-colors',
               size === 'md' ? 'h-12' : 'h-11 text-base',
               isChosen ? 'border-tinta bg-tinta text-papel' : 'border-borde bg-papel hover:border-tinta',
               !isChosen && outline === 'ink' && 'border-tinta hover:bg-patina-clara',

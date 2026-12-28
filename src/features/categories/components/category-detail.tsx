@@ -74,7 +74,7 @@ export function CategoryDetail({ category, siblings }: CategoryDetailProps) {
         )}
       </div>
 
-      <h3 className="text-[1.1875rem] font-bold lg:sr-only">Subcategorías</h3>
+      <h2 className="text-[1.1875rem] font-bold lg:sr-only">Subcategorías</h2>
       {category.isArchived ? (
         <ul>
           {active.length === 0 && <li className="py-2 text-tinta-suave">No tiene subcategorías activas.</li>}

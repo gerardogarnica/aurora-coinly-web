@@ -23,7 +23,7 @@ import { PurposeField } from './purpose-field'
 import { WalletGate } from './wallet-gate'
 
 export function EditWalletPage() {
-  return <WalletGate>{(wallet) => <EditWalletForm key={wallet.walletId} wallet={wallet} />}</WalletGate>
+  return <WalletGate title="Editar cuenta">{(wallet) => <EditWalletForm key={wallet.walletId} wallet={wallet} />}</WalletGate>
 }
 
 function EditWalletForm({ wallet }: { wallet: Wallet }) {

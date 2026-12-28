@@ -6,6 +6,7 @@ import { HOME_PATH } from '@/shared/lib/return-to'
 export function NotFoundPage() {
   return (
     <MessageState
+      isPage
       title="Esta página no existe"
       description="Puede que el enlace esté mal escrito o que ya no sirva."
       action={

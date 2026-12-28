@@ -69,7 +69,9 @@ COI-19 a COI-24 ya están programadas en la API, en `feature/budget-redesign`, s
 
 ## Fase 5: salida a producción
 
-- [ ] Recorrido completo en móvil y escritorio, accesibilidad y estados de carga, vacío y error
+- [x] Accesibilidad y estados de carga, vacío y error de todas las pantallas
+- [ ] Prueba con un lector de pantalla real (VoiceOver o TalkBack) en un teléfono
+- [ ] Recorrido completo contra `staging`
 - [ ] Despliegue conjunto con la API y plan de vuelta atrás
 - [ ] Fusionar en `main` a la vez que se despliega la API
 
@@ -126,3 +128,15 @@ COI-19 a COI-24 ya están programadas en la API, en `feature/budget-redesign`, s
 - Los tests encontraron un fallo: al reabrir algo recién guardado, el formulario podía volver a enviar el último mes anterior. Corregido.
 - `cn` descartaba `text-nota` y `text-cuerpo` si les seguía un color. Corregido en `src/lib/utils.ts`; también afectaba a la lista de movimientos y al inicio.
 - La vista previa del aporte de una meta repite el cálculo de la API (`lib/goal-share.ts`). Si la API cambia ese reparto, hay que cambiarlo ahí.
+
+## Revisión de accesibilidad y estados (2026-12-28)
+
+- El acceso y 34 direcciones revisadas con axe (WCAG 2.2 A y AA): en móvil con datos, sin datos, cargando y con la API caída; en escritorio, con datos. Queda un aviso, un falso positivo en las monedas del inicio: junta el nombre y el monto sin el espacio.
+- También con teclado, sin conexión, con las hojas abiertas y con el texto al 150 %. No se probó con un lector de pantalla real.
+- Fallos corregidos:
+  - Sin conexión, guardar dejaba el botón bloqueado y las listas cargaban sin fin. React Query espera en silencio por defecto; ahora falla y se explica (`networkMode: 'always'`).
+  - Si fallaba la carga al editar una cuenta, un método o una categoría, en móvil no quedaba título ni salida. `FormGate` los conserva en todos los formularios.
+  - `/cuentas/:id` quedaba en blanco en móvil mientras cargaba o si fallaba.
+  - Si fallaba una actualización, algunas pantallas escondían lo que ya mostraban. Ahora lo conservan y un aviso dice que puede no estar al día.
+  - Un presupuesto o una meta que ya no existe ofrecía «Reintentar». Ahora ofrece volver.
+  - La pestaña del navegador decía siempre «Coinly» y el foco se quedaba en el menú al cambiar de pantalla.

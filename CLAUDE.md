@@ -32,6 +32,7 @@ Aurora Coinly Web is a personal finance SPA: React 19, Vite 8, TypeScript, Tailw
 - **Errors:** show `getErrorMessage(error)`, never `error.message`: the API answers in English. Add the API codes a screen can cause to `BY_CODE`.
 - **Money** through `Money` or `formatMoney`. **Dates** through `shared/lib/dates`: never `new Date('YYYY-MM-DD')` or `toISOString()`, which are a day off in Ecuador.
 - **Design:** follow `.interface-design/system.md`. Tailwind's own palette is disabled; colors are the tokens of `src/index.css`. Screens that were never designed are shown to the user before building on them.
+- **Screens:** each route has a `title` in its `handle`. A form that is loading or failed goes through `FormGate`. An error replaces the content only when there is no data: `query.isError && !query.data`.
 - **Tests:** each screen covers its main flow and its errors. MSW has no default handlers, so a test declares every request it makes.
 
 ## Workflow Orchestration

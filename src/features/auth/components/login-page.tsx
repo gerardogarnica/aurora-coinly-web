@@ -3,6 +3,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { Eye, EyeOff } from 'lucide-react'
 import { useForm } from 'react-hook-form'
 import { Navigate, useSearchParams } from 'react-router-dom'
+import { usePageTitle } from '@/app/layout/use-page-title'
 import { useAuthStore } from '@/app/store/auth.store'
 import { Button } from '@/components/ui/button'
 import { TextField } from '@/components/ui/text-field'
@@ -13,6 +14,7 @@ import { loginSchema, type LoginForm } from '../schemas/login.schema'
 import { LoginCoins } from './login-coins'
 
 export function LoginPage() {
+  usePageTitle()
   const hasSession = useAuthStore((state) => state.user !== null)
   const [searchParams] = useSearchParams()
 

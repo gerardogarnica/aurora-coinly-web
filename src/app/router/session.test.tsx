@@ -36,7 +36,7 @@ it('asks to sign in, returns to the requested page and signs out', async () => {
   expect(router.state.location.pathname).toBe('/cuentas')
   expect(localStorage.getItem(ACCESS_TOKEN_KEY)).toBe('access')
 
-  fireEvent.click(screen.getAllByRole('link', { name: 'Tu perfil' })[0])
+  fireEvent.click(screen.getAllByRole('link', { name: 'Tu perfil, AP' })[0])
   await screen.findByRole('heading', { name: 'Ana Paz' })
   fireEvent.click(screen.getByRole('button', { name: 'Cerrar sesión' }))
 

@@ -37,7 +37,7 @@ export function PayPage() {
   const methodsQuery = useMethods()
   const walletsQuery = useWallets()
   const pendingQuery = usePendingTransactions()
-  const failed = [methodsQuery, walletsQuery, pendingQuery].find((query) => query.isError)
+  const failed = [methodsQuery, walletsQuery, pendingQuery].find((query) => query.isError && !query.data)
 
   const method = methodsQuery.data?.find((item) => item.paymentMethodId === methodId)
   const dues = groupByDue(pendingQuery.data ?? [], methodId)

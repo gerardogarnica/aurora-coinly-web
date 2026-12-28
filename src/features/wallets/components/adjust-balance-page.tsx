@@ -30,7 +30,7 @@ function canUseYesterday(): boolean {
 }
 
 export function AdjustBalancePage() {
-  return <WalletGate>{(wallet) => <AdjustBalanceForm key={wallet.walletId} wallet={wallet} />}</WalletGate>
+  return <WalletGate title="Ajustar saldo">{(wallet) => <AdjustBalanceForm key={wallet.walletId} wallet={wallet} />}</WalletGate>
 }
 
 function AdjustBalanceForm({ wallet }: { wallet: Wallet }) {

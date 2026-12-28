@@ -17,7 +17,7 @@ import { amountIn, hasEnded } from '../lib/schedule'
 import { createContribution, type Contribution, type NewSchedule } from '../services/plan.service'
 import { AvailableChange } from './available-change'
 import { ChoiceStep } from './choice-step'
-import { FormGate } from './form-gate'
+import { FormGate } from '@/shared/components/form-gate'
 import { MonthlyAmountForm } from './monthly-amount-form'
 import { RemoveButton } from './remove-button'
 

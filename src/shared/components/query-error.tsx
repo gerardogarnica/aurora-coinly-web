@@ -15,8 +15,14 @@ export function QueryError({ title, query }: QueryErrorProps) {
       title={title}
       description={getErrorMessage(query.error)}
       action={
-        <Button onClick={() => query.refetch()} disabled={query.isFetching}>
-          Reintentar
+        <Button
+          onClick={() => query.refetch()}
+          disabled={query.isFetching}
+          // Without it, pressing the button with a keyboard loses the focus.
+          focusableWhenDisabled
+          className="data-disabled:opacity-55"
+        >
+          {query.isFetching ? 'Reintentando…' : 'Reintentar'}
         </Button>
       }
     />

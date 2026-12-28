@@ -104,7 +104,7 @@ function SpendingCoin({ category: { categoryId, name, icon, color, amount }, coi
   return (
     <Link
       to={categoryListPath(categoryId)}
-      aria-label={`${name}: ${text}`}
+      aria-label={`${name} ${text}`}
       style={{ ...placeOf(coin), background: fill, boxShadow: radius >= 46 ? coinEdge(fill) : undefined }}
       className={COIN_CLASS}
     >

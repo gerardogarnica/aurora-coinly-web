@@ -5,9 +5,14 @@ import { MessageState } from '@/shared/components/message-state'
 export function RouteError() {
   return (
     <MessageState
+      isPage
       isError
       title="No pudimos abrir esta pantalla"
-      description="Vuelve a cargarla. Lo que ya guardaste no se pierde."
+      description={
+        navigator.onLine
+          ? 'Vuelve a cargarla. Lo que ya guardaste no se pierde.'
+          : 'Parece que no tienes internet. Vuelve a cargarla cuando regrese la conexión.'
+      }
       action={
         <Button variant="principal" onClick={() => window.location.reload()}>
           Volver a cargar

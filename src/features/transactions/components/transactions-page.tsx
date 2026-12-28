@@ -41,7 +41,7 @@ export function TransactionsPage() {
   const visible = all.filter((transaction) => matchesFilters(transaction, filters))
   const groups = groupTransactions(visible)
   const shownId = id ?? groups.days[0]?.transactions[0].transactionId ?? groups.planned[0]?.transactionId
-  const failed = [monthQuery, voidedQuery, overdueQuery].find((query) => query.isError)
+  const failed = [monthQuery, voidedQuery, overdueQuery].find((query) => query.isError && !query.data)
 
   return (
     <>
@@ -73,6 +73,8 @@ export function TransactionsPage() {
         </section>
 
         <div className={cn('min-w-0 lg:block', !id && 'hidden')}>
+          {/* The list's title is hidden on a phone, and this one has only what the transaction says. */}
+          {id && <h1 className="sr-only lg:hidden">Movimiento</h1>}
           {shownId && (
             <TransactionDetail
               key={shownId}
