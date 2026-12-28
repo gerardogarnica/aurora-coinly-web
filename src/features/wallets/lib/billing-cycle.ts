@@ -31,6 +31,14 @@ export function getStatements(cutoffDay: number, paymentDay: number, today: stri
   return [statementOf(lastCutoffMonth), statementOf(lastCutoffMonth + 1)]
 }
 
+/** When a purchase made with a credit method has to be paid. */
+export function getPaymentDay(
+  method: { statementCutoffDay: number | null; suggestedPaymentDay: number | null },
+  purchaseDay: string,
+): string {
+  return getStatements(method.statementCutoffDay ?? 1, method.suggestedPaymentDay ?? 1, purchaseDay)[1].payment
+}
+
 /** Where each day goes on a line, in percent: to scale, but never so close that labels collide. */
 export function placeDays(days: string[], minGap = 15): number[] {
   const times = days.map((day) => parseDay(day).getTime())

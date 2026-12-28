@@ -1,7 +1,7 @@
 # Plan: web de Coinly 2.0
 
 **Fecha:** 2026-12-28
-**Estado:** aprobado el 2026-12-28. Fase 1 en curso, en `feature/coinly-2.0`. De la fase 0 faltan las aprobaciones.
+**Estado:** aprobado el 2026-12-28. Fases 0 a 2 programadas en `feature/coinly-2.0`. Falta probarlas contra `staging`; sigue la fase 3.
 
 ## Decisiones tomadas
 
@@ -22,7 +22,7 @@
 - [x] Acceso, rutas protegidas y cierre de sesión
 - [x] Docker, nginx y CI (lint, build, tests en trabajos paralelos)
 
-- [ ] Aprobar las pantallas nuevas: acceso, perfil provisional y botón de perfil en el menú de escritorio
+- [x] Aprobar las pantallas nuevas: acceso, perfil provisional y botón de perfil en el menú de escritorio (2026-12-28)
 - [ ] Iniciar sesión con una cuenta real de `staging`
 - [x] Publicar la rama
 - [ ] Con aprobación, fusionarla en `staging`
@@ -44,9 +44,10 @@
 
 ## Fase 2: transacciones
 
-- [ ] Registrar gasto e ingreso, y planificar
-- [ ] Lista con filtros por estado, cuenta, método y categoría
-- [ ] Confirmar, editar, anular, eliminar planificadas, pagar varias a crédito y deshacer un pago
+- [x] Dibujar y aprobar las siete pantallas de movimientos (2026-12-28)
+- [x] Registrar gasto e ingreso, y planificar
+- [x] Lista con filtros por estado, cuenta, método y categoría
+- [x] Confirmar, editar, anular, eliminar planificadas, pagar varias a crédito y deshacer un pago
 
 **Listo cuando:** se registra un gasto desde el móvil en menos de diez segundos y cada acción actualiza los saldos.
 
@@ -97,3 +98,12 @@ COI-19 a COI-24 ya están programadas en la API, en `feature/budget-redesign`, s
 - El navegador encontró un fallo que los tests no veían: al archivar una cuenta, a veces se quedaba en su detalle. Corregido.
 - **Pendiente en la API:** su «hoy» es el de UTC. Desde las 19:00 de Ecuador, «ayer» queda fuera del plazo para ajustar un saldo, así que la web no lo ofrece a esa hora.
 - Los aportes de ahorro («Faltan 50.00») llegan con la fase 4, y el botón «Pagar» de la Visa, con la fase 2.
+
+## Revisión de la fase 2 (2026-12-28)
+
+- Movimientos completos: lista, filtros, búsqueda, detalle, registrar, planificar, confirmar, editar, pagar la tarjeta, deshacer un pago, anular y eliminar.
+- Comprobado: lint, compilación, tests y recorrido a 320, 390 y 1280 px contra una copia local de la API de `feature/budget-redesign`. Diez acciones, cada una con su resultado y su saldo leídos en la API.
+- El navegador encontró dos fallos: al eliminar se volvía a pedir el movimiento borrado, y un nombre de categoría se partía a 320 px. Corregidos.
+- **Corregido de la fase 1:** la web aceptaba nombres de 1 o 2 letras y la API exige 3.
+- **Sin dibujo previo, por revisar:** editar un movimiento (reutiliza el formulario de registrar), elegir el mes, «Agregar una nota» y los planificados de meses anteriores que siguen sin confirmar.
+- La medida de «menos de diez segundos» falta comprobarla con una persona y su móvil. El recorrido mínimo es escribir el monto, tocar la categoría y guardar.

@@ -1,0 +1,5 @@
+export { ConfirmPage } from './components/confirm-page'
+export { EditTransactionPage } from './components/edit-transaction-page'
+export { PayPage } from './components/pay-page'
+export { RegisterPage } from './components/register-page'
+export { TransactionsPage } from './components/transactions-page'

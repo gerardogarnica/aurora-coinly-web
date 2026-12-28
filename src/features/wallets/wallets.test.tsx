@@ -4,7 +4,7 @@ import { beforeEach, expect, it, vi } from 'vitest'
 import { apiError, openSignedIn } from '@/test/app'
 import { apiUrl, server } from '@/test/msw-server'
 import type { PaymentMethod } from './services/methods.service'
-import type { PendingTransaction } from './services/pending.service'
+import type { Transaction } from '@/features/transactions/services/transactions.service'
 import type { Wallet, WalletOperation } from './services/wallets.service'
 
 const wallet = (id: string, name: string, balance: number, extra: Partial<Wallet> = {}): Wallet => ({
@@ -56,9 +56,10 @@ const pending = (id: string, amount: number, maxPaymentDate: string, method = VI
   ({
     transactionId: id,
     amount,
+    currency: 'USD',
     maxPaymentDate,
     paymentMethod: { paymentMethodId: method.paymentMethodId, name: method.name, type: method.type },
-  }) as PendingTransaction
+  }) as Transaction
 
 const operation = (id: string, extra: Partial<WalletOperation>): WalletOperation => ({
   operationId: id,
@@ -83,7 +84,7 @@ const HISTORY = [
   operation('3', {}),
 ]
 
-function apiHas({ wallets = [BANK, CASH, FUND, OLD], methods = [DEBIT, VISA], due = [] as PendingTransaction[] } = {}) {
+function apiHas({ wallets = [BANK, CASH, FUND, OLD], methods = [DEBIT, VISA], due = [] as Transaction[] } = {}) {
   server.use(
     http.get(apiUrl('/wallets'), () => HttpResponse.json(wallets)),
     http.get(apiUrl('/methods'), () => HttpResponse.json(methods)),
@@ -182,7 +183,7 @@ it('adds up what each payment date of a credit method takes', async () => {
   const visa = await screen.findByRole('region', { name: 'Visa' })
   await within(visa).findByText('250.67')
   expect(within(visa).getAllByRole('listitem').map((due) => due.textContent)).toEqual([
-    'Tocaba pagar el 5 de diciembreYa venció10.00',
+    'Tocaba pagar el 5 de diciembreYa venció10.00Pagar',
     'Pagas el 5 de eneroYa cerró250.67',
     'Pagas el 5 de febreroSuma compras hasta el 19 de enero161.71',
   ])

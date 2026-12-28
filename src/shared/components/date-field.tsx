@@ -1,5 +1,5 @@
 import { CalendarDays } from 'lucide-react'
-import { formatDay, today } from '@/shared/lib/dates'
+import { formatDay, formatShortDay, today } from '@/shared/lib/dates'
 
 interface DateFieldProps {
   label: string
@@ -7,16 +7,18 @@ interface DateFieldProps {
   onChange: (day: string) => void
   min?: string
   max?: string
+  /** `28 dic`: for half the width of a phone. */
+  short?: boolean
 }
 
 /** A pill with the date in words. The device's own picker opens over it. */
-export function DateField({ label, value, onChange, min, max }: DateFieldProps) {
+export function DateField({ label, value, onChange, min, max, short = false }: DateFieldProps) {
   return (
     <div className="relative flex h-12.5 items-center justify-center gap-2 rounded-full border-2 border-borde font-semibold transition-colors hover:border-tinta has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-tinta">
       <CalendarDays aria-hidden="true" size={18} />
       <span aria-hidden="true">
         {value === today() && 'Hoy, '}
-        {formatDay(value)}
+        {short ? formatShortDay(value) : formatDay(value)}
       </span>
       <input
         type="date"

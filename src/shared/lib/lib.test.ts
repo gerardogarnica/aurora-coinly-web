@@ -14,6 +14,7 @@ import {
 } from './dates'
 import { formatMoney, parseMoney } from './money'
 import { buildLoginPath, getSafeReturnTo } from './return-to'
+import { nameSchema } from './name-schema'
 
 describe('formatMoney', () => {
   it.each([
@@ -132,5 +133,14 @@ describe('returnTo', () => {
 
   it.each(['//evil.com', '/\\evil.com', 'https://evil.com', '/\t/evil.com', '/acceso', null])('refuses %j', (raw) => {
     expect(getSafeReturnTo(raw)).toBeNull()
+  })
+})
+
+describe('nameSchema', () => {
+  it('asks for the three letters the API needs, without counting the spaces around', () => {
+    const problem = (name: string) => nameSchema.safeParse(name).error?.issues[0].message
+    expect(problem('  ')).toBe('Escribe un nombre')
+    expect(problem(' Té ')).toBe('Usa al menos 3 letras')
+    expect(problem(' Pan ')).toBeUndefined()
   })
 })

@@ -1,7 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { queryKeys } from '@/shared/api/query-keys'
 import { getMethods } from '../services/methods.service'
-import { getPendingTransactions } from '../services/pending.service'
 import { getWalletHistory, getWallets } from '../services/wallets.service'
 
 /** Every wallet, archived ones included: the screens filter what they show. */
@@ -18,11 +17,10 @@ export function useMethods() {
   return useQuery({ queryKey: queryKeys.methods(), queryFn: getMethods })
 }
 
-export function usePendingTransactions() {
-  return useQuery({ queryKey: queryKeys.pendingTransactions(), queryFn: getPendingTransactions })
-}
-
-/** A change to the wallets or the methods. It stays pending until the screens show it. */
+/**
+ * A change to the wallets or the methods. It stays pending until the screens show it. Transactions
+ * carry the names of both.
+ */
 export function useWalletMutation<Variables = void, Result = void>(
   mutationFn: (variables: Variables) => Promise<Result>,
 ) {
@@ -34,6 +32,7 @@ export function useWalletMutation<Variables = void, Result = void>(
       Promise.all([
         queryClient.invalidateQueries({ queryKey: queryKeys.wallets() }),
         queryClient.invalidateQueries({ queryKey: queryKeys.methods() }),
+        queryClient.invalidateQueries({ queryKey: queryKeys.transactions() }),
       ]),
   })
 }

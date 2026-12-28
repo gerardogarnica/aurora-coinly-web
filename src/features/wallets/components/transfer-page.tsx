@@ -1,12 +1,10 @@
 import { useState } from 'react'
-import { ArrowDownUp, Check, ChevronDown } from 'lucide-react'
+import { ArrowDownUp } from 'lucide-react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { WALLETS_PATH } from '@/app/layout/nav-items'
 import { Button } from '@/components/ui/button'
 import { buttonVariants } from '@/components/ui/button-variants'
-import { Sheet } from '@/components/ui/sheet'
 import { AmountInput } from '@/shared/components/amount-input'
-import { Box } from '@/shared/components/box'
 import { DateField } from '@/shared/components/date-field'
 import { FormError } from '@/shared/components/form-error'
 import { ListSkeleton } from '@/shared/components/list-skeleton'
@@ -18,7 +16,7 @@ import { formatMoney, parseMoney } from '@/shared/lib/money'
 import { walletPath } from '../constants/paths'
 import { useWalletMutation, useWallets } from '../hooks/use-wallets'
 import { transferBetweenWallets, type Wallet } from '../services/wallets.service'
-import { WalletRow } from './wallet-row'
+import { WalletCard, WalletSheet } from './wallet-card'
 
 export function TransferPage() {
   const [searchParams] = useSearchParams()
@@ -128,7 +126,7 @@ function TransferFields({ wallets, fromId }: { wallets: Wallet[]; fromId: string
 
       <div className="contenedor pt-5.5">
         <div className="mx-auto max-w-lg">
-          <EndCard label="Sale de" wallet={source} change={-(amount ?? 0)} onClick={() => setChoosing('source')} />
+          <WalletCard label="Sale de" wallet={source} change={-(amount ?? 0)} onClick={() => setChoosing('source')} />
           <button
             type="button"
             aria-label="Intercambiar las cuentas"
@@ -137,7 +135,7 @@ function TransferFields({ wallets, fromId }: { wallets: Wallet[]; fromId: string
           >
             <ArrowDownUp aria-hidden="true" size={21} strokeWidth={2.3} />
           </button>
-          <EndCard
+          <WalletCard
             label="Entra en"
             wallet={destination}
             change={amount ?? 0}
@@ -160,72 +158,14 @@ function TransferFields({ wallets, fromId }: { wallets: Wallet[]; fromId: string
         </div>
       </div>
 
-      <Sheet
+      <WalletSheet
         title={choosing === 'source' ? '¿De dónde sale?' : '¿A dónde entra?'}
         open={choosing !== null}
         onClose={() => setChoosing(null)}
-      >
-        <ul>
-          {wallets.map((wallet) => {
-            const isChosen = wallet === (choosing === 'source' ? source : destination)
-            return (
-              <li key={wallet.walletId}>
-                <button
-                  type="button"
-                  aria-pressed={isChosen}
-                  onClick={() => choose(wallet.walletId)}
-                  className="-mx-2 block w-[calc(100%+1rem)] rounded-2xl px-2 text-left transition-colors hover:bg-patina-clara"
-                >
-                  <WalletRow
-                    wallet={wallet}
-                    end={
-                      <span className="flex items-center gap-2 font-bold">
-                        {formatMoney(wallet.balance)}
-                        {isChosen && <Check aria-hidden="true" size={21} strokeWidth={3} />}
-                      </span>
-                    }
-                  />
-                </button>
-              </li>
-            )
-          })}
-        </ul>
-      </Sheet>
+        wallets={wallets}
+        chosen={choosing === 'source' ? source : destination}
+        onChoose={(wallet) => choose(wallet.walletId)}
+      />
     </form>
-  )
-}
-
-interface EndCardProps {
-  label: string
-  wallet: Wallet
-  /** What the transfer adds to its balance, negative when it comes out. */
-  change: number
-  onClick: () => void
-}
-
-function EndCard({ label, wallet, change, onClick }: EndCardProps) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="flex w-full items-center gap-3.5 rounded-[1.375rem] border-2 border-borde px-4 py-3.5 text-left transition-colors hover:border-tinta"
-    >
-      <Box icon={wallet.icon} color={wallet.color} className="size-12" />
-      <span className="min-w-0 flex-1 leading-snug">
-        <span className="block text-nota text-tinta-suave">{label}</span>
-        <span className="block text-lg font-bold">{wallet.name}</span>
-        <span className="block text-base">
-          {formatMoney(wallet.balance)}
-          {change !== 0 && (
-            <>
-              <span aria-hidden="true"> → </span>
-              <span className="sr-only"> quedará en </span>
-              <strong>{formatMoney(wallet.balance + change)}</strong>
-            </>
-          )}
-        </span>
-      </span>
-      <ChevronDown aria-hidden="true" size={22} />
-    </button>
   )
 }

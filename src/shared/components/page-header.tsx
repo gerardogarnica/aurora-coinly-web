@@ -4,7 +4,7 @@ import { IconLink } from '@/components/ui/icon-button'
 import { cn } from '@/lib/utils'
 
 interface PageHeaderProps {
-  title: string
+  title: ReactNode
   /** Where the arrow goes. `close` shows a cross instead: leaving drops what was typed. */
   back?: { to: string; label: string; close?: boolean }
   /** What sits at the right of the title: a create button, the profile link. */

@@ -7,12 +7,13 @@ interface NavItem {
   icon: LucideIcon
 }
 
+export const TRANSACTIONS_PATH = '/movimientos'
 export const WALLETS_PATH = '/cuentas'
 
 /** The mobile menu. Categories isn't here: on a phone it opens from the profile. */
 export const NAV_ITEMS: NavItem[] = [
   { label: 'Inicio', to: HOME_PATH, icon: House },
-  { label: 'Movimientos', to: '/movimientos', icon: List },
+  { label: 'Movimientos', to: TRANSACTIONS_PATH, icon: List },
   { label: 'Plan', to: '/plan', icon: Target },
   { label: 'Cuentas', to: WALLETS_PATH, icon: Wallet },
 ]

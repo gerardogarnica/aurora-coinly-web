@@ -29,6 +29,13 @@ export function formatFullDay(day: string): string {
   return parseDay(day).toLocaleDateString(LOCALE, { day: 'numeric', month: 'long', year: 'numeric' })
 }
 
+/** `2026-12-26` → `Sáb 26`. */
+export function formatShortWeekday(day: string): string {
+  const date = parseDay(day)
+  const weekday = date.toLocaleDateString(LOCALE, { weekday: 'short' }).replace('.', '')
+  return `${weekday.charAt(0).toUpperCase()}${weekday.slice(1)} ${date.getDate()}`
+}
+
 /** `2026-12-27` → `Domingo 27`. */
 export function formatWeekday(day: string): string {
   const date = parseDay(day)
@@ -47,11 +54,16 @@ export function monthRange(month: string): { from: string; to: string } {
   return { from: `${month}-01`, to: toDay(new Date(year, number, 0)) }
 }
 
+/** `2026-12` → `Diciembre`. */
+export function formatMonthName(month: string): string {
+  const name = parseDay(`${month}-01`).toLocaleDateString(LOCALE, { month: 'long' })
+  return `${name.charAt(0).toUpperCase()}${name.slice(1)}`
+}
+
 /** `2026-12` → `Diciembre`, with the year when it isn't the current one. */
 export function formatMonth(month: string): string {
   const isThisYear = month.startsWith(today().slice(0, 4))
-  const name = parseDay(`${month}-01`).toLocaleDateString(LOCALE, { month: 'long' })
-  return `${name.charAt(0).toUpperCase()}${name.slice(1)}${isThisYear ? '' : ` de ${month.slice(0, 4)}`}`
+  return `${formatMonthName(month)}${isThisYear ? '' : ` de ${month.slice(0, 4)}`}`
 }
 
 /** The months from `first` to `last`, the latest one first. */
@@ -65,10 +77,22 @@ export function monthsBetween(first: string, last: string): string[] {
   }
 }
 
-export function dayBefore(day: string): string {
+export function addDays(day: string, days: number): string {
   const date = parseDay(day)
-  date.setDate(date.getDate() - 1)
+  date.setDate(date.getDate() + days)
   return toDay(date)
+}
+
+export function dayBefore(day: string): string {
+  return addDays(day, -1)
+}
+
+/** `Hoy, 28 de diciembre`, `5 de enero` or, when the year isn't obvious, `5 de enero de 2025`. */
+export function describeDay(day: string): string {
+  const now = today()
+  if (day === now) return `Hoy, ${formatDay(day)}`
+  const isFar = day < addDays(now, -300) || day > addDays(now, 300)
+  return isFar ? formatFullDay(day) : formatDay(day)
 }
 
 /** `2027-01-05` → `5 ene`. */

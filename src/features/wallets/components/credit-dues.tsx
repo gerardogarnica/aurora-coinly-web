@@ -1,6 +1,10 @@
-import { Money } from '@/shared/components/money'
+import { Link } from 'react-router-dom'
+import { buttonVariants } from '@/components/ui/button-variants'
+import { payPath } from '@/features/transactions/constants/paths'
+import { groupByDue } from '@/features/transactions/lib/dues'
 import { dayBefore, formatDay, today } from '@/shared/lib/dates'
-import { usePendingTransactions } from '../hooks/use-wallets'
+import { usePendingTransactions } from '@/features/transactions/hooks/use-transactions'
+import { describeTotals, sumByCurrency } from '@/shared/lib/sum-by-currency'
 import { getStatements, type Statement } from '../lib/billing-cycle'
 import type { PaymentMethod } from '../services/methods.service'
 import { BillingTimeline } from './billing-timeline'
@@ -17,12 +21,7 @@ export function CreditDues({ method }: { method: PaymentMethod }) {
   const now = today()
   const statements = getStatements(method.statementCutoffDay ?? 1, method.suggestedPaymentDay ?? 1, now)
 
-  const cents = new Map<string, number>()
-  for (const { paymentMethod, maxPaymentDate, amount } of pending ?? []) {
-    if (paymentMethod?.paymentMethodId !== method.paymentMethodId) continue
-    cents.set(maxPaymentDate, (cents.get(maxPaymentDate) ?? 0) + Math.round(amount * 100))
-  }
-  const dues = [...cents].sort(([a], [b]) => a.localeCompare(b))
+  const dues = groupByDue(pending ?? [], method.paymentMethodId)
 
   return (
     <>
@@ -34,7 +33,7 @@ export function CreditDues({ method }: { method: PaymentMethod }) {
         </p>
       )}
       <ul>
-        {dues.map(([due, total]) => {
+        {dues.map(({ day: due, transactions }, index) => {
           const { note, isOverdue } = describeDue(due, statements, now)
           return (
             <li key={due} className="flex min-h-14 items-center gap-3">
@@ -48,7 +47,17 @@ export function CreditDues({ method }: { method: PaymentMethod }) {
                   </span>
                 )}
               </span>
-              <Money amount={total / 100} className="text-lg" />
+              <span className="text-lg font-bold">{describeTotals(sumByCurrency(transactions))}</span>
+              {/* Only on the next payment: paying that one leaves the button on the following. */}
+              {index === 0 && (
+                <Link
+                  to={payPath(method.paymentMethodId)}
+                  aria-label={`Pagar ${method.name}`}
+                  className={buttonVariants({ variant: 'principal' })}
+                >
+                  Pagar
+                </Link>
+              )}
             </li>
           )
         })}

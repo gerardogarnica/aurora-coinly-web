@@ -1,5 +1,5 @@
 import { cn } from '@/lib/utils'
-import { formatMoney } from '@/shared/lib/money'
+import { currencySymbol, formatMoney } from '@/shared/lib/money'
 
 interface MoneyProps {
   amount: number
@@ -9,17 +9,20 @@ interface MoneyProps {
   signed?: boolean
   /** Only for the main figure of a screen. */
   symbol?: boolean
+  /** Shown when it isn't dollars. */
+  currency?: string
   className?: string
 }
 
-export function Money({ amount, income = false, signed = false, symbol = false, className }: MoneyProps) {
+export function Money({ amount, income = false, signed = false, symbol = false, currency = 'USD', className }: MoneyProps) {
   const comesIn = income || (signed && amount > 0)
 
   return (
     <span className={cn('font-bold whitespace-nowrap', comesIn && 'text-ingreso', className)}>
       {comesIn && '+'}
-      {symbol && '$'}
+      {symbol && currencySymbol(currency)}
       {formatMoney(amount)}
+      {!symbol && currency !== 'USD' && ` ${currency}`}
     </span>
   )
 }

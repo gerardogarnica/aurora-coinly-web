@@ -8,6 +8,9 @@ import { server } from './msw-server'
 // The first test of a file also loads its screens, which takes longer than the default second in CI.
 configure({ asyncUtilTimeout: 4000 })
 
+// jsdom has no scrolling, and the router restores its position on every screen.
+window.scrollTo = () => {}
+
 // A request no handler covers fails the test instead of reaching the network.
 beforeAll(() => server.listen({ onUnhandledRequest: 'error' }))
 

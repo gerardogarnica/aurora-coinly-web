@@ -1,5 +1,5 @@
 import { Navigate, type RouteObject } from 'react-router-dom'
-import { CATEGORIES_PATH, PROFILE_PATH, REGISTER_PATH, WALLETS_PATH } from '@/app/layout/nav-items'
+import { CATEGORIES_PATH, PROFILE_PATH, REGISTER_PATH, TRANSACTIONS_PATH, WALLETS_PATH } from '@/app/layout/nav-items'
 import { LoginPage } from '@/features/auth/components/login-page'
 import { ProfilePage } from '@/features/profile/components/profile-page'
 import { HOME_PATH, LOGIN_PATH } from '@/shared/lib/return-to'
@@ -11,6 +11,7 @@ import { UpcomingPage } from './upcoming-page'
 
 /** Each feature is its own file, downloaded the first time one of its screens opens. */
 const categories = () => import('@/features/categories/pages')
+const transactions = () => import('@/features/transactions/pages')
 const wallets = () => import('@/features/wallets/pages')
 
 /** For a screen with its own way back: on a phone, the menu would only take its space. */
@@ -27,8 +28,29 @@ export const routes: RouteObject[] = [
         children: [
           { index: true, element: <Navigate to={HOME_PATH} replace /> },
           { path: HOME_PATH, element: <UpcomingPage title="Inicio" /> },
-          { path: '/movimientos', element: <UpcomingPage title="Movimientos" /> },
-          { path: REGISTER_PATH, element: <UpcomingPage title="Registrar" /> },
+          {
+            path: TRANSACTIONS_PATH,
+            children: [
+              { index: true, lazy: async () => ({ Component: (await transactions()).TransactionsPage }) },
+              { path: 'pagar', handle: FOCUSED, lazy: async () => ({ Component: (await transactions()).PayPage }) },
+              { path: ':id', lazy: async () => ({ Component: (await transactions()).TransactionsPage }) },
+              {
+                path: ':id/editar',
+                handle: FOCUSED,
+                lazy: async () => ({ Component: (await transactions()).EditTransactionPage }),
+              },
+              {
+                path: ':id/confirmar',
+                handle: FOCUSED,
+                lazy: async () => ({ Component: (await transactions()).ConfirmPage }),
+              },
+            ],
+          },
+          {
+            path: REGISTER_PATH,
+            handle: FOCUSED,
+            lazy: async () => ({ Component: (await transactions()).RegisterPage }),
+          },
           { path: '/plan', element: <UpcomingPage title="Plan" /> },
           {
             path: WALLETS_PATH,

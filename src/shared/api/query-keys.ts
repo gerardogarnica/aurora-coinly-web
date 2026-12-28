@@ -15,4 +15,11 @@ export const queryKeys = {
   /** Prefix of everything made of transactions. */
   transactions: () => ['transactions'] as const,
   pendingTransactions: () => ['transactions', 'pending'] as const,
+  /** The last weeks, to know which categories are used the most. */
+  recentTransactions: () => ['transactions', 'recent'] as const,
+  /** Planned before this month and never confirmed. */
+  overduePlans: () => ['transactions', 'overdue-plans'] as const,
+  monthTransactions: (month: string) => ['transactions', 'month', month] as const,
+  voidedTransactions: (month: string) => ['transactions', 'month', month, 'voided'] as const,
+  transaction: (id: string) => ['transactions', 'one', id] as const,
 }

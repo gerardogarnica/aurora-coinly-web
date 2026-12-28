@@ -7,7 +7,7 @@ export function useCategories() {
   return useQuery({ queryKey: queryKeys.categories(), queryFn: getCategories })
 }
 
-/** A change to the categories. It stays pending until the list shows it. */
+/** A change to the categories, whose names the transactions carry. It stays pending until the list shows it. */
 export function useCategoryMutation<Variables = void, Result = void>(
   mutationFn: (variables: Variables) => Promise<Result>,
 ) {
@@ -15,6 +15,10 @@ export function useCategoryMutation<Variables = void, Result = void>(
 
   return useMutation({
     mutationFn,
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.categories() }),
+    onSuccess: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: queryKeys.categories() }),
+        queryClient.invalidateQueries({ queryKey: queryKeys.transactions() }),
+      ]),
   })
 }

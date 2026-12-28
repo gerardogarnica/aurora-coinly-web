@@ -10,6 +10,8 @@ interface AmountInputProps {
   placeholder?: string
   /** Shown before the symbol, for an overdrawn balance. */
   negative?: boolean
+  /** On by default: it is what the screen asks first. */
+  autoFocus?: boolean
   /** The id of the text that says what is wrong with it. */
   problemId?: string
 }
@@ -22,6 +24,7 @@ export function AmountInput({
   onChange,
   placeholder = '0.00',
   negative = false,
+  autoFocus = true,
   problemId,
 }: AmountInputProps) {
   const id = useId()
@@ -40,7 +43,7 @@ export function AmountInput({
           id={id}
           inputMode="decimal"
           autoComplete="off"
-          autoFocus
+          autoFocus={autoFocus}
           placeholder={placeholder}
           value={value}
           onChange={(event) => onChange(event.target.value)}

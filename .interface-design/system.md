@@ -54,6 +54,9 @@ Cifra principal 64–80 px en móvil y 72–116 px en escritorio; texto 17 px; s
 - **Menú móvil** en píldora oscura con «+» dorado al centro: Inicio, Movimientos, Plan, Cuentas. Categorías se abre desde el perfil.
 - **Selección en un formulario:** aro y marca ✓. **Elemento abierto en una lista:** fondo `patina-clara`.
 - **Formulario:** el monto arriba, opciones visibles en píldoras, consecuencia del cambio junto al botón («Libre en tu plan 82.00 → 62.00»).
+- **Estado de un movimiento:** moneda con borde discontinuo (planificado), a medias (por pagar), llena (pagado) y monto tachado (anulado).
+- **Lista de movimientos:** primero «Por ocurrir», después cada día con lo que se gastó.
+- **Problema en un formulario:** ocupa el lugar de la consecuencia. Lo que falta se dice al guardar; lo que no alcanza, al momento.
 - **Conteos en selectores:** entre paréntesis, «Gasto (13)».
 - **Límite de categorías:** Inicio muestra 5 en móvil y 7 en escritorio, más la pila. Registrar muestra las 7 más usadas y «Ver todas».
 
