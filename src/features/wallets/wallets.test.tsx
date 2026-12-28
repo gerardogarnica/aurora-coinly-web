@@ -1,0 +1,296 @@
+import { fireEvent, screen, waitFor, within } from '@testing-library/react'
+import { http, HttpResponse } from 'msw'
+import { beforeEach, expect, it, vi } from 'vitest'
+import { apiError, openSignedIn } from '@/test/app'
+import { apiUrl, server } from '@/test/msw-server'
+import type { PaymentMethod } from './services/methods.service'
+import type { PendingTransaction } from './services/pending.service'
+import type { Wallet, WalletOperation } from './services/wallets.service'
+
+const wallet = (id: string, name: string, balance: number, extra: Partial<Wallet> = {}): Wallet => ({
+  walletId: id,
+  name,
+  currencyCode: 'USD',
+  balance,
+  type: 'Daily',
+  purpose: null,
+  allowNegative: false,
+  icon: 'landmark',
+  color: '#8FB8FF',
+  canArchive: false,
+  isArchived: false,
+  notes: null,
+  openedOn: '2026-11-01',
+  lastOperationOn: '2026-12-28',
+  ...extra,
+})
+
+const BANK = wallet('bank', 'Cuenta corriente', 1299.6)
+const CASH = wallet('cash', 'Efectivo', 62.1)
+const FUND = wallet('fund', 'Fondo', 2000, { type: 'Savings', purpose: 'EmergencyFund' })
+const OLD = wallet('old', 'Cuenta vieja', 0, { isArchived: true })
+
+const DEBIT: PaymentMethod = {
+  paymentMethodId: 'debit',
+  name: 'Débito',
+  type: 'Immediate',
+  isDefault: true,
+  wallet: { walletId: 'bank', name: 'Cuenta corriente', type: 'Daily', icon: 'landmark', color: '#8FB8FF', currencyCode: 'USD' },
+  statementCutoffDay: null,
+  suggestedPaymentDay: null,
+  isArchived: false,
+  notes: null,
+}
+const VISA: PaymentMethod = {
+  ...DEBIT,
+  paymentMethodId: 'visa',
+  name: 'Visa',
+  type: 'Credit',
+  isDefault: false,
+  wallet: null,
+  statementCutoffDay: 20,
+  suggestedPaymentDay: 5,
+}
+
+const pending = (id: string, amount: number, maxPaymentDate: string, method = VISA) =>
+  ({
+    transactionId: id,
+    amount,
+    maxPaymentDate,
+    paymentMethod: { paymentMethodId: method.paymentMethodId, name: method.name, type: method.type },
+  }) as PendingTransaction
+
+const operation = (id: string, extra: Partial<WalletOperation>): WalletOperation => ({
+  operationId: id,
+  type: 'Expense',
+  description: 'Internet',
+  date: '2026-12-23',
+  amount: -32,
+  transactionId: null,
+  counterpartWallet: null,
+  ...extra,
+})
+
+const HISTORY = [
+  operation('1', { type: 'InitialBalance', description: 'Initial balance', date: '2026-12-01', amount: 2000 }),
+  operation('2', {
+    type: 'Transfer',
+    description: 'Transfer',
+    date: '2026-12-22',
+    amount: -100,
+    counterpartWallet: { walletId: 'fund', name: 'Fondo' },
+  }),
+  operation('3', {}),
+]
+
+function apiHas({ wallets = [BANK, CASH, FUND, OLD], methods = [DEBIT, VISA], due = [] as PendingTransaction[] } = {}) {
+  server.use(
+    http.get(apiUrl('/wallets'), () => HttpResponse.json(wallets)),
+    http.get(apiUrl('/methods'), () => HttpResponse.json(methods)),
+    http.get(apiUrl('/transactions'), () => HttpResponse.json(due)),
+    http.get(apiUrl('/wallets/:id/history'), () => HttpResponse.json(HISTORY)),
+  )
+}
+
+const button = (name: string | RegExp) => screen.findByRole('button', { name })
+
+beforeEach(() => {
+  // Only the clock: the queries still need real timers.
+  vi.useFakeTimers({ toFake: ['Date'], now: new Date(2026, 11, 28, 20) })
+  return () => {
+    vi.useRealTimers()
+  }
+})
+
+it('groups the active accounts and adds them up', async () => {
+  apiHas()
+  openSignedIn('/cuentas')
+
+  const list = await screen.findByRole('region', { name: 'Tus cuentas' })
+  const row = await within(list).findByRole('link', { name: /Cuenta corriente/ })
+  await waitFor(() => expect(row).toHaveTextContent('Paga con Débito'))
+  expect(within(list).getByRole('link', { name: /Fondo/ })).toHaveTextContent('Emergencias')
+  expect(within(list).queryByText('Cuenta vieja')).not.toBeInTheDocument()
+  expect(screen.getByText('1,361.70')).toBeInTheDocument()
+})
+
+it('does not add dollars and euros together', async () => {
+  apiHas({ wallets: [BANK, wallet('euro', 'Cuenta europea', 50, { currencyCode: 'EUR' })] })
+  openSignedIn('/cuentas')
+  await screen.findByText('50.00 EUR')
+  expect(screen.queryByText('1,349.60')).not.toBeInTheDocument()
+})
+
+it('explains a failed load and tries again', async () => {
+  apiHas()
+  server.use(http.get(apiUrl('/wallets'), () => apiError(400, 'Some.Error'), { once: true }))
+  openSignedIn('/cuentas')
+
+  await screen.findByText('No pudimos cargar tus cuentas')
+  fireEvent.click(await button('Reintentar'))
+  await screen.findByRole('link', { name: /Cuenta corriente/ })
+})
+
+it('shows the history of an account by day, in Spanish, and another month', async () => {
+  apiHas()
+  const asked: string[] = []
+  server.use(
+    http.get(apiUrl('/wallets/bank/history'), ({ request }) => {
+      const { searchParams } = new URL(request.url)
+      asked.push(`${searchParams.get('dateFrom')} ${searchParams.get('dateTo')}`)
+      return HttpResponse.json(searchParams.get('dateFrom') === '2026-12-01' ? HISTORY : [])
+    }),
+  )
+  openSignedIn('/cuentas/bank')
+
+  const history = await screen.findByRole('region', { name: 'Historial de Cuenta corriente' })
+  await within(history).findByText('Internet')
+  expect(within(history).getAllByRole('heading').map((day) => day.textContent)).toEqual([
+    'Miércoles 23',
+    'Martes 22',
+    'Martes 1',
+  ])
+  expect(within(history).getByText('A Fondo')).toBeInTheDocument()
+  expect(within(history).getByText('Saldo inicial')).toBeInTheDocument()
+  expect(within(history).getByText('−32.00')).toBeInTheDocument()
+  expect(within(history).getByText(/2,000\.00/)).toHaveTextContent('+2,000.00')
+
+  fireEvent.click(within(history).getByRole('button', { name: /Diciembre/ }))
+  fireEvent.click(await button('Noviembre'))
+  await within(history).findByText('Sin movimientos este mes.')
+  expect(asked).toEqual(['2026-12-01 2026-12-31', '2026-11-01 2026-11-30'])
+})
+
+it('says when an account is gone', async () => {
+  apiHas()
+  openSignedIn('/cuentas/nope')
+  await screen.findByText('Esa cuenta ya no existe')
+})
+
+it('adds up what each payment date of a credit method takes', async () => {
+  apiHas({
+    due: [
+      pending('1', 216.6, '2027-01-05'),
+      pending('2', 34.07, '2027-01-05'),
+      pending('3', 161.71, '2027-02-05'),
+      pending('4', 10, '2026-12-05'),
+      pending('5', 999, '2027-01-05', { ...VISA, paymentMethodId: 'other' }),
+    ],
+  })
+  openSignedIn('/cuentas/metodos')
+
+  const visa = await screen.findByRole('region', { name: 'Visa' })
+  await within(visa).findByText('250.67')
+  expect(within(visa).getAllByRole('listitem').map((due) => due.textContent)).toEqual([
+    'Tocaba pagar el 5 de diciembreYa venció10.00',
+    'Pagas el 5 de eneroYa cerró250.67',
+    'Pagas el 5 de febreroSuma compras hasta el 19 de enero161.71',
+  ])
+})
+
+it('says so when nothing is owed', async () => {
+  apiHas()
+  openSignedIn('/cuentas/metodos')
+  await screen.findByText('No debes nada. Lo que compres hoy lo pagas el 5 de febrero.')
+})
+
+it('changes the default method', async () => {
+  const methods = [DEBIT, VISA]
+  apiHas({ methods })
+  server.use(
+    http.put(apiUrl('/methods/visa/default'), () => {
+      methods.splice(0, 2, { ...DEBIT, isDefault: false }, { ...VISA, isDefault: true })
+      return new HttpResponse(null, { status: 202 })
+    }),
+  )
+  openSignedIn('/cuentas/metodos')
+
+  fireEvent.click(await button('Acciones de Visa'))
+  fireEvent.click(await button('Predeterminar'))
+  const visa = await screen.findByRole('region', { name: 'Visa' })
+  await within(visa).findByText('Predeterminado')
+  expect(screen.getAllByText('Predeterminado')).toHaveLength(1)
+})
+
+it('archives a method after asking, and reactivates it', async () => {
+  const methods = [DEBIT, VISA]
+  apiHas({ methods })
+  const archived = (isArchived: boolean) => () => {
+    methods[1] = { ...VISA, isArchived }
+    return new HttpResponse(null, { status: 202 })
+  }
+  server.use(
+    http.put(apiUrl('/methods/visa/archive'), archived(true)),
+    http.put(apiUrl('/methods/visa/reactivate'), archived(false)),
+  )
+  openSignedIn('/cuentas/metodos')
+
+  fireEvent.click(await button('Acciones de Visa'))
+  fireEvent.click(await button('Archivar'))
+  const sheet = await screen.findByRole('dialog', { name: '¿Archivar Visa?' })
+  fireEvent.click(within(sheet).getByRole('button', { name: 'Archivar' }))
+
+  fireEvent.click(await button('Reactivar Visa'))
+  await screen.findByRole('region', { name: 'Visa' })
+})
+
+it('transfers between two accounts', async () => {
+  apiHas()
+  const bodies: unknown[] = []
+  server.use(
+    http.post(apiUrl('/wallets/transfer'), async ({ request }) => {
+      bodies.push(await request.json())
+      return new HttpResponse(null, { status: 202 })
+    }),
+  )
+  const router = openSignedIn('/cuentas/transferir?desde=cash')
+
+  // From the everyday money to the savings, unless told otherwise.
+  await button(/Sale de\s*Efectivo/)
+  fireEvent.click(await button(/Entra en\s*Fondo/))
+  const sheet = await screen.findByRole('dialog', { name: '¿A dónde entra?' })
+  fireEvent.click(within(sheet).getByRole('button', { name: /Cuenta corriente/ }))
+
+  fireEvent.click(await button('Transferir'))
+  await screen.findByText('Escribe cuánto quieres mover')
+
+  fireEvent.change(screen.getByLabelText('¿Cuánto mueves?'), { target: { value: '12,5' } })
+  expect(await button(/Sale de\s*Efectivo/)).toHaveTextContent('quedará en 49.60')
+  expect(await button(/Entra en\s*Cuenta corriente/)).toHaveTextContent('quedará en 1,312.10')
+  fireEvent.click(await button('Transferir 12.50'))
+
+  await waitFor(() => expect(router.state.location.pathname).toBe('/cuentas/cash'))
+  expect(bodies).toEqual([
+    { sourceWalletId: 'cash', destinationWalletId: 'bank', amount: 12.5, transferredOn: '2026-12-28' },
+  ])
+})
+
+it('stops a transfer the account cannot cover, and swaps the accounts', async () => {
+  apiHas()
+  openSignedIn('/cuentas/transferir?desde=cash')
+
+  fireEvent.change(await screen.findByLabelText('¿Cuánto mueves?'), { target: { value: '100' } })
+  expect(await screen.findByRole('alert')).toHaveTextContent('No alcanza: en Efectivo hay 62.10')
+  // No handler for the request: sending it would fail the test.
+  fireEvent.click(await button('Transferir 100.00'))
+
+  fireEvent.click(await button('Intercambiar las cuentas'))
+  await button(/Sale de\s*Fondo/)
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+})
+
+it('shows why the API refused a transfer', async () => {
+  apiHas()
+  server.use(http.post(apiUrl('/wallets/transfer'), () => apiError(400, 'Wallet.InsufficientFunds')))
+  openSignedIn('/cuentas/transferir')
+
+  fireEvent.change(await screen.findByLabelText('¿Cuánto mueves?'), { target: { value: '5' } })
+  fireEvent.click(await button('Transferir 5.00'))
+  expect(await screen.findByRole('alert')).toHaveTextContent('No hay saldo suficiente')
+})
+
+it('needs two accounts to transfer', async () => {
+  apiHas({ wallets: [BANK] })
+  openSignedIn('/cuentas/transferir')
+  await screen.findByText('Necesitas al menos dos cuentas')
+})

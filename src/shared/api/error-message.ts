@@ -5,6 +5,21 @@ const GENERIC = 'Algo salió mal. Inténtalo de nuevo.'
 /** The API answers in English. Each phase adds here the codes its screens can cause. */
 const BY_CODE: Record<string, string> = {
   'Auth.InvalidCredentials': 'El correo o la contraseña no son correctos.',
+
+  'Category.NameAlreadyExists': 'Ya tienes una categoría con ese nombre.',
+  'Category.SubcategoryNameAlreadyExists': 'Esa categoría ya tiene una subcategoría con ese nombre.',
+  'Category.NotFound': 'Esa categoría ya no existe.',
+  'Category.SubcategoryNotFound': 'Esa subcategoría ya no existe.',
+  'Category.IsArchived': 'La categoría está archivada. Reactívala para cambiarla.',
+  'Category.SubcategoryIsArchived': 'La subcategoría está archivada. Reactívala para cambiarla.',
+  'Category.CatalogRequiresNoCategories': 'Ya tienes categorías, así que el catálogo no se puede cargar.',
+
+  'Wallet.NotFound': 'Esa cuenta ya no existe.',
+  'Wallet.InsufficientFunds': 'No hay saldo suficiente en la cuenta de la que sale.',
+  'Wallet.CurrenciesNotMatch': 'Las dos cuentas deben tener la misma moneda.',
+  'Wallet.IsArchived': 'La cuenta está archivada. Reactívala para usarla.',
+  'PaymentMethod.NotFound': 'Ese método de pago ya no existe.',
+  'PaymentMethod.IsArchived': 'El método de pago está archivado. Reactívalo para usarlo.',
 }
 
 const BY_STATUS: Record<number, string> = {

@@ -1,7 +1,7 @@
 # Plan: web de Coinly 2.0
 
 **Fecha:** 2026-12-28
-**Estado:** aprobado el 2026-12-28. Fase 0 en curso, en `feature/coinly-2.0`.
+**Estado:** aprobado el 2026-12-28. Fase 1 en curso, en `feature/coinly-2.0`. De la fase 0 faltan las aprobaciones.
 
 ## Decisiones tomadas
 
@@ -24,15 +24,21 @@
 
 - [ ] Aprobar las pantallas nuevas: acceso, perfil provisional y botón de perfil en el menú de escritorio
 - [ ] Iniciar sesión con una cuenta real de `staging`
-- [ ] Publicar la rama y, con aprobación, fusionarla en `staging`
+- [x] Publicar la rama
+- [ ] Con aprobación, fusionarla en `staging`
 
 **Listo cuando:** se inicia sesión contra la API de `staging` y se ve el armazón en móvil y escritorio.
 
 ## Fase 1: categorías, cuentas y métodos de pago
 
-- [ ] Categorías: lista, detalle, crear, editar, mover, archivar, reactivar y catálogo sugerido
-- [ ] Cuentas: lista, detalle con historial, crear, editar, transferir, ajustar saldo, archivar
-- [ ] Métodos: contado y crédito, predeterminado, archivar. Línea de tiempo de cortes y pagos
+- [x] Categorías: lista, detalle, crear, editar, mover, archivar, reactivar y catálogo sugerido
+- [x] Cuentas: lista, detalle con historial, transferir
+- [x] Métodos: lista, predeterminado, archivar, reactivar. Línea de tiempo de cortes y pagos
+- [x] Dibujar crear cuenta, editar cuenta, ajustar saldo y crear método
+- [ ] Aprobar esos dibujos
+- [ ] Cuentas: crear, editar, ajustar saldo, archivar, ver y reactivar archivadas
+- [ ] Métodos: crear y editar, contado y crédito
+- [ ] Confirmar que la API con COI-19 a COI-24 está en `staging` y que `pnpm api:check` pasa
 
 **Listo cuando:** una persona nueva carga el catálogo y crea sus cuentas y métodos sin ayuda.
 
@@ -51,9 +57,9 @@
 
 ## Fase 4: plan y presupuestos
 
-Depende de COI-19 a COI-24 en la API.
+COI-19 a COI-24 ya están programadas en la API, en `feature/budget-redesign`, sin publicar todavía.
 
-- [ ] Tipo de gasto en las subcategorías
+- [x] Tipo de gasto en las subcategorías (adelantado a la fase 1: la API lo exige al crearlas)
 - [ ] Presupuestos mensuales, metas anuales, aportes de ahorro e ingreso esperado
 - [ ] Plan del mes
 
@@ -71,7 +77,8 @@ Depende de COI-19 a COI-24 en la API.
 ## Riesgos
 
 - **La API sigue cambiando.** Los tipos generados avisan al compilar.
-- **Presupuestos y dashboard aún no están listos en la API.** Por eso van al final.
+- **La web usa ya el contrato de `feature/budget-redesign`.** Contra la API actual de `staging`, crear categorías y subcategorías falla, y `pnpm api:check` avisa del desfase. No ejecutar `pnpm api:types` hasta que esa rama llegue a `staging`: volvería a los tipos anteriores.
+- **El dashboard aún no está listo en la API.** Por eso va al final.
 - **El registro abierto no existe en la API.** Sin él, las cuentas nuevas se crean a mano.
 - **CORS.** `staging` acepta `https://app.staging.coinly.biz` (comprobado). Falta comprobar producción antes de salir.
 - **La API no tiene cierre de sesión.** La web borra los tokens del navegador, pero el de renovación sigue siendo válido en la API hasta que caduca.
@@ -82,3 +89,9 @@ Depende de COI-19 a COI-24 en la API.
 - Comprobado: lint, compilación, 46 tests, tipos al día con la API de `staging` y recorrido de acceso a 320, 390 y 1280 px contra una API simulada.
 - El recorrido en el navegador encontró un fallo que los tests no veían: sin `VITE_API_BASE_URL`, las llamadas iban a `undefined/…`. Corregido y con test.
 - Los logos de `public/` son de la marca anterior y no se usan. Falta el icono nuevo.
+
+## Revisión parcial de la fase 1 (2026-12-28)
+
+- Categorías completas. Cuentas y métodos, sin sus formularios de alta y edición, que esperan aprobación.
+- Comprobado: lint, compilación, 98 tests y recorrido a 320, 390 y 1280 px contra una copia local de la API de `feature/budget-redesign` con una base de datos desechable: crear, editar y archivar categorías, transferir y cambiar el método predeterminado.
+- Los aportes de ahorro («Faltan 50.00») llegan con la fase 4, y el botón «Pagar» de la Visa, con la fase 2.

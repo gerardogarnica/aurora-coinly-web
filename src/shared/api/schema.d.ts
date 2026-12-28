@@ -4,6 +4,70 @@
  */
 
 export interface paths {
+    "/aurora/coinly/annualgoals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GetAnnualGoals"];
+        put?: never;
+        post: operations["CreateAnnualGoal"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/aurora/coinly/annualgoals/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GetAnnualGoalById"];
+        put?: never;
+        post?: never;
+        delete: operations["DiscardAnnualGoal"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/aurora/coinly/annualgoals/{id}/amount": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["ChangeAnnualGoalAmount"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/aurora/coinly/annualgoals/{id}/end": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["EndAnnualGoal"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/aurora/coinly/auth/change-password": {
         parameters: {
             query?: never;
@@ -59,7 +123,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        get: operations["GetBudgets"];
         put?: never;
         post: operations["CreateBudget"];
         delete?: never;
@@ -76,7 +140,23 @@ export interface paths {
             cookie?: never;
         };
         get: operations["GetBudgetById"];
-        put: operations["UpdateBudget"];
+        put?: never;
+        post?: never;
+        delete: operations["DiscardBudget"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/aurora/coinly/budgets/{id}/amount": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["ChangeBudgetAmount"];
         post?: never;
         delete?: never;
         options?: never;
@@ -84,15 +164,15 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/budgets/year/{year}": {
+    "/aurora/coinly/budgets/{id}/lastmonth": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations["GetBudgets"];
-        put?: never;
+        get?: never;
+        put: operations["SetBudgetLastMonth"];
         post?: never;
         delete?: never;
         options?: never;
@@ -260,6 +340,70 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/aurora/coinly/contributions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GetSavingsContributions"];
+        put?: never;
+        post: operations["CreateSavingsContribution"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/aurora/coinly/contributions/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["DiscardSavingsContribution"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/aurora/coinly/contributions/{id}/amount": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["ChangeSavingsContributionAmount"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/aurora/coinly/contributions/{id}/lastmonth": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["SetSavingsContributionLastMonth"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/aurora/coinly/dashboard": {
         parameters: {
             query?: never;
@@ -269,6 +413,70 @@ export interface paths {
         };
         get: operations["GetDashboard"];
         put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/aurora/coinly/expectedincomes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GetExpectedIncomes"];
+        put?: never;
+        post: operations["CreateExpectedIncome"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/aurora/coinly/expectedincomes/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["DiscardExpectedIncome"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/aurora/coinly/expectedincomes/{id}/amount": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["ChangeExpectedIncomeAmount"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/aurora/coinly/expectedincomes/{id}/lastmonth": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["SetExpectedIncomeLastMonth"];
         post?: never;
         delete?: never;
         options?: never;
@@ -349,6 +557,22 @@ export interface paths {
         };
         get?: never;
         put: operations["ReactivatePaymentMethod"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/aurora/coinly/plan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GetMonthlyPlan"];
+        put?: never;
         post?: never;
         delete?: never;
         options?: never;
@@ -607,51 +831,172 @@ export interface components {
             balance: number;
             notes: string | null;
         };
-        BudgetCategoryModel: {
+        AnnualGoalAmountResponse: {
+            /** Format: double */
+            amount: number;
+            /** Format: date */
+            fromMonth: string;
+        };
+        AnnualGoalCategoryResponse: {
             /** Format: uuid */
             categoryId: string;
+            categoryName: string | null;
             color: string | null;
             icon: string | null;
-            isArchived: boolean;
-            name: string | null;
-            type: components["schemas"]["TransactionType"];
-        };
-        /** @enum {string} */
-        BudgetFrequency: "Weekly" | "Biweekly" | "Monthly" | "Quarterly" | "SemiAnnual" | "Annual";
-        BudgetModel: {
             /** Format: uuid */
-            budgetId: string;
-            /** Format: int32 */
-            budgetYear: number;
-            category: components["schemas"]["BudgetCategoryModel"];
-            /** Format: uuid */
-            categoryId: string;
-            frequency: components["schemas"]["BudgetFrequency"];
-            periods: components["schemas"]["BudgetPeriodModel"][] | null;
+            subcategoryId: string;
+            subcategoryName: string | null;
         };
-        BudgetPeriodModel: {
+        AnnualGoalContributionResponse: {
             /** Format: double */
-            amountLimit: number;
-            currencyCode: string | null;
-            isExceeded: boolean;
+            amount: number;
             /** Format: date */
-            periodBegins: string;
-            /** Format: date */
-            periodEnds: string;
-            /** Format: uuid */
-            periodId: string;
-            /** Format: double */
-            spentAmount: number;
-            transactions: components["schemas"]["BudgetTransactionModel"][] | null;
+            month: string;
         };
-        BudgetTransactionModel: {
+        AnnualGoalPurchaseResponse: {
             /** Format: double */
             amount: number;
             /** Format: date */
             date: string;
             description: string | null;
+            status: components["schemas"]["TransactionStatus"];
             /** Format: uuid */
             transactionId: string;
+        };
+        AnnualGoalResponse: {
+            amounts: components["schemas"]["AnnualGoalAmountResponse"][] | null;
+            /** Format: uuid */
+            annualGoalId: string;
+            category: components["schemas"]["AnnualGoalCategoryResponse"];
+            contributions: components["schemas"]["AnnualGoalContributionResponse"][] | null;
+            currency: string | null;
+            /** Format: double */
+            goal: number;
+            /** Format: date */
+            lastMonth: string | null;
+            purchases: components["schemas"]["AnnualGoalPurchaseResponse"][] | null;
+            /** Format: double */
+            remaining: number;
+            /** Format: double */
+            spent: number;
+            /** Format: date */
+            startMonth: string;
+            /** Format: int32 */
+            year: number;
+        };
+        AnnualGoalSummaryContributionResponse: {
+            /** Format: double */
+            amount: number;
+            /** Format: date */
+            month: string;
+        };
+        AnnualGoalSummaryResponse: {
+            /** Format: uuid */
+            annualGoalId: string;
+            /** Format: uuid */
+            categoryId: string;
+            categoryName: string | null;
+            contributions: components["schemas"]["AnnualGoalSummaryContributionResponse"][] | null;
+            currency: string | null;
+            /** Format: double */
+            goal: number;
+            /** Format: date */
+            lastMonth: string | null;
+            /** Format: double */
+            remaining: number;
+            /** Format: double */
+            spent: number;
+            /** Format: date */
+            startMonth: string;
+            /** Format: uuid */
+            subcategoryId: string;
+            subcategoryName: string | null;
+        };
+        BudgetAmountResponse: {
+            /** Format: double */
+            amount: number;
+            /** Format: date */
+            fromMonth: string;
+        };
+        BudgetCategoryResponse: {
+            /** Format: uuid */
+            categoryId: string;
+            categoryName: string | null;
+            color: string | null;
+            icon: string | null;
+            /** Format: uuid */
+            subcategoryId: string;
+            subcategoryName: string | null;
+        };
+        BudgetPurchaseResponse: {
+            /** Format: double */
+            amount: number;
+            /** Format: date */
+            date: string;
+            description: string | null;
+            status: components["schemas"]["TransactionStatus"];
+            /** Format: uuid */
+            transactionId: string;
+        };
+        BudgetResponse: {
+            /** Format: double */
+            amount: number;
+            amounts: components["schemas"]["BudgetAmountResponse"][] | null;
+            /** Format: uuid */
+            budgetId: string;
+            budgetType: components["schemas"]["BudgetType"];
+            category: components["schemas"]["BudgetCategoryResponse"];
+            currency: string | null;
+            /** Format: date */
+            lastMonth: string | null;
+            /** Format: date */
+            month: string;
+            purchases: components["schemas"]["BudgetPurchaseResponse"][] | null;
+            /** Format: double */
+            remaining: number;
+            /** Format: double */
+            spent: number;
+            /** Format: date */
+            startMonth: string;
+        };
+        BudgetSummaryResponse: {
+            /** Format: double */
+            amount: number;
+            /** Format: uuid */
+            budgetId: string;
+            budgetType: components["schemas"]["BudgetType"];
+            currency: string | null;
+            /** Format: date */
+            lastMonth: string | null;
+            /** Format: double */
+            remaining: number;
+            /** Format: double */
+            spent: number;
+            /** Format: date */
+            startMonth: string;
+            /** Format: uuid */
+            subcategoryId: string;
+            subcategoryName: string | null;
+        };
+        BudgetTotalResponse: {
+            /** Format: double */
+            amount: number;
+            currency: string | null;
+            /** Format: double */
+            remaining: number;
+            /** Format: double */
+            spent: number;
+        };
+        /** @enum {string} */
+        BudgetType: "Fixed" | "Variable" | "Occasional";
+        CategoryBudgetsResponse: {
+            budgets: components["schemas"]["BudgetSummaryResponse"][] | null;
+            /** Format: uuid */
+            categoryId: string;
+            color: string | null;
+            icon: string | null;
+            name: string | null;
+            totals: components["schemas"]["BudgetTotalResponse"][] | null;
         };
         CategoryExpense: {
             /** Format: double */
@@ -685,9 +1030,33 @@ export interface components {
             subcategories: components["schemas"]["SubcategorySummaryResponse"][] | null;
             type: components["schemas"]["TransactionType"];
         };
+        ChangeAnnualGoalAmountRequest: {
+            /** Format: double */
+            amount: number;
+            /** Format: date */
+            fromMonth: string;
+        };
+        ChangeBudgetAmountRequest: {
+            /** Format: double */
+            amount: number;
+            /** Format: date */
+            fromMonth: string;
+        };
+        ChangeExpectedIncomeAmountRequest: {
+            /** Format: double */
+            amount: number;
+            /** Format: date */
+            fromMonth: string;
+        };
         ChangePasswordRequest: {
             currentPassword: string | null;
             newPassword: string | null;
+        };
+        ChangeSavingsContributionAmountRequest: {
+            /** Format: double */
+            amount: number;
+            /** Format: date */
+            fromMonth: string;
         };
         ConfirmTransactionRequest: {
             /** Format: double */
@@ -699,23 +1068,42 @@ export interface components {
             /** Format: uuid */
             walletId: string | null;
         };
+        CreateAnnualGoalRequest: {
+            /** Format: double */
+            amount: number;
+            currencyCode: string | null;
+            /** Format: date */
+            startMonth: string;
+            /** Format: uuid */
+            subcategoryId: string;
+        };
         CreateBudgetRequest: {
             /** Format: double */
-            amountLimit: number;
-            /** Format: uuid */
-            categoryId: string;
+            amount: number;
             currencyCode: string | null;
-            frequency: components["schemas"]["BudgetFrequency"];
-            /** Format: int32 */
-            year: number;
+            /** Format: date */
+            lastMonth: string | null;
+            /** Format: date */
+            startMonth: string;
+            /** Format: uuid */
+            subcategoryId: string;
         };
         CreateCategoryRequest: {
             color: string | null;
             icon: string | null;
             name: string | null;
             notes: string | null;
-            subcategories: string[] | null;
+            subcategories: components["schemas"]["NewSubcategoryRequest"][] | null;
             type: components["schemas"]["TransactionType"];
+        };
+        CreateExpectedIncomeRequest: {
+            /** Format: double */
+            amount: number;
+            currencyCode: string | null;
+            /** Format: date */
+            lastMonth: string | null;
+            /** Format: date */
+            startMonth: string;
         };
         CreatePaymentMethodRequest: {
             isDefault: boolean;
@@ -729,7 +1117,18 @@ export interface components {
             /** Format: uuid */
             walletId: string | null;
         };
+        CreateSavingsContributionRequest: {
+            /** Format: double */
+            amount: number;
+            /** Format: date */
+            lastMonth: string | null;
+            /** Format: date */
+            startMonth: string;
+            /** Format: uuid */
+            walletId: string;
+        };
         CreateSubcategoryRequest: {
+            budgetType: components["schemas"]["BudgetType"];
             name: string | null;
         };
         CreateTransactionRequest: {
@@ -761,6 +1160,20 @@ export interface components {
             openedOn: string;
             purpose: components["schemas"]["SavingsPurpose"];
             type: components["schemas"]["WalletType"];
+        };
+        CurrencyPlanResponse: {
+            /** Format: double */
+            available: number | null;
+            currency: string | null;
+            fixedExpenses: components["schemas"]["PlannedPartResponse"];
+            income: components["schemas"]["PlannedIncomeResponse"];
+            occasionalContributions: components["schemas"]["PlannedPartResponse"];
+            /** Format: double */
+            occasionalSpending: number;
+            savings: components["schemas"]["PlannedPartResponse"];
+            /** Format: double */
+            unbudgetedSpending: number;
+            variableExpenses: components["schemas"]["PlannedPartResponse"];
         };
         DashboardSummaryModel: {
             currency: string | null;
@@ -812,6 +1225,24 @@ export interface components {
             /** Format: uuid */
             walletId: string;
         };
+        ExpectedIncomeAmountResponse: {
+            /** Format: double */
+            amount: number;
+            /** Format: date */
+            fromMonth: string;
+        };
+        ExpectedIncomeSummaryResponse: {
+            /** Format: double */
+            amount: number;
+            amounts: components["schemas"]["ExpectedIncomeAmountResponse"][] | null;
+            currency: string | null;
+            /** Format: uuid */
+            expectedIncomeId: string;
+            /** Format: date */
+            lastMonth: string | null;
+            /** Format: date */
+            startMonth: string;
+        };
         IdentityToken: {
             accessToken: string | null;
             /** Format: date-time */
@@ -823,6 +1254,23 @@ export interface components {
         LoginRequest: {
             email: string | null;
             password: string | null;
+        };
+        MonthlyBudgetsResponse: {
+            categories: components["schemas"]["CategoryBudgetsResponse"][] | null;
+            /** Format: date */
+            month: string;
+            unbudgeted: components["schemas"]["UnbudgetedSpendingResponse"][] | null;
+        };
+        MonthlyContributionsResponse: {
+            contributions: components["schemas"]["SavingsContributionSummaryResponse"][] | null;
+            /** Format: date */
+            month: string;
+            totals: components["schemas"]["SavingsContributionTotalResponse"][] | null;
+        };
+        MonthlyPlanResponse: {
+            currencies: components["schemas"]["CurrencyPlanResponse"][] | null;
+            /** Format: date */
+            month: string;
         };
         MonthlyTrend: {
             /** Format: double */
@@ -837,6 +1285,10 @@ export interface components {
         MoveSubcategoryRequest: {
             /** Format: uuid */
             targetCategoryId: string;
+        };
+        NewSubcategoryRequest: {
+            budgetType: components["schemas"]["BudgetType"];
+            name: string | null;
         };
         PaymentMethodResponse: {
             isArchived: boolean;
@@ -893,6 +1345,18 @@ export interface components {
             /** Format: uuid */
             walletId: string;
         };
+        PlannedIncomeResponse: {
+            /** Format: double */
+            actual: number;
+            /** Format: double */
+            planned: number | null;
+        };
+        PlannedPartResponse: {
+            /** Format: double */
+            actual: number;
+            /** Format: double */
+            planned: number;
+        };
         PlanTransactionRequest: {
             /** Format: double */
             amount: number;
@@ -926,8 +1390,64 @@ export interface components {
         RefreshTokenRequest: {
             refreshToken: string | null;
         };
+        SavingsContributionAmountResponse: {
+            /** Format: double */
+            amount: number;
+            /** Format: date */
+            fromMonth: string;
+        };
+        SavingsContributionSummaryResponse: {
+            /** Format: double */
+            amount: number;
+            amounts: components["schemas"]["SavingsContributionAmountResponse"][] | null;
+            /** Format: double */
+            contributed: number;
+            currency: string | null;
+            /** Format: date */
+            lastMonth: string | null;
+            /** Format: double */
+            remaining: number;
+            /** Format: uuid */
+            savingsContributionId: string;
+            /** Format: date */
+            startMonth: string;
+            wallet: components["schemas"]["SavingsContributionWalletResponse"];
+            /** Format: double */
+            withdrawn: number;
+        };
+        SavingsContributionTotalResponse: {
+            /** Format: double */
+            amount: number;
+            /** Format: double */
+            contributed: number;
+            currency: string | null;
+            /** Format: double */
+            remaining: number;
+            /** Format: double */
+            withdrawn: number;
+        };
+        SavingsContributionWalletResponse: {
+            color: string | null;
+            icon: string | null;
+            name: string | null;
+            purpose: components["schemas"]["SavingsPurpose"];
+            /** Format: uuid */
+            walletId: string;
+        };
         /** @enum {string} */
         SavingsPurpose: "EmergencyFund" | "OccasionalExpenses" | "SpecificGoal" | "LongTerm" | "General";
+        SetBudgetLastMonthRequest: {
+            /** Format: date */
+            lastMonth: string | null;
+        };
+        SetExpectedIncomeLastMonthRequest: {
+            /** Format: date */
+            lastMonth: string | null;
+        };
+        SetSavingsContributionLastMonthRequest: {
+            /** Format: date */
+            lastMonth: string | null;
+        };
         SubcategoryExpense: {
             /** Format: double */
             amount: number;
@@ -936,12 +1456,14 @@ export interface components {
             subcategoryId: string;
         };
         SubcategoryResponse: {
+            budgetType: components["schemas"]["BudgetType"];
             isArchived: boolean;
             name: string | null;
             /** Format: uuid */
             subcategoryId: string;
         };
         SubcategorySummaryResponse: {
+            budgetType: components["schemas"]["BudgetType"];
             isArchived: boolean;
             name: string | null;
             /** Format: uuid */
@@ -1061,15 +1583,20 @@ export interface components {
             /** Format: date */
             transferredOn: string;
         };
+        UnbudgetedSpendingResponse: {
+            /** Format: double */
+            amount: number;
+            /** Format: uuid */
+            categoryId: string;
+            categoryName: string | null;
+            currency: string | null;
+            /** Format: uuid */
+            subcategoryId: string;
+            subcategoryName: string | null;
+        };
         UndoTransactionPaymentRequest: {
             /** Format: date */
             undoneOn: string;
-        };
-        UpdateBudgetRequest: {
-            /** Format: double */
-            newAmountLimit: number;
-            /** Format: uuid */
-            periodId: string;
         };
         UpdateCategoryRequest: {
             color: string | null;
@@ -1092,6 +1619,7 @@ export interface components {
             lastName: string | null;
         };
         UpdateSubcategoryRequest: {
+            budgetType: components["schemas"]["BudgetType"];
             name: string | null;
         };
         UpdateTransactionRequest: {
@@ -1207,6 +1735,302 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    GetAnnualGoals: {
+        parameters: {
+            query: {
+                year: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnnualGoalSummaryResponse"][];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    CreateAnnualGoal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateAnnualGoalRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string;
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    GetAnnualGoalById: {
+        parameters: {
+            query: {
+                year: number;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnnualGoalResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    DiscardAnnualGoal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Accepted */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    ChangeAnnualGoalAmount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChangeAnnualGoalAmountRequest"];
+            };
+        };
+        responses: {
+            /** @description Accepted */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    EndAnnualGoal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Accepted */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
     ChangePassword: {
         parameters: {
             query?: never;
@@ -1331,6 +2155,46 @@ export interface operations {
             };
         };
     };
+    GetBudgets: {
+        parameters: {
+            query: {
+                month: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MonthlyBudgetsResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
     CreateBudget: {
         parameters: {
             query?: never;
@@ -1362,6 +2226,24 @@ export interface operations {
                     "application/json": components["schemas"]["ProblemDetails"];
                 };
             };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
             /** @description Internal Server Error */
             500: {
                 headers: {
@@ -1375,7 +2257,9 @@ export interface operations {
     };
     GetBudgetById: {
         parameters: {
-            query?: never;
+            query: {
+                month: string;
+            };
             header?: never;
             path: {
                 id: string;
@@ -1390,11 +2274,20 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["BudgetModel"];
+                    "application/json": components["schemas"]["BudgetResponse"];
                 };
             };
-            /** @description No Content */
-            204: {
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -1413,7 +2306,54 @@ export interface operations {
             };
         };
     };
-    UpdateBudget: {
+    DiscardBudget: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Accepted */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    ChangeBudgetAmount: {
         parameters: {
             query?: never;
             header?: never;
@@ -1424,7 +2364,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["UpdateBudgetRequest"];
+                "application/json": components["schemas"]["ChangeBudgetAmountRequest"];
             };
         };
         responses: {
@@ -1444,6 +2384,15 @@ export interface operations {
                     "application/json": components["schemas"]["ProblemDetails"];
                 };
             };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
             /** @description Internal Server Error */
             500: {
                 headers: {
@@ -1455,24 +2404,53 @@ export interface operations {
             };
         };
     };
-    GetBudgets: {
+    SetBudgetLastMonth: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                year: number;
+                id: string;
             };
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetBudgetLastMonthRequest"];
+            };
+        };
         responses: {
-            /** @description OK */
-            200: {
+            /** @description Accepted */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Bad Request */
+            400: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["BudgetModel"][];
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
                 };
             };
             /** @description Internal Server Error */
@@ -2079,6 +3057,264 @@ export interface operations {
             };
         };
     };
+    GetSavingsContributions: {
+        parameters: {
+            query: {
+                month: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MonthlyContributionsResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    CreateSavingsContribution: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateSavingsContributionRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string;
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    DiscardSavingsContribution: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Accepted */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    ChangeSavingsContributionAmount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChangeSavingsContributionAmountRequest"];
+            };
+        };
+        responses: {
+            /** @description Accepted */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    SetSavingsContributionLastMonth: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetSavingsContributionLastMonthRequest"];
+            };
+        };
+        responses: {
+            /** @description Accepted */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
     GetDashboard: {
         parameters: {
             query?: never;
@@ -2095,6 +3331,255 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DashboardSummaryModel"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    GetExpectedIncomes: {
+        parameters: {
+            query: {
+                month: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExpectedIncomeSummaryResponse"][];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    CreateExpectedIncome: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateExpectedIncomeRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string;
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    DiscardExpectedIncome: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Accepted */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    ChangeExpectedIncomeAmount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChangeExpectedIncomeAmountRequest"];
+            };
+        };
+        responses: {
+            /** @description Accepted */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    SetExpectedIncomeLastMonth: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetExpectedIncomeLastMonthRequest"];
+            };
+        };
+        responses: {
+            /** @description Accepted */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
                 };
             };
             /** @description Internal Server Error */
@@ -2408,6 +3893,46 @@ export interface operations {
             };
             /** @description Not Found */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    GetMonthlyPlan: {
+        parameters: {
+            query: {
+                month: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MonthlyPlanResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
                 headers: {
                     [name: string]: unknown;
                 };

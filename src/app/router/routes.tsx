@@ -1,14 +1,21 @@
 import { Navigate, type RouteObject } from 'react-router-dom'
-import { CATEGORIES_PATH, PROFILE_PATH, REGISTER_PATH } from '@/app/layout/nav-items'
+import { CATEGORIES_PATH, PROFILE_PATH, REGISTER_PATH, WALLETS_PATH } from '@/app/layout/nav-items'
 import { LoginPage } from '@/features/auth/components/login-page'
 import { ProfilePage } from '@/features/profile/components/profile-page'
 import { HOME_PATH, LOGIN_PATH } from '@/shared/lib/return-to'
+import type { RouteHandle } from '@/app/layout/route-handle'
 import { NotFoundPage } from './not-found-page'
 import { ProtectedRoute } from './protected-route'
 import { RouteError } from './route-error'
 import { UpcomingPage } from './upcoming-page'
 
-// From phase 1 on, each screen loads with `lazy`, in its own file.
+/** Each feature is its own file, downloaded the first time one of its screens opens. */
+const categories = () => import('@/features/categories/pages')
+const wallets = () => import('@/features/wallets/pages')
+
+/** For a screen with its own way back: on a phone, the menu would only take its space. */
+const FOCUSED: RouteHandle = { hideMobileNav: true }
+
 export const routes: RouteObject[] = [
   {
     errorElement: <RouteError />,
@@ -16,14 +23,36 @@ export const routes: RouteObject[] = [
       { path: LOGIN_PATH, element: <LoginPage /> },
       {
         element: <ProtectedRoute />,
+        HydrateFallback: () => null,
         children: [
           { index: true, element: <Navigate to={HOME_PATH} replace /> },
           { path: HOME_PATH, element: <UpcomingPage title="Inicio" /> },
           { path: '/movimientos', element: <UpcomingPage title="Movimientos" /> },
           { path: REGISTER_PATH, element: <UpcomingPage title="Registrar" /> },
           { path: '/plan', element: <UpcomingPage title="Plan" /> },
-          { path: '/cuentas', element: <UpcomingPage title="Cuentas" /> },
-          { path: CATEGORIES_PATH, element: <UpcomingPage title="Categorías" /> },
+          {
+            path: WALLETS_PATH,
+            children: [
+              { index: true, lazy: async () => ({ Component: (await wallets()).WalletsPage }) },
+              { path: 'metodos', lazy: async () => ({ Component: (await wallets()).WalletsPage }) },
+              {
+                path: 'transferir',
+                handle: FOCUSED,
+                lazy: async () => ({ Component: (await wallets()).TransferPage }),
+              },
+              { path: ':id', lazy: async () => ({ Component: (await wallets()).WalletsPage }) },
+            ],
+          },
+          {
+            path: CATEGORIES_PATH,
+            handle: FOCUSED,
+            children: [
+              { index: true, lazy: async () => ({ Component: (await categories()).CategoriesPage }) },
+              { path: 'nueva', lazy: async () => ({ Component: (await categories()).NewCategoryPage }) },
+              { path: ':id', lazy: async () => ({ Component: (await categories()).CategoriesPage }) },
+              { path: ':id/editar', lazy: async () => ({ Component: (await categories()).EditCategoryPage }) },
+            ],
+          },
           { path: PROFILE_PATH, element: <ProfilePage /> },
           { path: '*', element: <NotFoundPage /> },
         ],

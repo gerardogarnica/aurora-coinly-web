@@ -1,41 +1,10 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { fireEvent, screen, waitFor } from '@testing-library/react'
 import { http, HttpResponse } from 'msw'
-import { createMemoryRouter, RouterProvider } from 'react-router-dom'
-import { afterEach, expect, it } from 'vitest'
-import { AppProviders } from '@/app/providers/app-providers'
+import { expect, it } from 'vitest'
 import { useAuthStore } from '@/app/store/auth.store'
 import { ACCESS_TOKEN_KEY, REFRESH_TOKEN_KEY } from '@/shared/api/api-client'
-import { queryClient } from '@/shared/api/query-client'
+import { openApp, PROFILE } from '@/test/app'
 import { apiUrl, server } from '@/test/msw-server'
-import { routes } from './routes'
-
-const PROFILE = {
-  userId: 'u1',
-  firstName: 'Ana',
-  lastName: 'Paz',
-  fullName: 'Ana Paz',
-  initials: 'AP',
-  email: 'ana@example.com',
-  isActive: true,
-  roles: [],
-  createdOnUtc: '2026-01-01T00:00:00Z',
-  updatedOnUtc: null,
-}
-
-afterEach(() => {
-  useAuthStore.setState({ user: null })
-  queryClient.clear()
-})
-
-function openApp(path: string) {
-  const router = createMemoryRouter(routes, { initialEntries: [path] })
-  render(
-    <AppProviders>
-      <RouterProvider router={router} />
-    </AppProviders>,
-  )
-  return router
-}
 
 function signIn() {
   fireEvent.change(screen.getByLabelText('Correo'), { target: { value: 'ana@example.com' } })
@@ -53,7 +22,11 @@ function apiAcceptsLogin() {
 
 it('asks to sign in, returns to the requested page and signs out', async () => {
   apiAcceptsLogin()
-  server.use(http.get(apiUrl('/users/me'), () => HttpResponse.json(PROFILE)))
+  server.use(
+    http.get(apiUrl('/users/me'), () => HttpResponse.json(PROFILE)),
+    http.get(apiUrl('/wallets'), () => HttpResponse.json([])),
+    http.get(apiUrl('/methods'), () => HttpResponse.json([])),
+  )
   const router = openApp('/cuentas')
 
   await screen.findByRole('heading', { name: 'Entra a tu cuenta' })

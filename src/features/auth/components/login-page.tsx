@@ -6,7 +6,7 @@ import { Navigate, useSearchParams } from 'react-router-dom'
 import { useAuthStore } from '@/app/store/auth.store'
 import { Button } from '@/components/ui/button'
 import { TextField } from '@/components/ui/text-field'
-import { getErrorMessage } from '@/shared/api/error-message'
+import { FormError } from '@/shared/components/form-error'
 import { getSafeReturnTo, HOME_PATH, RETURN_TO_PARAM } from '@/shared/lib/return-to'
 import { useLogin } from '../hooks/use-login'
 import { loginSchema, type LoginForm } from '../schemas/login.schema'
@@ -29,10 +29,10 @@ export function LoginPage() {
             </p>
           </div>
           <div className="lg:hidden">
-            <LoginCoins width={132} />
+            <LoginCoins className="w-32" />
           </div>
           <div className="hidden flex-1 place-items-center self-center lg:grid">
-            <LoginCoins width={500} />
+            <LoginCoins className="w-[30rem]" />
           </div>
         </div>
       </section>
@@ -58,11 +58,7 @@ function LoginFields() {
     <form noValidate onSubmit={handleSubmit((values) => login(values))} className="flex w-full max-w-sm flex-col gap-5">
       <h2 className="text-2xl font-extrabold lg:text-4xl">Entra a tu cuenta</h2>
 
-      {error && (
-        <p role="alert" className="rounded-3xl border-2 border-exceso bg-exceso-claro px-5 py-3 font-semibold text-exceso">
-          {getErrorMessage(error)}
-        </p>
-      )}
+      <FormError error={error} />
 
       <TextField
         label="Correo"

@@ -4,6 +4,24 @@ const INK = '#0c2b2c'
 /** `patina-pila`: for a color the API sent that isn't a hex color. */
 const FALLBACK = '#e3efeb'
 
+/** The tones approved in the design for the colors of the API's starter catalog. */
+const CATALOG_TONES: Record<string, string> = {
+  '#6366f1': '#9496ff',
+  '#f59e0b': '#ffc044',
+  '#22c55e': '#4fce7d',
+  '#f97316': '#ff9447',
+  '#3b82f6': '#6aa6ff',
+  '#ef4444': '#ff8d8d',
+  '#0ea5e9': '#6cc8f5',
+  '#ec4899': '#f683b9',
+  '#14b8a6': '#3fcdb9',
+  '#8b5cf6': '#b69bff',
+  '#64748b': '#a3b0c2',
+  '#a16207': '#d3a548',
+  '#78716c': '#b5aea6',
+  '#84cc16': '#b5e25c',
+}
+
 /** Above the 4.5 of WCAG AA, so the coins also look as light as the ones in the design. */
 const MIN_CONTRAST = 5.8
 
@@ -36,6 +54,9 @@ export function contrastWithInk(hex: string): number {
  */
 export function toCoinColor(hex: string): string {
   if (!/^#[0-9a-f]{6}$/i.test(hex)) return FALLBACK
+
+  const tone = CATALOG_TONES[hex.toLowerCase()]
+  if (tone) return tone
 
   const base = toRgb(hex)
   for (let white = 0; white < 1; white += 0.05) {

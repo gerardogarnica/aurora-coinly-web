@@ -35,3 +35,38 @@ export function formatWeekday(day: string): string {
   const weekday = date.toLocaleDateString(LOCALE, { weekday: 'long' })
   return `${weekday.charAt(0).toUpperCase()}${weekday.slice(1)} ${date.getDate()}`
 }
+
+/** A month as the first seven letters of its days: `2026-12`. */
+export function toMonth(day: string): string {
+  return day.slice(0, 7)
+}
+
+/** `2026-12` → the first and the last day of December. */
+export function monthRange(month: string): { from: string; to: string } {
+  const [year, number] = month.split('-').map(Number)
+  return { from: `${month}-01`, to: toDay(new Date(year, number, 0)) }
+}
+
+/** `2026-12` → `Diciembre`, with the year when it isn't the current one. */
+export function formatMonth(month: string): string {
+  const isThisYear = month.startsWith(today().slice(0, 4))
+  const name = parseDay(`${month}-01`).toLocaleDateString(LOCALE, { month: 'long' })
+  return `${name.charAt(0).toUpperCase()}${name.slice(1)}${isThisYear ? '' : ` de ${month.slice(0, 4)}`}`
+}
+
+/** The months from `first` to `last`, the latest one first. */
+export function monthsBetween(first: string, last: string): string[] {
+  const months: string[] = []
+  const [year, number] = last.split('-').map(Number)
+  for (let back = 0; ; back++) {
+    const month = toMonth(toDay(new Date(year, number - 1 - back, 1)))
+    if (month < first) return months
+    months.push(month)
+  }
+}
+
+/** `2027-01-05` → `5 ene`. */
+export function formatShortDay(day: string): string {
+  const date = parseDay(day)
+  return `${date.getDate()} ${date.toLocaleDateString(LOCALE, { month: 'short' }).replace('.', '')}`
+}
