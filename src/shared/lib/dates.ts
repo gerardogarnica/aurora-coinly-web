@@ -54,6 +54,12 @@ export function monthRange(month: string): { from: string; to: string } {
   return { from: `${month}-01`, to: toDay(new Date(year, number, 0)) }
 }
 
+/** `addMonths('2026-12', 1)` → `2027-01`. */
+export function addMonths(month: string, months: number): string {
+  const [year, number] = month.split('-').map(Number)
+  return toMonth(toDay(new Date(year, number - 1 + months, 1)))
+}
+
 /** `2026-12` → `Diciembre`. */
 export function formatMonthName(month: string): string {
   const name = parseDay(`${month}-01`).toLocaleDateString(LOCALE, { month: 'long' })

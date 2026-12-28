@@ -58,6 +58,10 @@ Cifra principal 64–80 px en móvil y 72–116 px en escritorio; texto 17 px; s
 - **Monedas del mes:** área proporcional al gasto, con un radio mínimo de 34 px. El nombre se acorta («Transporte»), se parte en dos o se omite si no cabe; el icono y el monto van siempre.
 - **Lista de movimientos:** primero «Por ocurrir», después cada día con lo que se gastó.
 - **Problema en un formulario:** ocupa el lugar de la consecuencia. Lo que falta se dice al guardar; lo que no alcanza, al momento.
+- **Rollo del plan:** el ingreso repartido en tramos sólidos, montado sobre el borde de la cabecera. En escritorio cada tramo lleva su cifra debajo; en móvil la dicen las filas.
+- **Presupuesto o meta:** nombre, «Quedan», «Completo» o «Te pasaste» en rojo, barra sólida y «216.60 de 260.00».
+- **Para revisar:** lo que pide una decisión, con su botón. Solo «Apartar» es dorado, porque mueve dinero.
+- **Algo nuevo en el plan:** primero para qué gasto o cuenta, después el monto y los meses.
 - **Conteos en selectores:** entre paréntesis, «Gasto (13)».
 - **Límite de categorías:** Inicio muestra 5 en móvil y 7 en escritorio, más la pila. Registrar muestra las 7 más usadas y «Ver todas».
 

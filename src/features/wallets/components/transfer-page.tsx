@@ -13,6 +13,7 @@ import { PageHeader } from '@/shared/components/page-header'
 import { QueryError } from '@/shared/components/query-error'
 import { today } from '@/shared/lib/dates'
 import { formatMoney, parseMoney } from '@/shared/lib/money'
+import { useOrigin } from '@/shared/lib/use-origin'
 import { walletPath } from '../constants/paths'
 import { useWalletMutation, useWallets } from '../hooks/use-wallets'
 import { transferBetweenWallets, type Wallet } from '../services/wallets.service'
@@ -20,14 +21,24 @@ import { WalletCard, WalletSheet } from './wallet-card'
 
 export function TransferPage() {
   const [searchParams] = useSearchParams()
+  const closeTo = useOrigin(WALLETS_PATH)
   const query = useWallets()
   const wallets = query.data?.filter((wallet) => !wallet.isArchived) ?? []
 
-  if (query.data && wallets.length >= 2) return <TransferFields wallets={wallets} fromId={searchParams.get('desde')} />
+  if (query.data && wallets.length >= 2) {
+    return (
+      <TransferFields
+        wallets={wallets}
+        fromId={searchParams.get('desde')}
+        toId={searchParams.get('hacia')}
+        initialAmount={parseMoney(searchParams.get('monto') ?? '')}
+      />
+    )
+  }
 
   return (
     <>
-      <PageHeader title="Transferir" back={{ to: WALLETS_PATH, label: 'Cerrar', close: true }} />
+      <PageHeader title="Transferir" back={{ to: closeTo, label: 'Cerrar', close: true }} />
       {query.isError && <QueryError title="No pudimos cargar tus cuentas" query={query} />}
       {query.isPending && (
         <div className="contenedor pt-6">
@@ -48,6 +59,13 @@ export function TransferPage() {
   )
 }
 
+/** By default, the first everyday account with money of the same currency. */
+function chooseSource(wallets: Wallet[], destination?: Wallet): Wallet {
+  const others = wallets.filter((wallet) => wallet !== destination)
+  const daily = others.filter((wallet) => wallet.type === 'Daily')
+  return daily.find((wallet) => !destination || wallet.currencyCode === destination.currencyCode) ?? daily[0] ?? others[0]
+}
+
 /** By default, from the everyday money to the savings. */
 function chooseDestination(wallets: Wallet[], source: Wallet): Wallet {
   const others = wallets.filter((wallet) => wallet.walletId !== source.walletId)
@@ -55,24 +73,32 @@ function chooseDestination(wallets: Wallet[], source: Wallet): Wallet {
   return sameCurrency.find((wallet) => wallet.type !== source.type) ?? sameCurrency[0] ?? others[0]
 }
 
-function TransferFields({ wallets, fromId }: { wallets: Wallet[]; fromId: string | null }) {
+interface TransferFieldsProps {
+  wallets: Wallet[]
+  /** What the address already chose. */
+  fromId: string | null
+  toId: string | null
+  initialAmount: number | null
+}
+
+function TransferFields({ wallets, fromId, toId, initialAmount }: TransferFieldsProps) {
   const navigate = useNavigate()
-  const [text, setText] = useState('')
+  const [text, setText] = useState(initialAmount ? formatMoney(initialAmount) : '')
   const [day, setDay] = useState(today)
   const [choosing, setChoosing] = useState<'source' | 'destination' | null>(null)
   const [wasSent, setWasSent] = useState(false)
   const [ends, setEnds] = useState(() => {
-    const source =
-      wallets.find((wallet) => wallet.walletId === fromId) ??
-      wallets.find((wallet) => wallet.type === 'Daily') ??
-      wallets[0]
-    return { source: source.walletId, destination: chooseDestination(wallets, source).walletId }
+    const destination = wallets.find((wallet) => wallet.walletId === toId && toId !== fromId)
+    const source = wallets.find((wallet) => wallet.walletId === fromId) ?? chooseSource(wallets, destination)
+    return { source: source.walletId, destination: (destination ?? chooseDestination(wallets, source)).walletId }
   })
   const { mutate: transfer, isPending, error } = useWalletMutation(transferBetweenWallets)
 
   const find = (id: string) => wallets.find((wallet) => wallet.walletId === id) ?? wallets[0]
   const source = find(ends.source)
   const destination = find(ends.destination)
+  const closeTo = useOrigin(WALLETS_PATH)
+  const doneTo = useOrigin(walletPath(source.walletId))
   const amount = parseMoney(text)
 
   const problem =
@@ -110,11 +136,11 @@ function TransferFields({ wallets, fromId }: { wallets: Wallet[]; fromId: string
             amount,
             transferredOn: day,
           },
-          { onSuccess: () => navigate(walletPath(source.walletId), { replace: true }) },
+          { onSuccess: () => navigate(doneTo, { replace: true }) },
         )
       }}
     >
-      <PageHeader title="Transferir" back={{ to: WALLETS_PATH, label: 'Cerrar sin transferir', close: true }}>
+      <PageHeader title="Transferir" back={{ to: closeTo, label: 'Cerrar sin transferir', close: true }}>
         <AmountInput
           label="¿Cuánto mueves?"
           currency={source.currencyCode}

@@ -2,8 +2,11 @@ import { ArrowLeftRight, ChevronDown } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { buttonVariants } from '@/components/ui/button-variants'
+import { useContributions } from '@/features/plan/hooks/use-plan'
 import { cn } from '@/lib/utils'
 import { FormError } from '@/shared/components/form-error'
+import { today, toMonth } from '@/shared/lib/dates'
+import { formatMoney } from '@/shared/lib/money'
 import { NEW_WALLET_PATH, TRANSFER_PATH, walletPath } from '../constants/paths'
 import { useWalletMutation } from '../hooks/use-wallets'
 import type { PaymentMethod } from '../services/methods.service'
@@ -25,6 +28,13 @@ interface WalletListProps {
 
 export function WalletList({ wallets: all, methods, selectedId, shownId }: WalletListProps) {
   const wallets = all.filter((wallet) => !wallet.isArchived)
+  // Only a note: if it fails, the accounts are still all here.
+  const { data: contributions } = useContributions(toMonth(today()))
+  const describeContribution = (walletId: string) => {
+    const contribution = contributions?.find((item) => item.wallet.walletId === walletId)
+    if (!contribution) return undefined
+    return contribution.remaining > 0 ? `Faltan ${formatMoney(contribution.remaining)}` : 'Aporte listo'
+  }
 
   return (
     <>
@@ -45,7 +55,7 @@ export function WalletList({ wallets: all, methods, selectedId, shownId }: Walle
                       wallet.walletId === shownId && 'lg:bg-patina-clara',
                     )}
                   >
-                    <WalletRow wallet={wallet} methods={methods} />
+                    <WalletRow wallet={wallet} methods={methods} note={describeContribution(wallet.walletId)} />
                   </Link>
                 </li>
               ))}

@@ -7,6 +7,7 @@ import {
   getRecentTransactions,
   getTransaction,
   getUpcomingPlans,
+  getYearTransactions,
   type Transaction,
 } from '../services/transactions.service'
 
@@ -39,6 +40,10 @@ export function useRecentTransactions() {
   return useQuery({ queryKey: queryKeys.recentTransactions(), queryFn: getRecentTransactions })
 }
 
+export function useYearTransactions(year: string) {
+  return useQuery({ queryKey: queryKeys.yearTransactions(year), queryFn: () => getYearTransactions(year) })
+}
+
 /** `known` is the same one from a list, to show while the latest arrives. */
 export function useTransaction(id: string, known?: Transaction) {
   return useQuery({
@@ -50,7 +55,7 @@ export function useTransaction(id: string, known?: Transaction) {
 }
 
 /**
- * A change to the transactions, which also moves the balances. It stays pending until the screen
+ * A change to the transactions, which also moves the balances and the plan. It stays pending until the screen
  * shows it. To leave the screen, use `onDone`: it runs before the reload, which could take this very
  * screen away, and a callback given to `mutate` would go with it.
  */
@@ -73,6 +78,7 @@ export function useTransactionMutation<Variables = void, Result = void>(
           predicate: ({ queryHash }) => queryHash !== deleted,
         }),
         queryClient.invalidateQueries({ queryKey: queryKeys.wallets() }),
+        queryClient.invalidateQueries({ queryKey: queryKeys.plan() }),
       ])
     },
   })

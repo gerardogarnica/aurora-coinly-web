@@ -45,6 +45,8 @@ export function getMonthTransactions(month: string, status?: TransactionStatus):
 /** What was bought on credit and isn't paid yet. A year back is plenty. */
 export const getPendingTransactions = () => getTransactions(addDays(today(), -A_YEAR), today(), 'Pending')
 export const getRecentTransactions = () => getTransactions(addDays(today(), -RECENT_DAYS), today())
+/** `year` is `2026`. */
+export const getYearTransactions = (year: string) => getTransactions(`${year}-01-01`, `${year}-12-31`)
 export function getOverduePlans(): Promise<Transaction[]> {
   const lastDay = dayBefore(monthRange(toMonth(today())).from)
   return getTransactions(addDays(lastDay, -A_YEAR), lastDay, 'Planned')

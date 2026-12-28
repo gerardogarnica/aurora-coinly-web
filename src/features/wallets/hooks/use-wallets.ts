@@ -19,7 +19,7 @@ export function useMethods() {
 
 /**
  * A change to the wallets or the methods. It stays pending until the screens show it. Transactions
- * carry the names of both.
+ * carry the names of both, and what goes into the savings counts in the plan.
  */
 export function useWalletMutation<Variables = void, Result = void>(
   mutationFn: (variables: Variables) => Promise<Result>,
@@ -33,6 +33,7 @@ export function useWalletMutation<Variables = void, Result = void>(
         queryClient.invalidateQueries({ queryKey: queryKeys.wallets() }),
         queryClient.invalidateQueries({ queryKey: queryKeys.methods() }),
         queryClient.invalidateQueries({ queryKey: queryKeys.transactions() }),
+        queryClient.invalidateQueries({ queryKey: queryKeys.plan() }),
       ]),
   })
 }

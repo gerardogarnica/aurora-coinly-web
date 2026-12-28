@@ -62,8 +62,10 @@
 COI-19 a COI-24 ya están programadas en la API, en `feature/budget-redesign`, sin publicar todavía.
 
 - [x] Tipo de gasto en las subcategorías (adelantado a la fase 1: la API lo exige al crearlas)
-- [ ] Presupuestos mensuales, metas anuales, aportes de ahorro e ingreso esperado
-- [ ] Plan del mes
+- [x] Presupuestos mensuales, metas anuales, aportes de ahorro e ingreso esperado
+- [x] Plan del mes
+- [x] Aporte del mes en la lista de cuentas
+- [ ] Mostrar a la persona usuaria las pantallas que no estaban dibujadas: ahorro del mes, ingreso esperado, crear presupuesto, meta y aporte, estados vacíos
 
 ## Fase 5: salida a producción
 
@@ -116,3 +118,11 @@ COI-19 a COI-24 ya están programadas en la API, en `feature/budget-redesign`, s
 - «Lo que viene» mira 60 días adelante e incluye lo planificado que quedó sin confirmar.
 - Si falla la carga de una parte, no se muestra ninguna cifra: sería falsa sin parecerlo.
 - **Sin dibujo previo, por revisar:** quien aún no tiene cuentas, un mes sin gastos y «Te faltan», cuando se debe más de lo que hay.
+
+## Revisión de la fase 4 (2026-12-28)
+
+- Plan del mes, presupuestos, metas, aportes e ingreso esperado completos en `src/features/plan/`. Ya no quedan pantallas «en construcción».
+- Comprobado: lint, compilación, 184 tests y recorrido a 320, 390, 1280 y 1920 px contra una copia local de la API de `feature/budget-redesign`: cambiar, crear, terminar y eliminar presupuestos y metas, pasar un gasto a ocasional, apartar ahorro, cambiar el ingreso y dos monedas. Las cifras se compararon con las de la API.
+- Los tests encontraron un fallo: al reabrir algo recién guardado, el formulario podía volver a enviar el último mes anterior. Corregido.
+- `cn` descartaba `text-nota` y `text-cuerpo` si les seguía un color. Corregido en `src/lib/utils.ts`; también afectaba a la lista de movimientos y al inicio.
+- La vista previa del aporte de una meta repite el cálculo de la API (`lib/goal-share.ts`). Si la API cambia ese reparto, hay que cambiarlo ahí.

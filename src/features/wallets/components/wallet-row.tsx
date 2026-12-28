@@ -16,12 +16,14 @@ function describe(wallet: Wallet, methods: PaymentMethod[]): string | null {
 interface WalletRowProps {
   wallet: Wallet
   methods?: PaymentMethod[]
+  /** After its purpose: how this month's contribution is going. */
+  note?: string
   /** Replaces the balance at the right. */
   end?: ReactNode
 }
 
-export function WalletRow({ wallet, methods = [], end }: WalletRowProps) {
-  const description = describe(wallet, methods)
+export function WalletRow({ wallet, methods = [], note, end }: WalletRowProps) {
+  const description = [describe(wallet, methods), note].filter(Boolean).join('. ')
 
   return (
     <span className="flex min-h-14.5 items-center gap-3">
