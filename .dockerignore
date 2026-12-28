@@ -1,9 +1,13 @@
 node_modules/
 dist/
-.angular/
 .claude/
+.interface-design/
 .git/
 .github/
 .vscode/
+tasks/
 **/*.md
-.editorconfig
+.env
+.env.*
+!.env.example
+*.tsbuildinfo

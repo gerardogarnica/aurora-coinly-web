@@ -1,0 +1,72 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/gabarito';
+
+/* The design system lives in .interface-design/system.md. Tailwind's palette is off on purpose:
+   a color outside this list is a decision to take there first. */
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-papel: #ffffff;
+  --color-tinta: #0c2b2c;
+  --color-tinta-suave: #4b6564;
+  --color-patina: #a4e2cf;
+  --color-patina-clara: #ebf3f0;
+  --color-patina-pila: #e3efeb;
+  --color-borde: #cbdcd7;
+  --color-oro: #ffc72e;
+  --color-ingreso: #08744a;
+  --color-exceso: #ad3216;
+  --color-exceso-barra: #cf4022;
+  --color-exceso-claro: #fdeee9;
+  --color-plan-fijos: #0c2b2c;
+  --color-plan-variables: #3f827a;
+  --color-plan-ocasionales: #7cc3b0;
+  --color-plan-ahorro: #c3eadd;
+
+  --font-sans: 'Gabarito Variable', 'Trebuchet MS', sans-serif;
+
+  --text-nota: 0.875rem;
+  --text-nota--line-height: 1.3;
+  --text-cuerpo: 1.0625rem;
+  --text-cuerpo--line-height: 1.3;
+}
+
+@layer base {
+  body {
+    @apply bg-papel font-sans text-cuerpo text-tinta antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+  button:not(:disabled),
+  [role='button'] {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-tinta);
+    outline-offset: 3px;
+  }
+  ::placeholder {
+    color: var(--color-tinta-suave);
+    opacity: 1;
+  }
+}
+
+/* Side margins of every screen, plus the width where a wide monitor stops stretching it. */
+@utility contenedor {
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @variant lg {
+    padding-inline: 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

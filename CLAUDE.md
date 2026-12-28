@@ -4,53 +4,35 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Aurora Coinly Web is a personal finance management SPA built with **Angular 19** (standalone components), **PrimeNG 19** for UI components, and **Tailwind CSS v4** with the `tailwindcss-primeui` plugin for styling. It uses **Karma/Jasmine** for testing.
+Aurora Coinly Web is a personal finance SPA: React 19, Vite 8, TypeScript, Tailwind CSS v4, Base UI, React Query, Zustand, react-hook-form + zod. Tests use Vitest, Testing Library and MSW. It follows the conventions of `aurora-flowboard-web`.
+
+- The plan and its progress are in `tasks/todo.md`. Coinly 2.0 is built on `feature/coinly-2.0` and **must not reach `main` before the release**: a push to `main` deploys production, one to `staging` deploys staging.
+- The previous Angular app is at the `angular-final` tag.
+- The interface is in Spanish. Code, comments and commits are in English.
 
 ## Commands
 
-- **Dev server with proxy:** `npm run start:dev` (opens browser, proxies API to Azure backend)
-- **Dev server:** `npm start`
-- **Build:** `npm run build`
-- **Tests:** `npm test`
+- `pnpm dev`: dev server. It proxies `/aurora/coinly` to `API_PROXY_TARGET` (`.env.local`, see `.env.example`)
+- `pnpm lint`, `pnpm build` (type-check included), `pnpm test`
+- `pnpm api:types`: regenerate `src/shared/api/schema.d.ts` from the staging API. `pnpm api:check` fails if it is out of date
 
 ## Architecture
 
-### Path Aliases (tsconfig.json)
-- `@core/*` → `src/app/core/*`
-- `@features/*` → `src/app/features/*`
-- `@shared/*` → `src/app/shared/*`
+- `src/app/`: providers, routes, layout (navigation) and the session store
+- `src/features/<domain>/`: `components`, `hooks`, `services`, `schemas`. Only the folders a feature needs
+- `src/shared/`: `api` (client, types, query keys), `components`, `lib`, `constants`
+- `src/components/ui/`: buttons, fields and other base controls
+- `@/` is `src/`. File names are kebab-case. No barrel files
 
-### Folder Structure
-- **`core/`** — Singleton services, guards, interceptors (auth infrastructure)
-  - `guards/` — `privateGuard` (requires auth), `publicGuard` (auth redirects away)
-  - `interceptors/` — `authInterceptor` with automatic token refresh using `checkToken()` HttpContext
-  - `services/` — `TokenService` (cookie-based JWT storage via `typescript-cookie`), `ErrorsService`
-- **`features/`** — Feature modules, each following the pattern: `components/`, `models/`, `pages/`, `services/` (not all subfolders present in every module)
-  - `auth/` — Login page, auth models (`models/`, `pages/login/`, `services/`)
-  - `categories/` — Category management (`components/`, `models/`, `pages/`, `services/`)
-  - `dashboard/` — Main dashboard with widget components (`components/category-expenses/`, `components/monthly-trends/`, `components/recent-transactions/`, `components/summary-card/`, `components/upcoming-payments/`, `components/wallets-summary/`, `models/`, `pages/`, `services/`)
-  - `methods/` — Payment methods management (`components/`, `models/`, `pages/`, `services/`)
-  - `profile/` — User profile (`models/`, `services/` — no pages or components)
-  - `reports/` — Financial reports (`pages/` only)
-  - `settings/` — App settings (`pages/` only)
-  - `transactions/` — Transaction management (`components/new-transaction-form/`, `components/pay-transactions-form/`, `models/`, `pages/`, `services/`)
-  - `wallets/` — Wallet management (`components/assign-to-form/`, `components/edit-wallet-form/`, `components/new-wallet-form/`, `components/transfer-funds-form/`, `models/`, `pages/`, `services/`)
-- **`shared/`** — Reusable pieces shared across features
-  - `layout/` — App shell components: `MainLayoutComponent`, `AuthLayoutComponent`, `NavbarComponent`, `SidebarComponent`
-  - `components/` — Reusable UI components: `PageHeaderComponent`
-  - `models/` — Shared models: `ProcessStatus`
-  - `pages/` — Shared pages: `NotFoundComponent` (404 page)
-  - `utils/` — Helper functions: `common.utils.ts`
+### Rules
 
-### Key Patterns
-- **All components are standalone** — no NgModules for components. `SharedModule` only re-exports `CommonModule` and `RouterModule`.
-- **Lazy loading** — all routes use `loadComponent()` for code splitting.
-- **Auth flow** — Token-based auth with access/refresh tokens stored in cookies. The `authInterceptor` is opt-in: requests must include `checkToken()` context to attach the Bearer token.
-- **PrimeNG theming** — Custom preset defined in `src/app/mypreset.ts`, configured with `providePrimeNG()` in `app.config.ts`. Dark mode is disabled.
-- **Custom colors** — Defined as CSS custom properties in `src/styles.css` under `@theme` using oklch (e.g., `--color-coinly-primary`, `--color-coinly-secondary`, etc.).
-- **API proxy** — Dev server proxies `/aurora/coinly` to the Azure-hosted backend (`proxy.conf.json`).
-- **Schematics config** — `angular.json` has `skipTests: true` for all schematics (no spec files generated by default).
-- **Strict TypeScript** — `strict: true` with additional strict Angular compiler options (`strictTemplates`, `strictInjectionParameters`).
+- **API calls** go through `apiFetch`, with ids in `apiPath`. It attaches the token, renews it once and ends the session only when the refresh token is refused.
+- **API types** come from `ApiShape<'Schema', 'nullableField'>`. The API's OpenAPI marks every text as nullable, so check the C# record for which ones really are.
+- **Query keys** come only from `queryKeys`.
+- **Errors:** show `getErrorMessage(error)`, never `error.message`: the API answers in English. Add the API codes a screen can cause to `BY_CODE`.
+- **Money** through `Money` or `formatMoney`. **Dates** through `shared/lib/dates`: never `new Date('YYYY-MM-DD')` or `toISOString()`, which are a day off in Ecuador.
+- **Design:** follow `.interface-design/system.md`. Tailwind's own palette is disabled; colors are the tokens of `src/index.css`. Screens that were never designed are shown to the user before building on them.
+- **Tests:** each screen covers its main flow and its errors. MSW has no default handlers, so a test declares every request it makes.
 
 ## Workflow Orchestration
 
@@ -84,7 +66,7 @@ Aurora Coinly Web is a personal finance management SPA built with **Angular 19**
 - Skip this for simple, obvious fixes - don't over-engineer
 - Challenge your own work before presenting it
 
-### 6. Autonomous Bug Fizing
+### 6. Autonomous Bug Fixing
 - When given a bug report: just fix it. Don't ask for hand-holding
 - Point at logs, errors, failing tests - then resolve them
 - Zero context switching required from the user
@@ -103,4 +85,4 @@ Aurora Coinly Web is a personal finance management SPA built with **Angular 19**
 
 - **Simplicity First**: Make every change as simple as possible. Impact minimal code.
 - **No Laziness**: Find root causes. No temporary fixes. Senior developer standards.
-- **Minimat Impact**: Changes should only touch what's necessary. Avoid introducing bugs.
+- **Minimal Impact**: Changes should only touch what's necessary. Avoid introducing bugs.
