@@ -1,0 +1,6 @@
+export { TransferPage } from './components/transfer-page'
+export { WalletsPage } from './components/wallets-page'
+export { AdjustBalancePage } from './components/adjust-balance-page'
+export { EditWalletPage } from './components/edit-wallet-page'
+export { MethodFormPage } from './components/method-form-page'
+export { NewWalletPage } from './components/new-wallet-page'

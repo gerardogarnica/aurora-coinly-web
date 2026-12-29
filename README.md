@@ -1,59 +1,31 @@
-# Aurora Coinly WebSite
+# Aurora Coinly Web
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.14.
+Personal finance web app: how much you have left, where it goes and what is coming. Built with React, Vite and TypeScript.
 
-## Development server
+## Development
 
-To start a local development server, run:
-
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Requires Node 24 or later and pnpm 11.
 
 ```bash
-ng generate component component-name
+pnpm install
+cp .env.example .env.local   # choose which API to use
+pnpm dev                     # http://localhost:5173
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+| Command | What it does |
+|---|---|
+| `pnpm lint` | Lints the code |
+| `pnpm test` | Runs the tests |
+| `pnpm build` | Type-checks and builds into `dist/` |
+| `pnpm api:types` | Regenerates the API types from the staging API |
+| `pnpm api:check` | Fails if the API types are out of date |
 
-```bash
-ng generate --help
-```
+## Deployment
 
-## Building
+A push to `staging` or `main` builds a Docker image and deploys it to staging or production.
 
-To build the project run:
+## Design
 
-```bash
-ng build
-```
+The design system is in [`.interface-design/system.md`](.interface-design/system.md).
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+The previous Angular version is at the `angular-final` tag.

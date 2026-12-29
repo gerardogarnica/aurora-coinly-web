@@ -1,0 +1,31 @@
+import type { ReactNode } from 'react'
+import { Navigate, useParams } from 'react-router-dom'
+import { WALLETS_PATH } from '@/app/layout/nav-items'
+import { FormGate } from '@/shared/components/form-gate'
+import { walletPath } from '../constants/paths'
+import { useWallets } from '../hooks/use-wallets'
+import type { Wallet } from '../services/wallets.service'
+
+/**
+ * Loads the wallet of the address for a screen that changes it. An archived one can't change: it goes
+ * back to the list, also right after archiving it here, when the reload arrives before the redirect.
+ */
+export function WalletGate({ title, children }: { title: string; children: (wallet: Wallet) => ReactNode }) {
+  const { id = '' } = useParams()
+  const query = useWallets()
+  const wallet = query.data?.find((item) => item.walletId === id)
+
+  if (!query.data) {
+    return (
+      <FormGate
+        title={title}
+        closeTo={walletPath(id)}
+        failed={query.isError ? query : undefined}
+        failedTitle="No pudimos cargar la cuenta"
+      />
+    )
+  }
+  if (!wallet) return <Navigate to={walletPath(id)} replace />
+  if (wallet.isArchived) return <Navigate to={WALLETS_PATH} replace />
+  return children(wallet)
+}
