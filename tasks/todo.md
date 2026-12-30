@@ -72,6 +72,11 @@ COI-19 a COI-24 están en el `staging` de la API desde el 2026-12-29.
 - [x] Accesibilidad y estados de carga, vacío y error de todas las pantallas
 - [ ] Prueba con un lector de pantalla real (VoiceOver o TalkBack) en un teléfono
 - [x] Web nueva en `staging` (PR #5, 2026-12-29)
+- [x] Rutas nuevas de la API, `/api/v1/coinly`, y aviso al superar el límite de intentos de acceso
+- [ ] Una sola salida a `staging` con el inicio nuevo y las rutas nuevas (decidido el 2026-12-30):
+  1. La API publica `feature/production-readiness`, con `ASPNETCORE_FORWARDEDHEADERS_ENABLED=true` en el servidor
+  2. `pnpm api:check` contra `staging`: los tipos salen de una copia local de esa rama
+  3. Fusionar enseguida la PR de la web. Entre los pasos 1 y 3, la web de `staging` no funciona
 - [ ] HSTS en la web y en la API
 - [ ] Recorrido completo contra `staging`, con una cuenta real
 - [ ] Despliegue conjunto con la API y plan de vuelta atrás
@@ -84,6 +89,7 @@ COI-19 a COI-24 están en el `staging` de la API desde el 2026-12-29.
 
 ## Riesgos
 
+- **La rama `feature/coinly-2.0` no funciona con la API actual de `staging`,** que aún usa `/aurora/coinly`. No fusionarla antes que la API.
 - **La API sigue cambiando.** Los tipos generados avisan al compilar.
 - **El dashboard nuevo rompe la web de Angular.** Sigue en producción y usa la respuesta antigua: allí la API y la web nueva tienen que salir a la vez.
 - **El registro abierto no existe en la API.** Sin él, las cuentas nuevas se crean a mano.

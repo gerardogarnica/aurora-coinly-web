@@ -57,6 +57,8 @@ const BY_STATUS: Record<number, string> = {
   403: 'No tienes permiso para hacer esto.',
   404: 'No lo encontramos. Puede que ya no exista.',
   409: 'Ya existe uno igual.',
+  // Only signing in and renewing the session have a limit, by address.
+  429: 'Demasiados intentos. Espera un minuto y vuelve a probar.',
 }
 
 /**

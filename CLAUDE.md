@@ -12,7 +12,7 @@ Aurora Coinly Web is a personal finance SPA: React 19, Vite 8, TypeScript, Tailw
 
 ## Commands
 
-- `pnpm dev`: dev server. It proxies `/aurora/coinly` to `API_PROXY_TARGET` (`.env.local`, see `.env.example`)
+- `pnpm dev`: dev server. It proxies `/api/v1/coinly` to `API_PROXY_TARGET` (`.env.local`, see `.env.example`)
 - `pnpm lint`, `pnpm build` (type-check included), `pnpm test`
 - `pnpm api:types`: regenerate `src/shared/api/schema.d.ts` from the staging API. `pnpm api:check` fails if it is out of date
 

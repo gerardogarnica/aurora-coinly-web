@@ -157,7 +157,7 @@ function apiHas({
   const record = async ({ request }: { request: Request }) => {
     const text = await request.text()
     sent.push({
-      request: `${request.method} ${new URL(request.url).pathname.replace('/aurora/coinly', '')}`,
+      request: `${request.method} ${new URL(request.url).pathname.replace('/api/v1/coinly', '')}`,
       body: text ? JSON.parse(text) : null,
     })
     return HttpResponse.json('new', { status: 202 })

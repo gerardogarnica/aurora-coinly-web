@@ -10,6 +10,10 @@ describe('getErrorMessage', () => {
     expect(getErrorMessage(new ApiError(400, 'Some rule.', 'Unknown.Code'), 'No se guardó.')).toBe('No se guardó.')
   })
 
+  it('asks to wait after too many attempts to sign in', () => {
+    expect(getErrorMessage(new ApiError(429, 'Too Many Requests'))).toMatch(/Espera un minuto/)
+  })
+
   it('tells a failing server from a missing connection', () => {
     expect(getErrorMessage(new ApiError(503, ''))).toMatch(/no responde/)
     expect(getErrorMessage(new TypeError('Failed to fetch'))).toMatch(/internet/)

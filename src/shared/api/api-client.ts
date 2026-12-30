@@ -1,7 +1,7 @@
 import { buildLoginPath } from '@/shared/lib/return-to'
 
 // Unset in development, where Vite proxies the API on the app's own origin.
-const API_ROOT = `${import.meta.env.VITE_API_BASE_URL ?? ''}/aurora/coinly`
+const API_ROOT = `${import.meta.env.VITE_API_BASE_URL ?? ''}/api/v1/coinly`
 
 export const ACCESS_TOKEN_KEY = 'coinly_access_token'
 export const REFRESH_TOKEN_KEY = 'coinly_refresh_token'
@@ -116,7 +116,7 @@ function refreshAccessToken(): Promise<string | null> {
   return refreshing
 }
 
-/** Calls the API. `path` starts after `/aurora/coinly`, e.g. `/wallets`. */
+/** Calls the API. `path` starts after `/api/v1/coinly`, e.g. `/wallets`. */
 export async function apiFetch<T>(path: string, init: RequestInit = {}, isRetry = false): Promise<T> {
   const token = localStorage.getItem(ACCESS_TOKEN_KEY)
   const headers = new Headers(init.headers)
