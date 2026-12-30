@@ -6,7 +6,6 @@ import {
   getPendingTransactions,
   getRecentTransactions,
   getTransaction,
-  getUpcomingPlans,
   getYearTransactions,
   type Transaction,
 } from '../services/transactions.service'
@@ -26,10 +25,6 @@ export function useVoidedTransactions(month: string, enabled: boolean) {
 
 export function useOverduePlans(enabled: boolean) {
   return useQuery({ queryKey: queryKeys.overduePlans(), queryFn: getOverduePlans, enabled })
-}
-
-export function useUpcomingPlans() {
-  return useQuery({ queryKey: queryKeys.upcomingPlans(), queryFn: getUpcomingPlans })
 }
 
 export function usePendingTransactions() {

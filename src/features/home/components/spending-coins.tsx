@@ -11,7 +11,8 @@ import { formatMoney } from '@/shared/lib/money'
 import { useWidth } from '../hooks/use-width'
 import { fitCoinLabel } from '../lib/coin-label'
 import { packCoins, type PackedCoin } from '../lib/pack-coins'
-import { splitSpending, type CategorySpending } from '../lib/spending'
+import { splitSpending } from '../lib/spending'
+import type { CategorySpending } from '../services/dashboard.service'
 
 /** A phone of 390 px, without its margins. */
 const PHONE_WIDTH = 350

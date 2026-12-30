@@ -1,86 +1,98 @@
 import { fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { http, HttpResponse } from 'msw'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import type { Transaction } from '@/features/transactions/services/transactions.service'
-import type { Wallet } from '@/features/wallets/services/wallets.service'
+import { queryKeys } from '@/shared/api/query-keys'
 import { apiError, openSignedIn } from '@/test/app'
 import { apiUrl, server } from '@/test/msw-server'
-import { getAvailable } from './lib/available'
 import { fitCoinLabel } from './lib/coin-label'
+import { orderCurrencies } from './lib/currencies'
 import { packCoins } from './lib/pack-coins'
-import { getSpending, splitSpending } from './lib/spending'
+import { splitSpending } from './lib/spending'
+import type { CurrencySummary, Dashboard, DashboardWallet } from './services/dashboard.service'
 
-const wallet = (id: string, balance: number, extra: Partial<Wallet> = {}) =>
-  ({
-    walletId: id,
-    name: id,
-    currencyCode: 'USD',
-    balance,
-    type: 'Daily',
-    purpose: null,
-    icon: 'landmark',
-    color: '#3B82F6',
-    isArchived: false,
-    ...extra,
-  }) as Wallet
+const wallet = (name: string, balance: number, extra: Partial<DashboardWallet> = {}): DashboardWallet => ({
+  walletId: name,
+  name,
+  currencyCode: 'USD',
+  balance,
+  type: 'Daily',
+  purpose: null,
+  icon: 'landmark',
+  color: '#3B82F6',
+  ...extra,
+})
 const BANK = wallet('Banco', 1284.6)
 const CASH = wallet('Efectivo', 100.15)
 const FUND = wallet('Fondo', 2000, { type: 'Savings', purpose: 'EmergencyFund' })
 
-let count = 0
-const expense = (categoryName: string, amount: number, extra: Partial<Transaction> = {}) =>
-  ({
-    transactionId: `t${count++}`,
-    description: categoryName,
-    amount,
-    currency: 'USD',
-    transactionDate: '2026-12-10',
-    maxPaymentDate: '2026-12-10',
-    paymentDate: null,
-    type: 'Expense',
-    status: 'Paid',
-    isOverdue: false,
-    category: { categoryId: categoryName, categoryName, subcategoryId: 's', subcategoryName: 'S', icon: 'tag', color: '#22C55E' },
-    paymentMethod: { paymentMethodId: 'debit', name: 'Débito', type: 'Immediate' },
-    wallet: null,
-    notes: null,
-    ...extra,
-  }) as Transaction
-const onVisa = (amount: number, maxPaymentDate: string) =>
-  expense('Víveres', amount, {
-    status: 'Pending',
-    maxPaymentDate,
-    paymentMethod: { paymentMethodId: 'visa', name: 'Visa', type: 'Credit' },
-  })
-const plan = (name: string, amount: number, transactionDate: string, extra: Partial<Transaction> = {}) =>
-  expense(name, amount, { status: 'Planned', transactionDate, paymentMethod: null, ...extra })
+const spent = (name: string, amount: number) => ({ categoryId: name, name, icon: 'tag', color: '#22C55E', amount })
+const currency = (extra: Partial<CurrencySummary> = {}): CurrencySummary => ({
+  currency: 'USD',
+  balance: 0,
+  owed: 0,
+  remaining: 0,
+  saved: 0,
+  debts: [],
+  spent: 0,
+  categories: [],
+  ...extra,
+})
+const visa = (date: string, amount: number, isOverdue = false): Dashboard['upcoming'][number] => ({
+  kind: 'CreditPayment',
+  date,
+  isOverdue,
+  amounts: [{ currency: 'USD', amount }],
+  paymentMethod: { paymentMethodId: 'visa', name: 'Visa' },
+})
+const plan = (name: string, amount: number, date: string, type: 'Expense' | 'Income' = 'Expense'): Dashboard['upcoming'][number] => ({
+  kind: 'Planned',
+  date,
+  isOverdue: date < '2026-12-28',
+  amounts: [{ currency: 'USD', amount }],
+  planned: {
+    transactionId: name,
+    description: name,
+    type,
+    category: { categoryId: name, name, icon: 'tag', color: '#22C55E' },
+  },
+})
 
-const DECEMBER = [
-  expense('Vivienda', 420),
-  expense('Vivienda', 0.1),
-  onVisa(216.6, '2027-01-05'),
-  onVisa(34.07, '2027-01-05'),
-  onVisa(161.71, '2027-02-05'),
-  plan('Consulta', 40, '2026-12-26'),
-  plan('Sueldo', 1450, '2026-12-30', { type: 'Income' }),
-  plan('Arriendo', 420, '2027-01-10'),
-]
+const DECEMBER: Dashboard = {
+  today: '2026-12-28',
+  currencies: [
+    currency({
+      balance: 1384.75,
+      owed: 412.38,
+      remaining: 972.37,
+      saved: 2000,
+      debts: [{ paymentMethodId: 'visa', name: 'Visa', amount: 412.38 }],
+      spent: 832.48,
+      categories: [spent('Vivienda', 420.1), spent('Víveres', 412.38)],
+    }),
+  ],
+  upcoming: [
+    plan('Consulta', 40, '2026-12-26'),
+    plan('Sueldo', 1450, '2026-12-30', 'Income'),
+    visa('2027-01-05', 250.67),
+    plan('Arriendo', 420, '2027-01-10'),
+    visa('2027-02-05', 161.71),
+  ],
+  wallets: [BANK, CASH, FUND],
+}
+const NOTHING_YET: Dashboard = { ...DECEMBER, currencies: [currency()], upcoming: [], wallets: [wallet('Banco', 0)] }
 
-function apiHas(transactions: Transaction[], wallets: Wallet[] = [BANK, CASH, FUND]) {
+function apiHas(dashboard: Dashboard) {
   server.use(
-    http.get(apiUrl('/wallets'), () => HttpResponse.json(wallets)),
+    http.get(apiUrl('/dashboard'), ({ request }) =>
+      // The day of the person, not the one of the server.
+      new URL(request.url).searchParams.get('today') === '2026-12-28'
+        ? HttpResponse.json(dashboard)
+        : apiError(400, 'ValidationError'),
+    ),
+    http.get(apiUrl('/wallets'), () => HttpResponse.json([])),
     http.get(apiUrl('/categories'), () => HttpResponse.json([])),
     http.get(apiUrl('/methods'), () => HttpResponse.json([])),
-    http.get(apiUrl('/transactions'), ({ request }) => {
-      const { searchParams } = new URL(request.url)
-      const [first, last, status] = ['from', 'to', 'st'].map((name) => searchParams.get(name))
-      return HttpResponse.json(
-        transactions.filter(
-          (item) =>
-            item.transactionDate >= first! && item.transactionDate <= last! && (!status || item.status === status),
-        ),
-      )
-    }),
+    http.get(apiUrl('/transactions'), () => HttpResponse.json([])),
   )
 }
 
@@ -96,13 +108,12 @@ describe('the home screen', () => {
     apiHas(DECEMBER)
     openSignedIn('/inicio')
     expect(await screen.findByRole('heading', { name: 'Te quedan' })).toBeInTheDocument()
-    // 1,284.60 + 100.15 − 412.38. Savings don't count.
     expect(screen.getByText('$972.37')).toBeInTheDocument()
     expect(screen.getByText('Tienes 1,384.75 y debes 412.38 en Visa.')).toBeInTheDocument()
   })
 
   it('says it plainly when more is owed than there is', async () => {
-    apiHas([onVisa(150, '2027-01-05')], [wallet('Banco', 100)])
+    apiHas({ ...DECEMBER, currencies: [currency({ balance: 100, owed: 150, remaining: -50 })] })
     openSignedIn('/inicio')
     expect(await screen.findByRole('heading', { name: 'Te faltan' })).toBeInTheDocument()
     expect(screen.getByText('$50.00')).toBeInTheDocument()
@@ -124,7 +135,8 @@ describe('the home screen', () => {
   })
 
   it('keeps the small categories in a pile that opens', async () => {
-    apiHas(['A', 'B', 'C', 'D', 'E', 'F', 'G'].map((name, index) => expense(name, 100 - index * 10)))
+    const categories = ['A', 'B', 'C', 'D', 'E', 'F', 'G'].map((name, index) => spent(name, 100 - index * 10))
+    apiHas({ ...DECEMBER, currencies: [currency({ spent: 490, categories })] })
     openSignedIn('/inicio')
     fireEvent.click(await screen.findByRole('button', { name: /2 más.*90\.00/ }))
     const rest = await screen.findByRole('dialog', { name: 'También en diciembre' })
@@ -146,65 +158,73 @@ describe('the home screen', () => {
   })
 
   it('warns about a payment that is late', async () => {
-    apiHas([onVisa(80, '2026-12-05')])
+    apiHas({ ...DECEMBER, upcoming: [visa('2026-12-05', 80, true)] })
     openSignedIn('/inicio')
     expect(await screen.findByText(/venció el 5 de diciembre/)).toHaveClass('text-exceso')
   })
 
   it('guides someone new, and someone who has not spent yet', async () => {
-    apiHas([], [])
+    apiHas({ ...DECEMBER, currencies: [], upcoming: [], wallets: [] })
     openSignedIn('/inicio')
     expect(await screen.findByRole('link', { name: 'Crear cuenta' })).toHaveAttribute('href', '/cuentas/nueva')
   })
 
   it('invites to record the first expense of the month', async () => {
-    apiHas([])
+    apiHas(NOTHING_YET)
     openSignedIn('/inicio')
     expect(await screen.findByText('Aún no gastas en diciembre')).toBeInTheDocument()
     expect(screen.getByText(/no debes nada a crédito/)).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Planifica un gasto o un ingreso' })).toBeInTheDocument()
   })
 
-  it('shows no figure at all when a part of it did not load', async () => {
+  it('shows no figure at all when it did not load', async () => {
     apiHas(DECEMBER)
-    server.use(http.get(apiUrl('/transactions'), () => apiError(400, 'Some.Error'), { once: true }))
+    server.use(http.get(apiUrl('/dashboard'), () => apiError(400, 'Some.Error'), { once: true }))
     openSignedIn('/inicio')
     await screen.findByText('No pudimos cargar tu inicio')
     expect(screen.queryByText('Te quedan')).not.toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Reintentar' }))
     expect(await screen.findByText('$972.37')).toBeInTheDocument()
   })
-})
 
-describe('getAvailable', () => {
-  it('keeps currencies apart, also one that is only owed', () => {
-    const euros = { ...onVisa(20, '2027-01-05'), currency: 'EUR' }
-    expect(getAvailable([wallet('a', 0.3), wallet('old', 50, { isArchived: true })], [onVisa(0.1, 'x'), euros])).toEqual([
-      { currency: 'USD', has: 0.3, owes: 0.1, left: 0.2 },
-      { currency: 'EUR', has: 0, owes: 20, left: -20 },
-    ])
-  })
-})
-
-describe('spending', () => {
-  it('leaves out plans, voided ones, incomes and other currencies', () => {
-    const { categories, total, others } = getSpending(
-      [
-        expense('A', 10),
-        expense('A', 5, { currency: 'EUR' }),
-        expense('A', 1, { status: 'Planned' }),
-        expense('A', 1, { status: 'Voided' }),
-        expense('A', 1, { type: 'Income' }),
+  it('keeps currencies apart', async () => {
+    apiHas({
+      ...DECEMBER,
+      currencies: [
+        currency({ currency: 'CHF', saved: 5 }),
+        currency({ currency: 'EUR', owed: 20, remaining: -20, spent: 20, categories: [spent('Viajes', 20)] }),
+        ...DECEMBER.currencies,
       ],
-      'USD',
-    )
-    expect(categories).toHaveLength(1)
-    expect([categories[0].amount, total]).toEqual([10, 10])
-    expect(others).toEqual([{ currency: 'EUR', amount: 5 }])
+    })
+    openSignedIn('/inicio')
+    expect(await screen.findByText('$972.37')).toBeInTheDocument()
+    expect(screen.getByText('Te faltan 20.00 EUR')).toBeInTheDocument()
+    expect(screen.queryByText(/0\.00 CHF/)).not.toBeInTheDocument()
+    expect(screen.getByText('2,000.00 y 5.00 CHF')).toBeInTheDocument()
+    expect(screen.getByText('832.48 y 20.00 EUR')).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: /Viajes/ })).not.toBeInTheDocument()
   })
+})
 
+describe('orderCurrencies', () => {
+  it('puts first the one of the first everyday account, or leaves them as they come', () => {
+    const currencies = [currency({ currency: 'EUR' }), currency()]
+    const codes = (wallets: DashboardWallet[]) =>
+      orderCurrencies({ ...DECEMBER, currencies, wallets }).map((item) => item.currency)
+    expect(codes([FUND, BANK])).toEqual(['USD', 'EUR'])
+    expect(codes([FUND])).toEqual(['EUR', 'USD'])
+  })
+})
+
+describe('the dashboard key', () => {
+  it('goes with the transactions, so any change to them refreshes the figures', () => {
+    expect(queryKeys.dashboard('2026-12-28').slice(0, 1)).toEqual(queryKeys.transactions())
+  })
+})
+
+describe('splitSpending', () => {
   it('never makes a pile of one', () => {
-    const six = getSpending(['A', 'B', 'C', 'D', 'E', 'F'].map((name) => expense(name, 1)), 'USD').categories
+    const six = ['A', 'B', 'C', 'D', 'E', 'F'].map((name) => spent(name, 1))
     expect(splitSpending(six, 5).rest).toHaveLength(0)
     expect(splitSpending(six, 4).rest).toHaveLength(2)
   })

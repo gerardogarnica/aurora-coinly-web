@@ -998,16 +998,6 @@ export interface components {
             name: string | null;
             totals: components["schemas"]["BudgetTotalResponse"][] | null;
         };
-        CategoryExpense: {
-            /** Format: double */
-            amount: number;
-            /** Format: uuid */
-            categoryId: string | null;
-            color: string | null;
-            icon: string | null;
-            name: string | null;
-            subcategories: components["schemas"]["SubcategoryExpense"][] | null;
-        };
         CategoryResponse: {
             /** Format: uuid */
             categoryId: string;
@@ -1175,52 +1165,87 @@ export interface components {
             unbudgetedSpending: number;
             variableExpenses: components["schemas"]["PlannedPartResponse"];
         };
-        DashboardSummaryModel: {
-            currency: string | null;
-            expensesByCategory: components["schemas"]["CategoryExpense"][] | null;
-            monthlyTrends: components["schemas"]["MonthlyTrend"][] | null;
-            recentTransactions: components["schemas"]["DashboardTransactionModel"][] | null;
+        DashboardAmountResponse: {
             /** Format: double */
-            totalBalance: number;
-            totalExpenses: components["schemas"]["SummaryCard"];
-            totalIncome: components["schemas"]["SummaryCard"];
-            upcomingPayments: components["schemas"]["DashboardTransactionModel"][] | null;
-            wallets: components["schemas"]["DashboardWalletModel"][] | null;
+            amount: number;
+            currency: string | null;
         };
-        DashboardTransactionCategoryModel: {
+        DashboardCategorySpendingResponse: {
+            /** Format: double */
+            amount: number;
             /** Format: uuid */
             categoryId: string;
             color: string | null;
             icon: string | null;
             name: string | null;
-            /** Format: uuid */
-            subcategoryId: string;
-            subcategoryName: string | null;
-            type: components["schemas"]["TransactionType"];
         };
-        DashboardTransactionModel: {
+        DashboardCurrencyResponse: {
+            /** Format: double */
+            balance: number;
+            categories: components["schemas"]["DashboardCategorySpendingResponse"][] | null;
+            currency: string | null;
+            debts: components["schemas"]["DashboardDebtResponse"][] | null;
+            /** Format: double */
+            owed: number;
+            /** Format: double */
+            remaining: number;
+            /** Format: double */
+            saved: number;
+            /** Format: double */
+            spent: number;
+        };
+        DashboardDebtResponse: {
             /** Format: double */
             amount: number;
-            category: components["schemas"]["DashboardTransactionCategoryModel"];
-            currency: string | null;
+            name: string | null;
+            /** Format: uuid */
+            paymentMethodId: string;
+        };
+        DashboardPaymentMethodResponse: {
+            name: string | null;
+            /** Format: uuid */
+            paymentMethodId: string;
+        };
+        DashboardPlannedCategoryResponse: {
+            /** Format: uuid */
+            categoryId: string;
+            color: string | null;
+            icon: string | null;
+            name: string | null;
+        };
+        DashboardPlannedResponse: {
+            category: components["schemas"]["DashboardPlannedCategoryResponse"];
             description: string | null;
-            /** Format: date */
-            maxPaymentDate: string;
-            paymentMethodName: string | null;
-            status: components["schemas"]["TransactionStatus"];
-            /** Format: date */
-            transactionDate: string;
             /** Format: uuid */
             transactionId: string;
             type: components["schemas"]["TransactionType"];
         };
-        DashboardWalletModel: {
+        DashboardResponse: {
+            currencies: components["schemas"]["DashboardCurrencyResponse"][] | null;
+            /** Format: date */
+            today: string;
+            upcoming: components["schemas"]["DashboardUpcomingResponse"][] | null;
+            wallets: components["schemas"]["DashboardWalletResponse"][] | null;
+        };
+        /** @enum {string} */
+        DashboardUpcomingKind: "CreditPayment" | "Planned";
+        DashboardUpcomingResponse: {
+            amounts: components["schemas"]["DashboardAmountResponse"][] | null;
+            /** Format: date */
+            date: string;
+            isOverdue: boolean;
+            kind: components["schemas"]["DashboardUpcomingKind"];
+            paymentMethod: components["schemas"]["DashboardPaymentMethodResponse"];
+            planned: components["schemas"]["DashboardPlannedResponse"];
+        };
+        DashboardWalletResponse: {
             /** Format: double */
             balance: number;
             color: string | null;
             currencyCode: string | null;
             icon: string | null;
             name: string | null;
+            purpose: components["schemas"]["SavingsPurpose"];
             type: components["schemas"]["WalletType"];
             /** Format: uuid */
             walletId: string;
@@ -1271,16 +1296,6 @@ export interface components {
             currencies: components["schemas"]["CurrencyPlanResponse"][] | null;
             /** Format: date */
             month: string;
-        };
-        MonthlyTrend: {
-            /** Format: double */
-            expenses: number;
-            /** Format: double */
-            income: number;
-            /** Format: int32 */
-            month: number;
-            /** Format: int32 */
-            year: number;
         };
         MoveSubcategoryRequest: {
             /** Format: uuid */
@@ -1448,13 +1463,6 @@ export interface components {
             /** Format: date */
             lastMonth: string | null;
         };
-        SubcategoryExpense: {
-            /** Format: double */
-            amount: number;
-            name: string | null;
-            /** Format: uuid */
-            subcategoryId: string;
-        };
         SubcategoryResponse: {
             budgetType: components["schemas"]["BudgetType"];
             isArchived: boolean;
@@ -1468,12 +1476,6 @@ export interface components {
             name: string | null;
             /** Format: uuid */
             subcategoryId: string;
-        };
-        SummaryCard: {
-            /** Format: double */
-            amount: number;
-            /** Format: double */
-            percentageChange: number;
         };
         TransactionCategoryResponse: {
             /** Format: uuid */
@@ -3317,7 +3319,9 @@ export interface operations {
     };
     GetDashboard: {
         parameters: {
-            query?: never;
+            query?: {
+                today?: string;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -3330,7 +3334,16 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["DashboardSummaryModel"];
+                    "application/json": components["schemas"]["DashboardResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
                 };
             };
             /** @description Internal Server Error */
