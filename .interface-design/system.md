@@ -18,6 +18,8 @@ El dinero se ve como monedas. La forma dice qué es cada cosa:
 
 La cara de la moneda dice el **estado** de un movimiento: llena = pagado, media = por pagar, contorno punteado = planificado. No usar ese relleno para porcentajes; para eso está la barra. Las barras no llevan rayas ni texturas: parecen una escala que no existe.
 
+**Icono de Coinly:** la pila, con una C en la moneda de oro (`public/favicon.svg`). Es el mismo dibujo en modo claro y oscuro. En el móvil va sobre `patina`, con la moneda de atrás en `patina-pila`.
+
 ## Color
 
 | Token | Valor | Uso |

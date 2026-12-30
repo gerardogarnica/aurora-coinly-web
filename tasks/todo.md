@@ -101,7 +101,7 @@ COI-19 a COI-24 están en el `staging` de la API desde el 2026-12-29.
 - Angular se retiró en un commit propio; `angular-final` está en GitHub.
 - Comprobado: lint, compilación, 46 tests, tipos al día con la API de `staging` y recorrido de acceso a 320, 390 y 1280 px contra una API simulada.
 - El recorrido en el navegador encontró un fallo que los tests no veían: sin `VITE_API_BASE_URL`, las llamadas iban a `undefined/…`. Corregido y con test.
-- Los logos de `public/` son de la marca anterior y no se usan. Falta el icono nuevo.
+- Los logos de la marca anterior se borraron el 2026-12-30, al poner el icono nuevo (pila de monedas).
 
 ## Revisión de la fase 1 (2026-12-28)
 
