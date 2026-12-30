@@ -6,15 +6,17 @@ import type { Wallet } from '../services/wallets.service'
 import { PURPOSE_LABEL } from '../constants/labels'
 import { getMethodNames } from '../lib/method-names'
 
+type WalletInRow = Pick<Wallet, 'walletId' | 'name' | 'icon' | 'color' | 'balance' | 'purpose'>
+
 /** "Paga con Débito" for an everyday account, its purpose for a savings one. */
-function describe(wallet: Wallet, methods: PaymentMethod[]): string | null {
+function describe(wallet: WalletInRow, methods: PaymentMethod[]): string | null {
   if (wallet.purpose) return PURPOSE_LABEL[wallet.purpose]
   const names = getMethodNames(wallet, methods)
   return names ? `Paga con ${names}` : null
 }
 
 interface WalletRowProps {
-  wallet: Wallet
+  wallet: WalletInRow
   methods?: PaymentMethod[]
   /** After its purpose: how this month's contribution is going. */
   note?: string

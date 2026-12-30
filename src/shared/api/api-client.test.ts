@@ -84,6 +84,9 @@ describe('apiFetch', () => {
 
   it('keeps the session when the refresh fails for a passing reason', async () => {
     walletsAccepting('new')
+    refreshAnswering(() => new HttpResponse(null, { status: 429 }))
+    await expect(apiFetch('/wallets')).rejects.toMatchObject({ status: 429 })
+
     refreshAnswering(() => new HttpResponse(null, { status: 503 }))
     await expect(apiFetch('/wallets')).rejects.toMatchObject({ status: 503 })
 
@@ -145,6 +148,6 @@ it('calls the API on its own origin when no address is set', async () => {
   const { apiFetch: fetchWithoutAddress } = await import('./api-client')
   await fetchWithoutAddress('/wallets')
 
-  expect(fetchMock.mock.calls[0][0]).toBe('/aurora/coinly/wallets')
+  expect(fetchMock.mock.calls[0][0]).toBe('/api/v1/coinly/wallets')
   vi.unstubAllEnvs()
 })

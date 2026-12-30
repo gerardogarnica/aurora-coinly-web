@@ -19,8 +19,8 @@ export const queryKeys = {
   recentTransactions: () => ['transactions', 'recent'] as const,
   /** Planned before this month and never confirmed. */
   overduePlans: () => ['transactions', 'overdue-plans'] as const,
-  /** Planned and not confirmed, late ones included, for the weeks to come. */
-  upcomingPlans: () => ['transactions', 'upcoming-plans'] as const,
+  /** The figures of the home screen. They carry the names of the accounts, methods and categories, like the rest. */
+  dashboard: (today: string) => ['transactions', 'dashboard', today] as const,
   monthTransactions: (month: string) => ['transactions', 'month', month] as const,
   voidedTransactions: (month: string) => ['transactions', 'month', month, 'voided'] as const,
   /** What was spent in a year, to set up an annual goal. */

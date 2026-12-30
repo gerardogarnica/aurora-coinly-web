@@ -5,5 +5,5 @@ export const server = setupServer()
 
 /** The absolute URL `apiFetch` requests for a path such as `/wallets`. */
 export function apiUrl(path: string): string {
-  return `${import.meta.env.VITE_API_BASE_URL}/aurora/coinly${path}`
+  return `${import.meta.env.VITE_API_BASE_URL}/api/v1/coinly${path}`
 }

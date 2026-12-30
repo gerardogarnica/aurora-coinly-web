@@ -55,11 +55,11 @@
 
 - [x] «Te quedan», monedas por categoría y lo que viene
 - [x] Decidir quién calcula «Te quedan»: por ahora la web (2026-12-28)
-- [ ] Cuando la API entregue la cifra, sustituir `getAvailable` (`src/features/home/lib/available.ts`)
+- [x] La API entrega las cifras: el inicio usa `GET /dashboard` en vez de cuatro llamadas (2026-12-29)
 
 ## Fase 4: plan y presupuestos
 
-COI-19 a COI-24 ya están programadas en la API, en `feature/budget-redesign`, sin publicar todavía.
+COI-19 a COI-24 están en el `staging` de la API desde el 2026-12-29.
 
 - [x] Tipo de gasto en las subcategorías (adelantado a la fase 1: la API lo exige al crearlas)
 - [x] Presupuestos mensuales, metas anuales, aportes de ahorro e ingreso esperado
@@ -71,7 +71,14 @@ COI-19 a COI-24 ya están programadas en la API, en `feature/budget-redesign`, s
 
 - [x] Accesibilidad y estados de carga, vacío y error de todas las pantallas
 - [ ] Prueba con un lector de pantalla real (VoiceOver o TalkBack) en un teléfono
-- [ ] Recorrido completo contra `staging`
+- [x] Web nueva en `staging` (PR #5, 2026-12-29)
+- [x] Rutas nuevas de la API, `/api/v1/coinly`, y aviso al superar el límite de intentos de acceso
+- [ ] Una sola salida a `staging` con el inicio nuevo y las rutas nuevas (decidido el 2026-12-30):
+  1. La API publica `feature/production-readiness`, con `ASPNETCORE_FORWARDEDHEADERS_ENABLED=true` en el servidor
+  2. `pnpm api:check` contra `staging`: los tipos salen de una copia local de esa rama
+  3. Fusionar enseguida la PR de la web. Entre los pasos 1 y 3, la web de `staging` no funciona
+- [ ] HSTS en la web y en la API
+- [ ] Recorrido completo contra `staging`, con una cuenta real
 - [ ] Despliegue conjunto con la API y plan de vuelta atrás
 - [ ] Fusionar en `main` a la vez que se despliega la API
 
@@ -82,11 +89,11 @@ COI-19 a COI-24 ya están programadas en la API, en `feature/budget-redesign`, s
 
 ## Riesgos
 
+- **La rama `feature/coinly-2.0` no funciona con la API actual de `staging`,** que aún usa `/aurora/coinly`. No fusionarla antes que la API.
 - **La API sigue cambiando.** Los tipos generados avisan al compilar.
-- **La web usa ya el contrato de `feature/budget-redesign`.** Contra la API actual de `staging`, crear categorías y subcategorías falla, y `pnpm api:check` avisa del desfase. No ejecutar `pnpm api:types` hasta que esa rama llegue a `staging`: volvería a los tipos anteriores.
-- **El dashboard aún no está listo en la API.** Por eso va al final.
+- **El dashboard nuevo rompe la web de Angular.** Sigue en producción y usa la respuesta antigua: allí la API y la web nueva tienen que salir a la vez.
 - **El registro abierto no existe en la API.** Sin él, las cuentas nuevas se crean a mano.
-- **CORS.** `staging` acepta `https://app.staging.coinly.biz` (comprobado). Falta comprobar producción antes de salir.
+- **CORS.** `staging` acepta `https://app.staging.coinly.biz` (comprobado). Producción acepta `https://app.coinly.biz` (comprobado el 2026-12-29).
 - **La API no tiene cierre de sesión.** La web borra los tokens del navegador, pero el de renovación sigue siendo válido en la API hasta que caduca.
 
 ## Revisión de la fase 0 (2026-12-28)
@@ -94,7 +101,7 @@ COI-19 a COI-24 ya están programadas en la API, en `feature/budget-redesign`, s
 - Angular se retiró en un commit propio; `angular-final` está en GitHub.
 - Comprobado: lint, compilación, 46 tests, tipos al día con la API de `staging` y recorrido de acceso a 320, 390 y 1280 px contra una API simulada.
 - El recorrido en el navegador encontró un fallo que los tests no veían: sin `VITE_API_BASE_URL`, las llamadas iban a `undefined/…`. Corregido y con test.
-- Los logos de `public/` son de la marca anterior y no se usan. Falta el icono nuevo.
+- Los logos de la marca anterior se borraron el 2026-12-30, al poner el icono nuevo (pila de monedas).
 
 ## Revisión de la fase 1 (2026-12-28)
 
@@ -140,3 +147,10 @@ COI-19 a COI-24 ya están programadas en la API, en `feature/budget-redesign`, s
   - Si fallaba una actualización, algunas pantallas escondían lo que ya mostraban. Ahora lo conservan y un aviso dice que puede no estar al día.
   - Un presupuesto o una meta que ya no existe ofrecía «Reintentar». Ahora ofrece volver.
   - La pestaña del navegador decía siempre «Coinly» y el foco se quedaba en el menú al cambiar de pantalla.
+
+## Revisión del inicio con el dashboard de la API (2026-12-29)
+
+- Una llamada en vez de cuatro. La API calcula «Te quedan», el gasto por categoría y lo que viene; la web elige la moneda principal (la de la primera cuenta del día a día) y pone los textos.
+- Cambia lo acordado: la deuda cuenta aunque tenga más de un año, y los pagos de la tarjeta a más de 60 días no salen en «Lo que viene».
+- La pantalla de pagar y los planificados atrasados tampoco se limitan ya a un año: si no, el inicio diría que se debe algo que no se podría pagar.
+- Comprobado: lint, compilación, 191 tests y recorrido en móvil y escritorio contra una copia local de la API de `staging`. Las cifras coinciden con la suma de cuentas y movimientos, antes y después de confirmar un planificado.

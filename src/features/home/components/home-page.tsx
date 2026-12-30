@@ -3,38 +3,30 @@ import { Link } from 'react-router-dom'
 import { REGISTER_PATH } from '@/app/layout/nav-items'
 import { ProfileLink } from '@/app/layout/profile-link'
 import { buttonVariants } from '@/components/ui/button-variants'
-import { useMonthTransactions, usePendingTransactions, useUpcomingPlans } from '@/features/transactions/hooks/use-transactions'
-import type { Transaction } from '@/features/transactions/services/transactions.service'
 import { WalletRow } from '@/features/wallets/components/wallet-row'
 import { NEW_WALLET_PATH, walletPath } from '@/features/wallets/constants/paths'
-import { useWallets } from '@/features/wallets/hooks/use-wallets'
-import { getTotals } from '@/features/wallets/lib/totals'
-import type { Wallet } from '@/features/wallets/services/wallets.service'
 import { cn } from '@/lib/utils'
 import { ListSkeleton } from '@/shared/components/list-skeleton'
 import { MessageState } from '@/shared/components/message-state'
 import { Money } from '@/shared/components/money'
 import { QueryError } from '@/shared/components/query-error'
-import { formatMonthName, today, toMonth } from '@/shared/lib/dates'
+import { formatMonthName, toMonth } from '@/shared/lib/dates'
 import { formatMoney } from '@/shared/lib/money'
 import { describeTotals } from '@/shared/lib/sum-by-currency'
-import { describeDebt, getAvailable } from '../lib/available'
-import { getSpending } from '../lib/spending'
-import { getUpcoming } from '../lib/upcoming'
+import { useDashboard } from '../hooks/use-dashboard'
+import { describeDebt, orderCurrencies } from '../lib/currencies'
+import { describeUpcoming, type Upcoming } from '../lib/upcoming'
+import type { CurrencySummary, DashboardWallet } from '../services/dashboard.service'
 import { SpendingCoins } from './spending-coins'
 import { UpcomingList } from './upcoming-list'
 
 /** How much is left, where it went and what comes next. */
 export function HomePage() {
-  const walletsQuery = useWallets()
-  const pendingQuery = usePendingTransactions()
-  const monthQuery = useMonthTransactions(toMonth(today()))
-  const plansQuery = useUpcomingPlans()
-
-  // With one of them missing, the figures would be wrong without looking wrong.
-  const failed = [walletsQuery, pendingQuery, monthQuery, plansQuery].find((query) => query.isError && !query.data)
-  const isReady = walletsQuery.data && pendingQuery.data && monthQuery.data && plansQuery.data
-  const wallets = walletsQuery.data?.filter((wallet) => !wallet.isArchived) ?? []
+  const query = useDashboard()
+  const dashboard = query.data
+  const failed = query.isError && !dashboard
+  const wallets = dashboard?.wallets ?? []
+  const currencies = dashboard ? orderCurrencies(dashboard) : []
 
   return (
     <>
@@ -44,23 +36,23 @@ export function HomePage() {
             <span className="text-[1.375rem] font-extrabold">Coinly</span>
             <ProfileLink />
           </div>
-          {isReady && wallets.length > 0 ? (
-            <Balance wallets={wallets} pending={pendingQuery.data} />
+          {wallets.length > 0 ? (
+            <Balance currencies={currencies} />
           ) : (
-            <div className={cn(!isReady && !failed && 'min-h-32')}>
+            <div className={cn(!dashboard && !failed && 'min-h-32')}>
               <h1 className="mt-3.5 text-xl font-semibold lg:mt-0 lg:text-[1.375rem]">Inicio</h1>
             </div>
           )}
         </div>
       </header>
 
-      {failed && <QueryError title="No pudimos cargar tu inicio" query={failed} />}
-      {!failed && !isReady && (
+      {failed && <QueryError title="No pudimos cargar tu inicio" query={query} />}
+      {!failed && !dashboard && (
         <div className="contenedor pt-5">
           <ListSkeleton />
         </div>
       )}
-      {isReady && wallets.length === 0 && (
+      {dashboard && wallets.length === 0 && (
         <MessageState
           title="Empieza por tu primera cuenta"
           description="Con lo que hay en ella, Coinly te dirá cuánto te queda para gastar."
@@ -71,13 +63,10 @@ export function HomePage() {
           }
         />
       )}
-      {isReady && wallets.length > 0 && (
+      {dashboard && wallets.length > 0 && (
         <div className="contenedor grid gap-3.5 pt-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-11 lg:pt-7">
-          <SpendingSection
-            transactions={monthQuery.data}
-            currency={getAvailable(wallets, pendingQuery.data)[0].currency}
-          />
-          <UpcomingSection plans={plansQuery.data} pending={pendingQuery.data} />
+          <SpendingSection currencies={currencies} month={formatMonthName(toMonth(dashboard.today)).toLowerCase()} />
+          <UpcomingSection upcoming={describeUpcoming(dashboard)} />
           <div className="hidden min-w-0 lg:block">
             <WalletsSection title="Tus cuentas" wallets={wallets.filter((wallet) => wallet.type === 'Daily')} />
             <WalletsSection
@@ -92,14 +81,19 @@ export function HomePage() {
   )
 }
 
-function Balance({ wallets, pending }: { wallets: Wallet[]; pending: Transaction[] }) {
-  const [main, ...others] = getAvailable(wallets, pending)
-  const debt = describeDebt(pending.filter((transaction) => transaction.currency === main.currency))
-  const isShort = main.left < 0
+/** Of several currencies, only those with something in them. */
+const toTotals = (currencies: CurrencySummary[], field: 'saved' | 'spent') =>
+  currencies.filter((item) => item[field] !== 0).map((item) => ({ currency: item.currency, amount: item[field] }))
+
+function Balance({ currencies }: { currencies: CurrencySummary[] }) {
+  const [main, ...rest] = currencies
+  const others = rest.filter(({ balance, owed }) => balance !== 0 || owed !== 0)
+  const debt = describeDebt(main.debts)
+  const isShort = main.remaining < 0
   const figures = [
-    { label: 'Tienes para el día a día', value: formatMoney(main.has) },
-    ...(main.owes > 0 ? [{ label: `Debes ${debt}`, value: formatMoney(main.owes) }] : []),
-    { label: 'Has ahorrado', value: describeTotals(getTotals(wallets, 'Savings')) },
+    { label: 'Tienes para el día a día', value: formatMoney(main.balance) },
+    ...(main.owed > 0 ? [{ label: `Debes ${debt}`, value: formatMoney(main.owed) }] : []),
+    { label: 'Has ahorrado', value: describeTotals(toTotals(currencies, 'saved')) || formatMoney(0) },
   ]
 
   return (
@@ -108,26 +102,26 @@ function Balance({ wallets, pending }: { wallets: Wallet[]; pending: Transaction
         <h1 className="mt-3.5 text-xl font-semibold lg:mt-0 lg:text-[1.375rem]">{isShort ? 'Te faltan' : 'Te quedan'}</h1>
         <p>
           <Money
-            amount={Math.abs(main.left)}
+            amount={Math.abs(main.remaining)}
             symbol
             currency={main.currency}
             className={cn(
               'block font-extrabold tracking-[-0.03em] lg:text-[clamp(4.5rem,9vw,7.25rem)]',
               // A longer figure has to be smaller to stay in one line.
-              Math.abs(main.left) >= 10_000 ? 'text-[clamp(2.75rem,15vw,4rem)]' : 'text-[clamp(3.25rem,19.5vw,4.75rem)]',
+              Math.abs(main.remaining) >= 10_000 ? 'text-[clamp(2.75rem,15vw,4rem)]' : 'text-[clamp(3.25rem,19.5vw,4.75rem)]',
               'leading-[0.98]',
             )}
           />
         </p>
-        {others.map(({ currency, left }) => (
+        {others.map(({ currency, remaining }) => (
           <p key={currency} className="mt-1 text-lg font-semibold">
-            {left < 0 ? 'Te faltan ' : 'y '}
-            {formatMoney(Math.abs(left))} {currency}
+            {remaining < 0 ? 'Te faltan ' : 'y '}
+            {formatMoney(Math.abs(remaining))} {currency}
           </p>
         ))}
         <p className="mt-2.5 text-base lg:hidden">
-          {main.owes > 0
-            ? `Tienes ${formatMoney(main.has)} y debes ${formatMoney(main.owes)} ${debt}.`
+          {main.owed > 0
+            ? `Tienes ${formatMoney(main.balance)} y debes ${formatMoney(main.owed)} ${debt}.`
             : 'Es todo lo que tienes para el día a día: no debes nada a crédito.'}
         </p>
       </div>
@@ -145,10 +139,10 @@ function Balance({ wallets, pending }: { wallets: Wallet[]; pending: Transaction
 
 const TITLE_CLASS = 'text-[1.1875rem] font-bold lg:text-[1.3125rem]'
 
-function SpendingSection({ transactions, currency }: { transactions: Transaction[]; currency: string }) {
-  const month = formatMonthName(toMonth(today())).toLowerCase()
-  const { categories, total, others } = getSpending(transactions, currency)
-  const totals = [...(total > 0 ? [{ currency, amount: total }] : []), ...others]
+function SpendingSection({ currencies, month }: { currencies: CurrencySummary[]; month: string }) {
+  // Coins of different currencies can't be compared: the others only go in the total.
+  const { categories } = currencies[0]
+  const totals = toTotals(currencies, 'spent')
 
   return (
     <section aria-label="Gasto del mes" className="min-w-0">
@@ -173,9 +167,7 @@ function SpendingSection({ transactions, currency }: { transactions: Transaction
   )
 }
 
-function UpcomingSection({ plans, pending }: { plans: Transaction[]; pending: Transaction[] }) {
-  const upcoming = getUpcoming(plans, pending)
-
+function UpcomingSection({ upcoming }: { upcoming: Upcoming[] }) {
   return (
     <section aria-label="Lo que viene" className="min-w-0">
       <h2 className={cn(TITLE_CLASS, 'mb-1 lg:mb-2', upcoming.length > 0 && 'max-lg:sr-only')}>Lo que viene</h2>
@@ -193,7 +185,7 @@ function UpcomingSection({ plans, pending }: { plans: Transaction[]; pending: Tr
   )
 }
 
-function WalletsSection({ title, wallets, className }: { title: ReactNode; wallets: Wallet[]; className?: string }) {
+function WalletsSection({ title, wallets, className }: { title: ReactNode; wallets: DashboardWallet[]; className?: string }) {
   if (wallets.length === 0) return null
   return (
     <section className={className}>

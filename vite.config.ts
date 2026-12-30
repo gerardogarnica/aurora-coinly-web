@@ -14,7 +14,7 @@ export default defineConfig(({ mode }) => {
     server: {
       // In development the app calls the API on its own origin, so no CORS setup is needed.
       proxy: {
-        '/aurora/coinly': {
+        '/api/v1/coinly': {
           target: env.API_PROXY_TARGET || 'https://localhost:5001',
           changeOrigin: true,
           secure: false,

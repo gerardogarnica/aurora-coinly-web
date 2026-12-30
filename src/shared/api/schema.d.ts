@@ -4,7 +4,7 @@
  */
 
 export interface paths {
-    "/aurora/coinly/annualgoals": {
+    "/api/v1/coinly/annualgoals": {
         parameters: {
             query?: never;
             header?: never;
@@ -20,7 +20,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/annualgoals/{id}": {
+    "/api/v1/coinly/annualgoals/{id}": {
         parameters: {
             query?: never;
             header?: never;
@@ -36,7 +36,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/annualgoals/{id}/amount": {
+    "/api/v1/coinly/annualgoals/{id}/amount": {
         parameters: {
             query?: never;
             header?: never;
@@ -52,7 +52,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/annualgoals/{id}/end": {
+    "/api/v1/coinly/annualgoals/{id}/end": {
         parameters: {
             query?: never;
             header?: never;
@@ -68,7 +68,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/auth/change-password": {
+    "/api/v1/coinly/auth/change-password": {
         parameters: {
             query?: never;
             header?: never;
@@ -84,7 +84,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/auth/login": {
+    "/api/v1/coinly/auth/login": {
         parameters: {
             query?: never;
             header?: never;
@@ -100,7 +100,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/auth/refresh": {
+    "/api/v1/coinly/auth/refresh": {
         parameters: {
             query?: never;
             header?: never;
@@ -116,7 +116,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/budgets": {
+    "/api/v1/coinly/budgets": {
         parameters: {
             query?: never;
             header?: never;
@@ -132,7 +132,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/budgets/{id}": {
+    "/api/v1/coinly/budgets/{id}": {
         parameters: {
             query?: never;
             header?: never;
@@ -148,7 +148,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/budgets/{id}/amount": {
+    "/api/v1/coinly/budgets/{id}/amount": {
         parameters: {
             query?: never;
             header?: never;
@@ -164,7 +164,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/budgets/{id}/lastmonth": {
+    "/api/v1/coinly/budgets/{id}/lastmonth": {
         parameters: {
             query?: never;
             header?: never;
@@ -180,7 +180,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/categories": {
+    "/api/v1/coinly/categories": {
         parameters: {
             query?: never;
             header?: never;
@@ -196,7 +196,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/categories/{id}": {
+    "/api/v1/coinly/categories/{id}": {
         parameters: {
             query?: never;
             header?: never;
@@ -212,7 +212,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/categories/{id}/archive": {
+    "/api/v1/coinly/categories/{id}/archive": {
         parameters: {
             query?: never;
             header?: never;
@@ -228,7 +228,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/categories/{id}/reactivate": {
+    "/api/v1/coinly/categories/{id}/reactivate": {
         parameters: {
             query?: never;
             header?: never;
@@ -244,7 +244,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/categories/{id}/subcategories": {
+    "/api/v1/coinly/categories/{id}/subcategories": {
         parameters: {
             query?: never;
             header?: never;
@@ -260,7 +260,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/categories/{id}/subcategories/{subcategoryId}": {
+    "/api/v1/coinly/categories/{id}/subcategories/{subcategoryId}": {
         parameters: {
             query?: never;
             header?: never;
@@ -276,7 +276,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/categories/{id}/subcategories/{subcategoryId}/archive": {
+    "/api/v1/coinly/categories/{id}/subcategories/{subcategoryId}/archive": {
         parameters: {
             query?: never;
             header?: never;
@@ -292,7 +292,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/categories/{id}/subcategories/{subcategoryId}/move": {
+    "/api/v1/coinly/categories/{id}/subcategories/{subcategoryId}/move": {
         parameters: {
             query?: never;
             header?: never;
@@ -308,7 +308,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/categories/{id}/subcategories/{subcategoryId}/reactivate": {
+    "/api/v1/coinly/categories/{id}/subcategories/{subcategoryId}/reactivate": {
         parameters: {
             query?: never;
             header?: never;
@@ -324,7 +324,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/categories/catalog": {
+    "/api/v1/coinly/categories/catalog": {
         parameters: {
             query?: never;
             header?: never;
@@ -340,7 +340,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/contributions": {
+    "/api/v1/coinly/contributions": {
         parameters: {
             query?: never;
             header?: never;
@@ -356,7 +356,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/contributions/{id}": {
+    "/api/v1/coinly/contributions/{id}": {
         parameters: {
             query?: never;
             header?: never;
@@ -372,7 +372,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/contributions/{id}/amount": {
+    "/api/v1/coinly/contributions/{id}/amount": {
         parameters: {
             query?: never;
             header?: never;
@@ -388,7 +388,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/contributions/{id}/lastmonth": {
+    "/api/v1/coinly/contributions/{id}/lastmonth": {
         parameters: {
             query?: never;
             header?: never;
@@ -404,7 +404,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/dashboard": {
+    "/api/v1/coinly/dashboard": {
         parameters: {
             query?: never;
             header?: never;
@@ -420,7 +420,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/expectedincomes": {
+    "/api/v1/coinly/expectedincomes": {
         parameters: {
             query?: never;
             header?: never;
@@ -436,7 +436,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/expectedincomes/{id}": {
+    "/api/v1/coinly/expectedincomes/{id}": {
         parameters: {
             query?: never;
             header?: never;
@@ -452,7 +452,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/expectedincomes/{id}/amount": {
+    "/api/v1/coinly/expectedincomes/{id}/amount": {
         parameters: {
             query?: never;
             header?: never;
@@ -468,7 +468,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/expectedincomes/{id}/lastmonth": {
+    "/api/v1/coinly/expectedincomes/{id}/lastmonth": {
         parameters: {
             query?: never;
             header?: never;
@@ -484,7 +484,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/methods": {
+    "/api/v1/coinly/methods": {
         parameters: {
             query?: never;
             header?: never;
@@ -500,7 +500,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/methods/{id}": {
+    "/api/v1/coinly/methods/{id}": {
         parameters: {
             query?: never;
             header?: never;
@@ -516,7 +516,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/methods/{id}/archive": {
+    "/api/v1/coinly/methods/{id}/archive": {
         parameters: {
             query?: never;
             header?: never;
@@ -532,7 +532,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/methods/{id}/default": {
+    "/api/v1/coinly/methods/{id}/default": {
         parameters: {
             query?: never;
             header?: never;
@@ -548,7 +548,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/methods/{id}/reactivate": {
+    "/api/v1/coinly/methods/{id}/reactivate": {
         parameters: {
             query?: never;
             header?: never;
@@ -564,7 +564,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/plan": {
+    "/api/v1/coinly/plan": {
         parameters: {
             query?: never;
             header?: never;
@@ -580,7 +580,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/transactions": {
+    "/api/v1/coinly/transactions": {
         parameters: {
             query?: never;
             header?: never;
@@ -596,7 +596,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/transactions/{id}": {
+    "/api/v1/coinly/transactions/{id}": {
         parameters: {
             query?: never;
             header?: never;
@@ -612,7 +612,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/transactions/{id}/confirm": {
+    "/api/v1/coinly/transactions/{id}/confirm": {
         parameters: {
             query?: never;
             header?: never;
@@ -628,7 +628,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/transactions/{id}/undopayment": {
+    "/api/v1/coinly/transactions/{id}/undopayment": {
         parameters: {
             query?: never;
             header?: never;
@@ -644,7 +644,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/transactions/{id}/void": {
+    "/api/v1/coinly/transactions/{id}/void": {
         parameters: {
             query?: never;
             header?: never;
@@ -660,7 +660,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/transactions/pay": {
+    "/api/v1/coinly/transactions/pay": {
         parameters: {
             query?: never;
             header?: never;
@@ -676,7 +676,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/transactions/planned": {
+    "/api/v1/coinly/transactions/planned": {
         parameters: {
             query?: never;
             header?: never;
@@ -692,7 +692,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/users/me": {
+    "/api/v1/coinly/users/me": {
         parameters: {
             query?: never;
             header?: never;
@@ -708,7 +708,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/wallets": {
+    "/api/v1/coinly/wallets": {
         parameters: {
             query?: never;
             header?: never;
@@ -724,7 +724,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/wallets/{id}": {
+    "/api/v1/coinly/wallets/{id}": {
         parameters: {
             query?: never;
             header?: never;
@@ -740,7 +740,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/wallets/{id}/archive": {
+    "/api/v1/coinly/wallets/{id}/archive": {
         parameters: {
             query?: never;
             header?: never;
@@ -756,7 +756,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/wallets/{id}/balance": {
+    "/api/v1/coinly/wallets/{id}/balance": {
         parameters: {
             query?: never;
             header?: never;
@@ -772,7 +772,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/wallets/{id}/history": {
+    "/api/v1/coinly/wallets/{id}/history": {
         parameters: {
             query?: never;
             header?: never;
@@ -788,7 +788,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/wallets/{id}/reactivate": {
+    "/api/v1/coinly/wallets/{id}/reactivate": {
         parameters: {
             query?: never;
             header?: never;
@@ -804,7 +804,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/aurora/coinly/wallets/transfer": {
+    "/api/v1/coinly/wallets/transfer": {
         parameters: {
             query?: never;
             header?: never;
@@ -998,16 +998,6 @@ export interface components {
             name: string | null;
             totals: components["schemas"]["BudgetTotalResponse"][] | null;
         };
-        CategoryExpense: {
-            /** Format: double */
-            amount: number;
-            /** Format: uuid */
-            categoryId: string | null;
-            color: string | null;
-            icon: string | null;
-            name: string | null;
-            subcategories: components["schemas"]["SubcategoryExpense"][] | null;
-        };
         CategoryResponse: {
             /** Format: uuid */
             categoryId: string;
@@ -1175,52 +1165,87 @@ export interface components {
             unbudgetedSpending: number;
             variableExpenses: components["schemas"]["PlannedPartResponse"];
         };
-        DashboardSummaryModel: {
-            currency: string | null;
-            expensesByCategory: components["schemas"]["CategoryExpense"][] | null;
-            monthlyTrends: components["schemas"]["MonthlyTrend"][] | null;
-            recentTransactions: components["schemas"]["DashboardTransactionModel"][] | null;
+        DashboardAmountResponse: {
             /** Format: double */
-            totalBalance: number;
-            totalExpenses: components["schemas"]["SummaryCard"];
-            totalIncome: components["schemas"]["SummaryCard"];
-            upcomingPayments: components["schemas"]["DashboardTransactionModel"][] | null;
-            wallets: components["schemas"]["DashboardWalletModel"][] | null;
+            amount: number;
+            currency: string | null;
         };
-        DashboardTransactionCategoryModel: {
+        DashboardCategorySpendingResponse: {
+            /** Format: double */
+            amount: number;
             /** Format: uuid */
             categoryId: string;
             color: string | null;
             icon: string | null;
             name: string | null;
-            /** Format: uuid */
-            subcategoryId: string;
-            subcategoryName: string | null;
-            type: components["schemas"]["TransactionType"];
         };
-        DashboardTransactionModel: {
+        DashboardCurrencyResponse: {
+            /** Format: double */
+            balance: number;
+            categories: components["schemas"]["DashboardCategorySpendingResponse"][] | null;
+            currency: string | null;
+            debts: components["schemas"]["DashboardDebtResponse"][] | null;
+            /** Format: double */
+            owed: number;
+            /** Format: double */
+            remaining: number;
+            /** Format: double */
+            saved: number;
+            /** Format: double */
+            spent: number;
+        };
+        DashboardDebtResponse: {
             /** Format: double */
             amount: number;
-            category: components["schemas"]["DashboardTransactionCategoryModel"];
-            currency: string | null;
+            name: string | null;
+            /** Format: uuid */
+            paymentMethodId: string;
+        };
+        DashboardPaymentMethodResponse: {
+            name: string | null;
+            /** Format: uuid */
+            paymentMethodId: string;
+        };
+        DashboardPlannedCategoryResponse: {
+            /** Format: uuid */
+            categoryId: string;
+            color: string | null;
+            icon: string | null;
+            name: string | null;
+        };
+        DashboardPlannedResponse: {
+            category: components["schemas"]["DashboardPlannedCategoryResponse"];
             description: string | null;
-            /** Format: date */
-            maxPaymentDate: string;
-            paymentMethodName: string | null;
-            status: components["schemas"]["TransactionStatus"];
-            /** Format: date */
-            transactionDate: string;
             /** Format: uuid */
             transactionId: string;
             type: components["schemas"]["TransactionType"];
         };
-        DashboardWalletModel: {
+        DashboardResponse: {
+            currencies: components["schemas"]["DashboardCurrencyResponse"][] | null;
+            /** Format: date */
+            today: string;
+            upcoming: components["schemas"]["DashboardUpcomingResponse"][] | null;
+            wallets: components["schemas"]["DashboardWalletResponse"][] | null;
+        };
+        /** @enum {string} */
+        DashboardUpcomingKind: "CreditPayment" | "Planned";
+        DashboardUpcomingResponse: {
+            amounts: components["schemas"]["DashboardAmountResponse"][] | null;
+            /** Format: date */
+            date: string;
+            isOverdue: boolean;
+            kind: components["schemas"]["DashboardUpcomingKind"];
+            paymentMethod: components["schemas"]["DashboardPaymentMethodResponse"];
+            planned: components["schemas"]["DashboardPlannedResponse"];
+        };
+        DashboardWalletResponse: {
             /** Format: double */
             balance: number;
             color: string | null;
             currencyCode: string | null;
             icon: string | null;
             name: string | null;
+            purpose: components["schemas"]["SavingsPurpose"];
             type: components["schemas"]["WalletType"];
             /** Format: uuid */
             walletId: string;
@@ -1271,16 +1296,6 @@ export interface components {
             currencies: components["schemas"]["CurrencyPlanResponse"][] | null;
             /** Format: date */
             month: string;
-        };
-        MonthlyTrend: {
-            /** Format: double */
-            expenses: number;
-            /** Format: double */
-            income: number;
-            /** Format: int32 */
-            month: number;
-            /** Format: int32 */
-            year: number;
         };
         MoveSubcategoryRequest: {
             /** Format: uuid */
@@ -1448,13 +1463,6 @@ export interface components {
             /** Format: date */
             lastMonth: string | null;
         };
-        SubcategoryExpense: {
-            /** Format: double */
-            amount: number;
-            name: string | null;
-            /** Format: uuid */
-            subcategoryId: string;
-        };
         SubcategoryResponse: {
             budgetType: components["schemas"]["BudgetType"];
             isArchived: boolean;
@@ -1468,12 +1476,6 @@ export interface components {
             name: string | null;
             /** Format: uuid */
             subcategoryId: string;
-        };
-        SummaryCard: {
-            /** Format: double */
-            amount: number;
-            /** Format: double */
-            percentageChange: number;
         };
         TransactionCategoryResponse: {
             /** Format: uuid */
@@ -2102,6 +2104,15 @@ export interface operations {
                     "application/json": components["schemas"]["ProblemDetails"];
                 };
             };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
             /** @description Internal Server Error */
             500: {
                 headers: {
@@ -2137,6 +2148,15 @@ export interface operations {
             };
             /** @description Bad Request */
             400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -3317,7 +3337,9 @@ export interface operations {
     };
     GetDashboard: {
         parameters: {
-            query?: never;
+            query?: {
+                today?: string;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -3330,7 +3352,16 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["DashboardSummaryModel"];
+                    "application/json": components["schemas"]["DashboardResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
                 };
             };
             /** @description Internal Server Error */

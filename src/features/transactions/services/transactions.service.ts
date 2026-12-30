@@ -34,26 +34,23 @@ function getTransactions(from: string, to: string, status?: TransactionStatus): 
   return apiFetch(`/transactions?${params}`)
 }
 
-const A_YEAR = 365
+/** Before any transaction. What is owed or was never confirmed counts however old it is. */
+const THE_BEGINNING = '2000-01-01'
 const RECENT_DAYS = 90
-const UPCOMING_DAYS = 60
 
 export function getMonthTransactions(month: string, status?: TransactionStatus): Promise<Transaction[]> {
   const { from, to } = monthRange(month)
   return getTransactions(from, to, status)
 }
-/** What was bought on credit and isn't paid yet. A year back is plenty. */
-export const getPendingTransactions = () => getTransactions(addDays(today(), -A_YEAR), today(), 'Pending')
+/** What was bought on credit and isn't paid yet. */
+export const getPendingTransactions = () => getTransactions(THE_BEGINNING, today(), 'Pending')
 export const getRecentTransactions = () => getTransactions(addDays(today(), -RECENT_DAYS), today())
 /** `year` is `2026`. */
 export const getYearTransactions = (year: string) => getTransactions(`${year}-01-01`, `${year}-12-31`)
 export function getOverduePlans(): Promise<Transaction[]> {
   const lastDay = dayBefore(monthRange(toMonth(today())).from)
-  return getTransactions(addDays(lastDay, -A_YEAR), lastDay, 'Planned')
+  return getTransactions(THE_BEGINNING, lastDay, 'Planned')
 }
-/** Late ones too. It looks past this month: on the 30th, what comes is already in the next one. */
-export const getUpcomingPlans = () =>
-  getTransactions(addDays(today(), -A_YEAR), addDays(today(), UPCOMING_DAYS), 'Planned')
 
 export const getTransaction = (id: string) =>
   apiFetch<Transaction>(`${apiPath`/transactions/${id}`}?${new URLSearchParams({ today: today() })}`)
